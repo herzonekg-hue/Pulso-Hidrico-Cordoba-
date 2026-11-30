@@ -61,12 +61,13 @@ const ZONAS = {
   capital:{t:'Zona Capital',ico:'🏛', color:'var(--capital)', desc:'Córdoba, sierra de Córdoba, Campiña Norte y Montoro'},
   sur:    {t:'Zona Sur y Oeste',ico:'🌾', color:'var(--sur)', desc:'Subbética, Campiña Sur, Iznájar y sierra de Hornachuelos'}
 };
-// Semáforo: > 90 % verde · 60-90 % azul · 40-60 % amarillo pistacho · < 40 % rojo
-const VERDE='#34b36b', AZUL='#3b8de0', PISTACHO='#c9d646', ROJO='#e5483a';
-const col=p=>p>90?VERDE:p>=60?AZUL:p>=40?PISTACHO:ROJO;
+// Semáforo: > 90 % verde · 70-90 % azul · 60-70 % violeta · 40-60 % amarillo pistacho · < 40 % rojo
+const VERDE='#34b36b', AZUL='#3b8de0', VIOLETA='#8e5fd6', PISTACHO='#c9d646', ROJO='#e5483a';
+const col=p=>p>90?VERDE:p>=70?AZUL:p>=60?VIOLETA:p>=40?PISTACHO:ROJO;
 const LEYENDA=`<div style="display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:11px;color:var(--text2);margin:0 0 10px"><b style="color:var(--text)">Semáforo de llenado:</b>
  <span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${VERDE};vertical-align:-1px"></i> Más del 90 %</span>
- <span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${AZUL};vertical-align:-1px"></i> 60 – 90 %</span>
+ <span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${AZUL};vertical-align:-1px"></i> 70 – 90 %</span>
+ <span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${VIOLETA};vertical-align:-1px"></i> 60 – 70 %</span>
  <span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${PISTACHO};vertical-align:-1px"></i> 40 – 60 %</span>
  <span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${ROJO};vertical-align:-1px"></i> Menos del 40 %</span></div>`;
 const fmt=(v,d)=>v.toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -122,7 +123,7 @@ function calidad(){
   const caja=(t,v,u)=>`<div style="background:rgba(0,0,0,.045);border-radius:8px;padding:8px;text-align:center"><div style="font-size:10px;color:var(--text3)">${t}</div><div style="font-size:17px;font-weight:800">${v}<span style="font-size:10px;color:var(--text3)"> ${u}</span></div></div>`;
   let h='<div class="zh" style="display:block"><h2 style="color:var(--water)">La Colada (E2-40) y la sonda del Viso (EAA-421) · SIRA Guadiana</h2>';
   const lc=LISTA.find(x=>x.id==='E2-40');
-  if(lc){const tr=lc.pct>90?'más del 90 %':lc.pct>=60?'tramo 60-90 %':lc.pct>=40?'tramo 40-60 %':'menos del 40 %';
+  if(lc){const tr=lc.pct>90?'más del 90 %':lc.pct>=70?'tramo 70-90 %':lc.pct>=60?'tramo 60-70 %':lc.pct>=40?'tramo 40-60 %':'menos del 40 %';
     h+=`<div style="display:flex;align-items:center;gap:10px;margin:6px 0 8px"><span style="background:${col(lc.pct)};color:#ffffff;font-weight:800;padding:4px 10px;border-radius:14px;font-size:13px">${fmt(lc.pct,1)} %</span><span style="font-size:12px;color:var(--text2)">Estado en tiempo real: ${tr} · ${fmt(lc.volumen,1)} de ${fmt(lc.capacidad,1)} hm³</span></div>`;}
   if(e) h+=`<p style="margin:3px 0 8px"><b>La Colada (estación E2-40 de SIRA)</b>, se mide cada 10 min: nivel ${fmt(e.nivel_msnm,2)} msnm · ${fmt(e.volumen_hm3,2)} hm³ · salida ${fmt(e.q_salida_m3s,4)} m³/s · medido ${hora(de)} (${hace(de)})</p>`;
   if(c){
