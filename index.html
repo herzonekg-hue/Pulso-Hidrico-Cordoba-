@@ -829,10 +829,9 @@ body.perfil-tecnico .ciudadano-only { display: none; }
     </button>
 
     <div class="sidebar-divider"></div>
-    <div class="sidebar-section-label">Próximamente</div>
+    <div class="sidebar-section-label">Satélite</div>
     <button class="nav-item" onclick="showSection('sentinel',this)">
       <span class="nav-icon">🛰️</span> Sentinel-2
-      <span class="nav-badge">Beta</span>
     </button>
 
     <div class="sidebar-divider"></div>
@@ -1141,18 +1140,17 @@ body.perfil-tecnico .ciudadano-only { display: none; }
           Turbidez y Clorofila — La Colada
         </div>
         <div class="section-meta">
-          <span class="status-pill pending">En desarrollo</span>
+          <span class="status-pill" id="s2-pill">Sentinel-2</span>
         </div>
       </div>
 
-      <div class="sentinel-placeholder">
+      <div id="s2-wrap" class="sentinel-placeholder">
         <div class="icon">🛰️</div>
-        <h3>Integración Copernicus en curso</h3>
-        <p>Esta capa incorporará análisis de turbidez y concentración de clorofila-a en el embalse La Colada a partir de imágenes Sentinel-2 (10m/píxel, revisita 5 días). Acceso gratuito vía Copernicus Browser y API CDSE. Parámetros clave: B3/B4 (turbidez), B5/B4 (clorofila), NDCI.</p>
+        <h3>Cargando imagen de satélite…</h3>
       </div>
 
-      <div class="nota-legal tecnico-only" style="margin-top:16px">
-        <strong>Próximos pasos:</strong> Registrar cuenta CDSE (Copernicus Data Space Ecosystem). Script Python sentinelhub-py + Band Math B5/B4 para clorofila NDCI. Umbral alerta: NDCI &gt; 0.15 (posible bloom de cianobacterias). Integración prevista Q1 2027.
+      <div class="nota-legal" style="margin-top:16px">
+        <strong>Cómo leerlo:</strong> Sentinel-2 pasa sobre La Colada cada 5 días. Si hay nubes no se publica imagen nueva y se mantiene la última válida. Son índices espectrales orientativos, no sustituyen un análisis de laboratorio.
       </div>
     </section>
 
@@ -1750,6 +1748,30 @@ function updateTS() {
   renderSIRA();
   intentarCargarSIRA();   // sobreescribe SIRA hardcoded con datos reales del JSON
   renderAEMET();
+})();
+
+// ===== CAPA 4: SENTINEL-2 (data/sentinel2.json) =====
+(async function cargaSentinel(){
+  const w=document.getElementById('s2-wrap'); if(!w) return;
+  try{
+    const r=await fetch('./data/sentinel2.json?'+Date.now()); if(!r.ok) throw new Error(r.status);
+    const d=await r.json(), m=d.meta||{}, i=d.indices||{};
+    const col={VERDE:'#34b36b',AMARILLO:'#c9d646',NARANJA:'#f39c34',ROJO:'#e5483a'}[i.semaforo]||'#8a98a5';
+    const f=(v,n)=>v==null?'—':Number(v).toLocaleString('es-ES',{minimumFractionDigits:n,maximumFractionDigits:n});
+    const turb={baja:'Baja',media:'Media',alta:'Alta'}[i.estado_turb]||(i.estado_turb||'—');
+    w.className=''; w.style.cssText='background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:18px;display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start';
+    w.innerHTML=`<img src="./data/sentinel2_thumb.jpg?${Date.now()}" alt="Imagen Sentinel-2 del embalse de La Colada" style="width:240px;max-width:100%;border-radius:10px;border:1px solid var(--border)">
+    <div style="flex:1;min-width:240px">
+      <div style="display:inline-block;background:${col};color:#fff;font-weight:800;padding:4px 12px;border-radius:14px;font-size:13px">${i.semaforo||'—'}</div>
+      <p style="margin:10px 0 4px;font-size:14px;color:var(--fg)"><b>${i.observacion||'Sin observación'}</b></p>
+      <p style="margin:0 0 12px;font-size:12px;color:var(--fg-muted)">Imagen del ${m.fecha_legible||'—'} · nubosidad ${f(m.nubosidad_pct,1)} % · ${m.fuente||'Copernicus/Sentinel-2'}</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px">
+        <div><div style="font-size:11px;color:var(--fg-muted)">Agua (NDWI)</div><div style="font-size:18px;font-weight:700">${f(i.ndwi_medio,2)}</div></div>
+        <div><div style="font-size:11px;color:var(--fg-muted)">Turbidez</div><div style="font-size:18px;font-weight:700">${turb}</div></div>
+        <div><div style="font-size:11px;color:var(--fg-muted)">Clorofila (ratio)</div><div style="font-size:18px;font-weight:700">${f(i.chl_ratio_medio,2)}</div></div>
+      </div>
+    </div></div>`;
+  }catch(e){ w.innerHTML='<div class="icon">🛰️</div><h3>Sin imagen disponible ahora</h3><p>La capa se actualiza sola cada día. Vuelve a intentarlo más tarde.</p>'; }
 })();
 </script>
 
