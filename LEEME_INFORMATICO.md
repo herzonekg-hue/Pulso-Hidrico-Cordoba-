@@ -229,3 +229,23 @@ Importante: las instrucciones de actualización de la sección 8 y `actualizar.s
 **Comprobación de zonas de embalses:** `python pruebas/test_zonas.py` (debe imprimir «Zonas correctas»).
 
 **Actualización automática (sin intervención):** `instalar.sh` deja un cron diario (03:30) que ejecuta `actualizar.sh`: descarga la rama `produccion` y, si hay cambios, los aplica sin tocar `config.json`. Solo se publica en `produccion` lo ya probado, así que el servidor nunca recibe cambios a medias. Registro en `actualizar.log`. Si no se quiere automático, borrar esa línea de `/etc/cron.d/aquasalud-norte`.
+
+---
+
+## Actualización 30/11/2026: estado real y lo que debe saber quien instale
+
+**Qué mantiene la web viva.** GitHub Pages publica la web y GitHub Actions actualiza los datos: SIRA y embalses cada 10 min, SINAC dos veces al día y Sentinel-2 una vez al día. Los fallos de lectura del SAIH son intermitentes y se recuperan solos.
+
+**Qué lee la web.** `embalses.json`, `embalses_serie.json`, `embalses_serie_prov.json`, `sira.json`, `eaa_EAA421_serie.json`, `meteo_caudal_serie.json`, `sinac_calidad.json` y `sentinel2.json`.
+
+**Semáforo de embalses (criterio propio del panel, no es el escenario oficial de sequía).** Más del 90 % verde `#34b36b`; 70-90 % azul `#3b8de0`; 60-70 % violeta `#8e5fd6`; 40-60 % amarillo pistacho `#c9d646`; menos del 40 % rojo `#e5483a`.
+
+**Zonas.** Se asignan por el municipio de la presa (`pruebas/test_zonas.py`). La Colada, Sierra Boyera y Puente Nuevo son Zona Norte. Guadanuño es Zona Capital.
+
+**Credenciales.** El repositorio no contiene claves. En el servidor van en `config.json` (campos `aemet_api_key` y las credenciales Copernicus CDSE `client_id` y `client_secret`). Antonio las entrega por canal seguro, nunca por correo en claro ni por chat. En GitHub están como secretos del repositorio (`SENTINEL2_CLIENT_ID`, `SENTINEL2_CLIENT_SECRET`).
+
+**Scripts antiguos.** `scraper_saih.py` y `alertas.py` necesitan además las listas de embalses, aforos, zonas y umbrales del `config.json` completo de Antonio. Si no se dispone de ellas, comentar sus líneas en `/etc/cron.d/aquasalud-norte`. La web no se ve afectada.
+
+**Alertas NO APTA.** Proceden de `scraper_sinac.py`. El estado NO APTA nunca se publica: solo genera una alerta interna.
+
+**Antes de dar por buena la instalación (30 min).** Comprobar que cargan las dos páginas, que `embalses.json` se actualiza cada 10 min, que `actualizar.log` no da errores y que `config.json` no está en el repositorio.
