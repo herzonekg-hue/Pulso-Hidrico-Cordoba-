@@ -196,6 +196,7 @@ def _guardar_serie_eaa(cod: str, data) -> None:
         ruta.parent.mkdir(parents=True, exist_ok=True)
         with open(ruta, "w", encoding="utf-8") as f:
             json.dump({"estacion": cod, "campos": ["ts_utc", "fosfatos_mgl", "amonio_mgl", "oxigeno_mgl", "turbidez_ntu"],
+                       "estaciones": estaciones,
                        "serie": serie}, f, separators=(",", ":"))
     except Exception as e:
         log.warning("No se pudo guardar serie %s: %s", cod, e)
@@ -355,6 +356,16 @@ def registrar_lluvia_y_caudal() -> None:
             return
         previo[ts + "Z"] = [ts + "Z", num(em.get("PRA")), num(em.get("TA")), num(c7.get("QR1")), num(c8.get("QR1")), num(c7.get("PRA")), num(c8.get("PRA"))]
         serie = [previo[k] for k in sorted(previo)][-13000:]
+        # Nombre y río de cada estación tal como los publica SIRA (para rotular la web sin escribirlos a mano)
+        estaciones = {}
+        for cod, x in filas.items():
+            meta = {k: v for k, v in x.items() if isinstance(v, str) and k.lower() in ("nombre", "denominacion", "nom_estacion", "estacion", "rio", "nombre_rio", "municipio", "termino")}
+            if meta:
+                if "nombre" not in meta:
+                    for k in ("denominacion", "nom_estacion", "estacion"):
+                        if k in meta:
+                            meta["nombre"] = meta[k]; break
+                estaciones[cod] = meta
         ruta.parent.mkdir(parents=True, exist_ok=True)
         with open(ruta, "w", encoding="utf-8") as f:
             json.dump({"campos": ["ts_utc", "lluvia_Pozoblanco_EM2-05_PRA", "temp_aire_EM2-05", "caudal_CR2-07_m3s", "caudal_CR2-08_m3s", "lluvia_CR2-07_PRA", "lluvia_CR2-08_PRA"],
