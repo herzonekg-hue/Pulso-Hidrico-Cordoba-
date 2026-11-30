@@ -194,10 +194,12 @@ def _guardar_serie_eaa(cod: str, data) -> None:
             previo[ts] = [ts, num(r.get("PO")), num(r.get("NH")), num(r.get("OX")), num(r.get("TB"))]
         serie = [previo[k] for k in sorted(previo)][-2880:]   # 30 días a 15 min
         ruta.parent.mkdir(parents=True, exist_ok=True)
-        with open(ruta, "w", encoding="utf-8") as f:
+        # Escritura atómica: si algo falla, el fichero anterior se conserva intacto.
+        tmp = ruta.with_suffix(".json.tmp")
+        with open(tmp, "w", encoding="utf-8") as f:
             json.dump({"estacion": cod, "campos": ["ts_utc", "fosfatos_mgl", "amonio_mgl", "oxigeno_mgl", "turbidez_ntu"],
-                       "estaciones": estaciones,
                        "serie": serie}, f, separators=(",", ":"))
+        tmp.replace(ruta)
     except Exception as e:
         log.warning("No se pudo guardar serie %s: %s", cod, e)
 
@@ -367,10 +369,13 @@ def registrar_lluvia_y_caudal() -> None:
                             meta["nombre"] = meta[k]; break
                 estaciones[cod] = meta
         ruta.parent.mkdir(parents=True, exist_ok=True)
-        with open(ruta, "w", encoding="utf-8") as f:
+        tmp = ruta.with_suffix(".json.tmp")
+        with open(tmp, "w", encoding="utf-8") as f:
             json.dump({"campos": ["ts_utc", "lluvia_Pozoblanco_EM2-05_PRA", "temp_aire_EM2-05", "caudal_CR2-07_m3s", "caudal_CR2-08_m3s", "lluvia_CR2-07_PRA", "lluvia_CR2-08_PRA"],
                        "nota": "PRA = precipitación acumulada tal como la publica SIRA (periodo de acumulación por confirmar); caudal en m3/s",
+                       "estaciones": estaciones,
                        "serie": serie}, f, separators=(",", ":"))
+        tmp.replace(ruta)
     except Exception as e:
         log.warning("No se pudo registrar lluvia/caudal: %s", e)
 
