@@ -108,7 +108,7 @@ function render(){
     <div class="pct" style="color:${col(e.pct)}">${fmt(e.pct,1)} %</div></div>`;
   });
   h+='</div>';
-  h+=desplegable('Calidad: La Colada y sonda del Viso',calidad())+desplegable('Qué medimos y cada cuánto',herramientas());
+  h+=desplegable('Calidad: La Colada y sonda de El Viso',calidad())+desplegable('Qué medimos y cada cuánto',herramientas());
   document.getElementById('content').innerHTML=h;
   setTimeout(()=>document.querySelectorAll('.bar i').forEach(i=>i.style.width=i.dataset.w+'%'),60);
   document.querySelectorAll('.tab').forEach(t=>{const a=t.dataset.z===ACTUAL;t.classList.toggle('active',a);t.style.borderBottomColor=a?ZONAS[t.dataset.z].color:'transparent'});
@@ -119,7 +119,7 @@ function desplegable(t,c){return c?`<details class="zh" style="display:block"><s
 const AMBAR='#f0a92e', GRISN='#8a98a5';
 const UMB={fos:[0.4,1.0],amo:[0.3,1.0],tur:[75,100],ph:[8.7,9.0]};
 const nivel=(v,u)=>v==null||isNaN(v)?0:(v>=u[1]?3:v>=u[0]?2:1);
-const NIV={0:{c:GRISN,t:'Sin dato'},1:{c:VERDE,t:'Bien'},2:{c:AMBAR,t:'Vigilar'},3:{c:ROJO,t:'Alerta'}};
+const NIV={0:{c:GRISN,t:'Sin dato'},1:{c:VERDE,t:'Bien'},2:{c:AMBAR,t:'Alerta'},3:{c:ROJO,t:'Alarma'}};
 function tile(t,v,u,n,extra,lab){const k={...NIV[n],...(lab?{t:lab}:{})};return `<div style="border-radius:10px;padding:9px 8px;text-align:center;background:${k.c}1f;border:2px solid ${k.c}">
  <div style="font-size:11px;color:var(--text2);font-weight:600">${t}</div>
  <div style="font-size:19px;font-weight:800;color:var(--text)">${v}<span style="font-size:10px;color:var(--text3)"> ${u}</span></div>
@@ -136,15 +136,15 @@ function calidad(){
     const n={fos:nivel(c.fosfatos_mgl,UMB.fos),amo:nivel(c.amonio_mgl,UMB.amo),tur:nivel(c.turbidez_ntu,UMB.tur),ph:nivel(c.ph,UMB.ph),ox:c.oxigeno_mgl==null?0:(c.oxigeno_mgl<5?3:1)};
     const peor=Math.max(...Object.values(n));
     const veces=c.fosfatos_mgl?Math.round(c.fosfatos_mgl/UMB.fos[0]):null;
-    const msg=peor===3?`<b>Alerta.</b> El agua del Guadarramilla llega al embalse con ${n.fos===3?'fosfatos unas <b>'+veces+' veces</b> por encima del umbral de alerta':'parámetros en alerta'}.`
-             :peor===2?'<b>Vigilar.</b> Algún parámetro está entre el umbral de alerta y el de alarma.'
+    const msg=peor===3?`<b>Alarma.</b> El agua del Guadarramilla llega al embalse con ${n.fos===3?'fosfatos de '+fmt(c.fosfatos_mgl,2)+' mg/L, unas <b>'+veces+' veces</b> el umbral de alerta de SIRA':'algún parámetro por encima del umbral de alarma'}.`
+             :peor===2?'<b>Alerta.</b> Algún parámetro está entre el umbral de alerta y el de alarma.'
              :'<b>Bien.</b> Todos los parámetros están por debajo de los umbrales de alerta.';
-    h+=`<div style="border-radius:10px;padding:10px 12px;margin-bottom:10px;background:${NIV[peor].c}22;border-left:6px solid ${NIV[peor].c};font-size:13px">${msg}<br><span style="font-size:11px;color:var(--text2)">Sonda del Viso (EAA-421), aguas arriba del embalse · ${hace(dt)}</span></div>
+    h+=`<div style="border-radius:10px;padding:10px 12px;margin-bottom:10px;background:${NIV[peor].c}22;border-left:6px solid ${NIV[peor].c};font-size:13px">${msg}<br><span style="font-size:11px;color:var(--text2)">Sonda de El Viso (EAA-421), aguas arriba del embalse · ${hace(dt)}</span></div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:7px">
-    ${tile('Fosfatos',fmt(c.fosfatos_mgl,2),'mg/L',n.fos)}${tile('Oxígeno',fmt(c.oxigeno_mgl,1),'mg/L',n.ox)}${tile('Amonio',fmt(c.amonio_mgl,2),'mg/L',n.amo)}
+    ${tile('Fosfatos',fmt(c.fosfatos_mgl,2),'mg/L',n.fos)}${tile('Oxígeno',fmt(c.oxigeno_mgl,1),'mg/L',n.ox,'',n.ox===3?'Bajo':null)}${tile('Amonio',fmt(c.amonio_mgl,2),'mg/L',n.amo)}
     ${tile('pH',fmt(c.ph,2),'',n.ph)}${tile('Turbidez',fmt(c.turbidez_ntu,1),'NTU',n.tur)}</div>`+cruce(c)+
     `<details style="margin-top:8px;font-size:11px;color:var(--text2)"><summary style="cursor:pointer;font-weight:600">Detalle técnico</summary>
-     <p style="margin:6px 0">Umbrales de alerta / alarma que publica SIRA para la EAA-421: fosfatos 0,40 / 1,00 mg/L · amonio 0,30 / 1,00 · pH 8,70 / 9,00 · turbidez 75 / 100 NTU. Oxígeno: mínimo 5 mg/L (RD 817/2015). Temperatura del agua ${fmt(c.temp_agua_c,1)} °C.</p>
+     <p style="margin:6px 0">Umbrales de alerta / alarma que publica SIRA para la EAA-421: fosfatos 0,40 / 1,00 mg/L · amonio 0,30 / 1,00 · pH 8,70 / 9,00 · turbidez 75 / 100 NTU. Oxígeno: mínimo 5 mg/L (referencia bueno/moderado del RD 817/2015; tipo de río por confirmar con la CHG). Temperatura del agua ${fmt(c.temp_agua_c,1)} °C.</p>
      <p style="margin:6px 0">La Colada (E2-40): nivel ${e?fmt(e.nivel_msnm,2):'—'} msnm · ${e?fmt(e.volumen_hm3,2):'—'} hm³ · salida ${e?fmt(e.q_salida_m3s,4):'—'} m³/s · medido ${de?hora(de):'—'}. Sonda medida ${hora(dt)}.</p>
      <p style="margin:6px 0">La sonda mide el río antes de entrar al embalse: indica lo que entra, no la calidad del agua embalsada. Lecturas automáticas sin validar en laboratorio; SIRA etiqueta el parámetro como «fosfatos» (expresión PO₄ o P a confirmar con la CHG).</p></details>`;
   }
@@ -172,11 +172,11 @@ function herramientas(){
   <table style="width:100%;font-size:11px;border-collapse:collapse"><tr style="color:var(--text3)"><td>Fuente</td><td>Qué da</td><td>Frecuencia de medida</td></tr>
   ${f('SAIH Guadalquivir (14 embalses)','Nivel, volumen y %','Instantáneo; la web lo lee cada 10 min. Datos no contrastados')}
   ${f('La Colada · estación E2-40 (SIRA)','Nivel, volumen, %, caudal de salida','Cada 10 min')}
-  ${f('Sonda del Viso · EAA-421 (SIRA)','Fosfatos, amonio, oxígeno, turbidez, pH, temperatura','Cada 15 min')}
-  ${f('Satélites Sentinel-2A y 2B (Copernicus)','Turbidez y clorofila de La Colada desde el espacio','Una imagen cada ~5 días (los dos satélites juntos); solo útil sin nubes')}
+  ${f('Sonda de El Viso · EAA-421 (SIRA)','Fosfatos, amonio, oxígeno, turbidez, pH, temperatura','Cada 15 min')}
+  ${f('Satélites Sentinel-2 (Copernicus)','Índices de turbidez y clorofila de La Colada, sin calibrar','Una imagen cada ~5 días; solo útil sin nubes')}
   ${f('Por conectar: sonda dentro de La Colada','Calidad del agua embalsada','No figura en las fuentes públicas')}
   ${f('Por conectar: sonda en Sierra Boyera','Calidad del agua embalsada','No figura en las fuentes públicas')}
-  ${f('Por conectar: aforo CR2-08','Caudal del río','Acceso restringido (401)')}</table>
+  ${f('Aforos CR2-07 y CR2-08 (SIRA)','Caudal del Guadamatilla aguas abajo de La Colada y del Zújar; no miden el Guadarramilla','Cada 10 min (resumen público de SIRA)')}</table>
   <p style="margin-top:6px;font-size:11px;color:var(--text2)">Esta página vuelve a leer los datos cada 30 segundos; el dato solo cambia cuando la fuente publica una medida nueva.</p></div>`;
 }
 function tabs(){
@@ -189,6 +189,8 @@ async function cargar(){
   const [d,sp,sira,eaa]=await Promise.all([j('./data/embalses.json'),j('./data/embalses_serie_prov.json'),j('./data/sira.json'),j('./data/eaa_EAA421_serie.json')]);
   if(!d||!(d.provincia||[]).length){dot.className='dot err';est.textContent='Sin datos de embalses';return}
   LISTA=d.provincia; SERIE=sp||{}; SIRA=sira; EAA=eaa;
+  const s40=sira&&(sira.embalses||[]).find(x=>x.cod==='E2-40'&&x.ok), l40=LISTA.find(x=>x.id==='E2-40'), c40=(d.embalses||[]).find(x=>x.id==='E2-40');
+  if(s40&&l40&&c40&&(!c40.fecha||utc(s40.hora_obs)>utc(c40.fecha))){Object.assign(l40,{volumen:s40.volumen_hm3,pct:s40.pct_capacidad,capacidad:s40.capacidad_hm3});c40.fecha=s40.hora_obs.replace(' ','T').slice(0,16);}
   const s=suma(LISTA);
   document.getElementById('h-pct').textContent=fmt(s.p,1)+' %';
   document.getElementById('h-pct').style.color=col(s.p);

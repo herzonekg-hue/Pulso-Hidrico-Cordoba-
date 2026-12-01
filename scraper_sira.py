@@ -114,15 +114,15 @@ ESTACIONES_OBJETIVO = {
         "nombre":  "Zújar en Guadamatilla",
         "tipo":    "aforo",
         "rio":     "Zújar / Guadamatilla",
-        "nota":    "Aforo en El Viso. Caudal que entra a La Colada por el Guadamatilla.",
+        "nota":    "Aforo SIRA «Zújar en Guadamatilla». No mide el Guadarramilla; ubicación exacta por confirmar con la CHG.",
     },
 }
 
 # Umbrales de alerta calidad (EAA-421)
-UMBRAL_FOSFATOS_ALERTA   = 0.4   # mg/L  (límite legal vertido = 1 mg/L pero alarma antes)
-UMBRAL_FOSFATOS_CRITICO  = 1.0   # mg/L  (límite legal)
-UMBRAL_AMONIO_ALERTA     = 0.5   # mg/L
-UMBRAL_AMONIO_CRITICO    = 1.0   # mg/L
+UMBRAL_FOSFATOS_ALERTA   = 0.4   # mg/L  umbral de alerta que publica SIRA para la EAA-421
+UMBRAL_FOSFATOS_CRITICO  = 1.0   # mg/L  umbral de alarma que publica SIRA (no es un límite legal)
+UMBRAL_AMONIO_ALERTA     = 0.3   # mg/L  umbral de alerta SIRA
+UMBRAL_AMONIO_CRITICO    = 1.0   # mg/L  umbral de alarma SIRA
 
 logging.basicConfig(
     level=logging.INFO,
