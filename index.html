@@ -841,11 +841,10 @@ body.perfil-tecnico .ciudadano-only { display: none; }
 
     <div class="sidebar-divider"></div>
     <div class="sidebar-footer">
-      Bloque I+D+i<br>
-      Jefe de Bloque: A. González<br>
+      Bloque I+D+i · AGS Norte de Córdoba<br>
       <br>
-      Datos: SINAC · SAIH CHG<br>
-      SIRA CHG · AEMET
+      Datos: SINAC · SAIH Guadalquivir<br>
+      SIRA Guadiana · Sentinel-2
     </div>
   </nav>
 
@@ -857,7 +856,7 @@ body.perfil-tecnico .ciudadano-only { display: none; }
       <div class="section-header">
         <div class="section-title">
           <span class="capa-label">Capa 3 · SINAC</span>
-          Calidad del Agua Potable
+          Calidad del agua potable
         </div>
         <div class="section-meta">
           <span class="status-pill sample" id="sinac-status-pill">Datos de ejemplo</span>
@@ -882,9 +881,9 @@ body.perfil-tecnico .ciudadano-only { display: none; }
           <div class="kpi-sub">AGS Norte de Córdoba</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label">Aptas</div>
+          <div class="kpi-label">Con análisis</div>
           <div class="kpi-value verde" id="kpi-verde">—</div>
-          <div class="kpi-sub">agua apta consumo</div>
+          <div class="kpi-sub">sin resolución de no aptitud</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-label">Alertas</div>
@@ -905,7 +904,7 @@ body.perfil-tecnico .ciudadano-only { display: none; }
       <div class="muni-grid" id="muni-grid"></div>
 
       <div class="nota-legal ciudadano-only">
-        <strong>Fuente:</strong> SINAC — Sistema de Información Nacional de Agua de Consumo. Ministerio de Sanidad. Consulta ciudadana. Los datos se actualizan cada 12 horas. Ante cualquier duda sobre la calidad del agua consulte con su Ayuntamiento o con el AGS Norte de Córdoba.
+        <strong>Fuente:</strong> volcado del SINAC (Sistema de Información Nacional de Agua de Consumo, Ministerio de Sanidad) publicado en elmapadelagua.com; la web lo consulta cada 12 horas. «Con datos analíticos» indica que hay análisis publicados, no una calificación de aptitud. Ante cualquier duda sobre la calidad del agua consulte con su Ayuntamiento o con el AGS Norte de Córdoba.
       </div>
       <div class="nota-legal tecnico-only">
         <strong>Nota técnica:</strong> Semáforo con lógica inamovible: Resolución de no aptitud vigente = ROJO siempre, independientemente de la calificación de los análisis. Scraper Playwright sobre acceso ciudadano SINAC. Actualización automática 06:00 y 18:00 (scheduler_sinac.sh). Para activar datos reales, ejecutar <code style="font-family:var(--font-mono);font-size:10.5px">python3 scraper_sinac.py --municipios "Pozoblanco" --visible --pausa 5</code> y verificar selectores.
@@ -1000,7 +999,7 @@ body.perfil-tecnico .ciudadano-only { display: none; }
       </div>
 
       <div class="nota-legal">
-        <strong>Fuente:</strong> SAIH Confederación Hidrográfica del Guadalquivir. GitHub Actions scraping cada 15 minutos. Código: github.com/herzonekg-hue/Pulso-Hidrico-Cordoba-
+        <strong>Fuente:</strong> SAIH Confederación Hidrográfica del Guadalquivir. La web lo lee cada 10 minutos. Código: github.com/herzonekg-hue/Pulso-Hidrico-Cordoba-
       </div>
     </section>
 
@@ -1009,7 +1008,7 @@ body.perfil-tecnico .ciudadano-only { display: none; }
       <div class="section-header">
         <div class="section-title">
           <span class="capa-label">Capa 3b · SIRA CHG Guadiana</span>
-          Estaciones de Calidad
+          Estaciones de calidad
         </div>
         <div class="section-meta">
           <span class="status-pill live" id="sira-status-pill">Cargando…</span>
@@ -1061,7 +1060,7 @@ body.perfil-tecnico .ciudadano-only { display: none; }
       </div>
 
       <div class="card">
-        <div class="card-title"><span class="icon">🌿</span> EAA-421 Guadarramilla — vertido difuso</div>
+        <div class="card-title"><span class="icon">🌿</span> EAA-421 Guadarramilla (El Viso), antes de La Colada</div>
         <div class="sira-table-wrap">
           <table class="sira-table" id="sira-table-eaa">
             <thead><tr>
@@ -1118,7 +1117,7 @@ body.perfil-tecnico .ciudadano-only { display: none; }
       </div>
 
       <div class="nota-legal">
-        <strong>Fuente y método:</strong> lluvia y temperatura de la estación meteorológica EM2-05 (Pozoblanco) y caudales de los aforos CR2-07 y CR2-08, todos de SIRA (Confederación Hidrográfica del Guadiana), registrados cada 10 minutos por el propio panel. Calidad de la sonda automática EAA-421 (Guadarramilla en El Viso), cada 15 minutos. La lluvia se publica como acumulado diario y el panel la convierte en incrementos por intervalo. El gráfico y la lectura se recalculan solos cada 10 minutos; no hay que pulsar nada. Las cifras de la sonda son lecturas automáticas sin validar en laboratorio. La previsión de AEMET se añadirá cuando el servidor del área tenga su clave.
+        <strong>Fuente y método:</strong> lluvia y temperatura de la estación meteorológica EM2-05 (Pozoblanco) y caudales de los aforos CR2-07 (Guadamatilla aguas abajo de La Colada) y CR2-08 (Zújar en Guadamatilla), todos de SIRA (Confederación Hidrográfica del Guadiana). Ninguno de los dos aforos está en el Guadarramilla: su caudal es solo una referencia regional, registrados cada 10 minutos por el propio panel. Calidad de la sonda automática EAA-421 (Guadarramilla en El Viso), cada 15 minutos. La lluvia se publica como acumulado diario y el panel la convierte en incrementos por intervalo. El gráfico y la lectura se recalculan solos cada 10 minutos; no hay que pulsar nada. Las cifras de la sonda son lecturas automáticas sin validar en laboratorio. La previsión de AEMET se añadirá cuando el servidor del área tenga su clave.
       </div>
     </section>
 
@@ -1127,7 +1126,7 @@ body.perfil-tecnico .ciudadano-only { display: none; }
       <div class="section-header">
         <div class="section-title">
           <span class="capa-label">Capa 4 · Sentinel-2 Copernicus</span>
-          Turbidez y Clorofila — La Colada
+          Turbidez y clorofila — La Colada
         </div>
         <div class="section-meta">
           <span class="status-pill" id="s2-pill">Sentinel-2</span>
@@ -1166,45 +1165,8 @@ body.perfil-tecnico .ciudadano-only { display: none; }
 //  DATOS EJEMPLO — reemplazados por sinac_calidad.json en prod
 // ============================================================
 
-const SINAC_DATA = {
-  meta: {
-    generado: "2026-11-14T09:00:00Z",
-    fecha_consulta_legible: "14 nov 2026 09:00",
-    fuente: "SINAC ciudadano (ejemplo)",
-    nota_legal: "Datos de ejemplo para visualización del panel. Activar con scraper_sinac.py.",
-    logica_semaforo: "Resolución no aptitud vigente = ROJO siempre."
-  },
-  resumen: { VERDE: 22, ROJO: 0, GRIS: 5 },
-  municipios: [
-    { municipio:"Pozoblanco",             semaforo:{color:"VERDE",icono:"🟢",texto:"Apta"},   calificacion:"Apta",   resolucion_no_apta:false, red:"Pozoblanco",    fecha_analisis:"oct 2026" },
-    { municipio:"Villanueva de Córdoba",  semaforo:{color:"VERDE",icono:"🟢",texto:"Apta"},   calificacion:"Apta",   resolucion_no_apta:false, red:"V. de Córdoba",  fecha_analisis:"oct 2026" },
-    { municipio:"Hinojosa del Duque",     semaforo:{color:"VERDE",icono:"🟢",texto:"Apta"},   calificacion:"Apta",   resolucion_no_apta:false, red:"Hinojosa",       fecha_analisis:"sep 2026" },
-    { municipio:"Añora",                  semaforo:{color:"VERDE",icono:"🟢",texto:"Apta"},   calificacion:"Apta",   resolucion_no_apta:false, red:"Añora",          fecha_analisis:"oct 2026" },
-    { municipio:"Dos Torres",             semaforo:{color:"VERDE",icono:"🟢",texto:"Apta"},   calificacion:"Apta",   resolucion_no_apta:false, red:"Dos Torres",     fecha_analisis:"oct 2026" },
-    { municipio:"El Viso",                semaforo:{color:"VERDE",icono:"🟢",texto:"Apta"},   calificacion:"Apta",   resolucion_no_apta:false, red:"El Viso",        fecha_analisis:"oct 2026" },
-    { municipio:"Villanueva del Duque",   semaforo:{color:"GRIS", icono:"⚫",texto:"Sin datos"},calificacion:null,  resolucion_no_apta:false, red:"—",              fecha_analisis:"—"        },
-    { municipio:"Alcaracejos",            semaforo:{color:"VERDE",icono:"🟢",texto:"Apta"},   calificacion:"Apta",   resolucion_no_apta:false, red:"Alcaracejos",    fecha_analisis:"oct 2026" },
-    { municipio:"Torrecampo",             semaforo:{color:"VERDE",icono:"🟢",texto:"Apta"},   calificacion:"Apta",   resolucion_no_apta:false, red:"Torrecampo",     fecha_analisis:"oct 2026" },
-    { municipio:"Santa Eufemia",          semaforo:{color:"VERDE",icono:"🟢",texto:"Apta"},   calificacion:"Apta",   resolucion_no_apta:false, red:"Sta. Eufemia",   fecha_analisis:"sep 2026" },
-    { municipio:"Fuente la Lancha",       semaforo:{color:"GRIS", icono:"⚫",texto:"Sin datos"},calificacion:null,  resolucion_no_apta:false, red:"—",              fecha_analisis:"—"        },
-    { municipio:"Belalcázar",             semaforo:{color:"VERDE",icono:"🟢",texto:"Apta"},   calificacion:"Apta",   resolucion_no_apta:false, red:"Belalcázar",     fecha_analisis:"oct 2026" },
-    { municipio:"Conquista",              semaforo:{color:"VERDE",icono:"🟢",texto:"Apta"},   calificacion:"Apta",   resolucion_no_apta:false, red:"Conquista",      fecha_analisis:"sep 2026" },
-    { municipio:"Guijo",                  semaforo:{color:"GRIS", icono:"⚫",texto:"Sin datos"},calificacion:null,  resolucion_no_apta:false, red:"—",              fecha_analisis:"—"        },
-    { municipio:"Villaralto",             semaforo:{color:"VERDE",icono:"🟢",texto:"Apta"},   calificacion:"Apta",   resolucion_no_apta:false, red:"Villaralto",     fecha_analisis:"oct 2026" },
-    { municipio:"Obejo",                  semaforo:{color:"VERDE",icono:"🟢",texto:"Apta"},   calificacion:"Apta",   resolucion_no_apta:false, red:"Obejo",          fecha_analisis:"sep 2026" },
-    { municipio:"Adamuz",                 semaforo:{color:"VERDE",icono:"🟢",texto:"Apta"},   calificacion:"Apta",   resolucion_no_apta:false, red:"Adamuz",         fecha_analisis:"oct 2026" },
-    { municipio:"Montoro",                semaforo:{color:"VERDE",icono:"🟢",texto:"Apta"},   calificacion:"Apta",   resolucion_no_apta:false, red:"Montoro",        fecha_analisis:"oct 2026" },
-    { municipio:"Cardeña",                semaforo:{color:"GRIS", icono:"⚫",texto:"Sin datos"},calificacion:null,  resolucion_no_apta:false, red:"—",              fecha_analisis:"—"        },
-    { municipio:"Espiel",                 semaforo:{color:"VERDE",icono:"🟢",texto:"Apta"},   calificacion:"Apta",   resolucion_no_apta:false, red:"Espiel",         fecha_analisis:"oct 2026" },
-    { municipio:"Villaviciosa de Córdoba",semaforo:{color:"VERDE",icono:"🟢",texto:"Apta"},   calificacion:"Apta",   resolucion_no_apta:false, red:"Villaviciosa",   fecha_analisis:"oct 2026" },
-    { municipio:"Fuente Obejuna",         semaforo:{color:"VERDE",icono:"🟢",texto:"Apta"},   calificacion:"Apta",   resolucion_no_apta:false, red:"F. Obejuna",     fecha_analisis:"oct 2026" },
-    { municipio:"Belmez",                 semaforo:{color:"VERDE",icono:"🟢",texto:"Apta"},   calificacion:"Apta",   resolucion_no_apta:false, red:"Belmez",         fecha_analisis:"oct 2026" },
-    { municipio:"Peñarroya-Pueblonuevo",  semaforo:{color:"VERDE",icono:"🟢",texto:"Apta"},   calificacion:"Apta",   resolucion_no_apta:false, red:"Peñarroya",      fecha_analisis:"oct 2026" },
-    { municipio:"Villaharta",             semaforo:{color:"VERDE",icono:"🟢",texto:"Apta"},   calificacion:"Apta",   resolucion_no_apta:false, red:"Villaharta",     fecha_analisis:"sep 2026" },
-    { municipio:"Guadalcázar",            semaforo:{color:"VERDE",icono:"🟢",texto:"Apta"},   calificacion:"Apta",   resolucion_no_apta:false, red:"Guadalcázar",    fecha_analisis:"sep 2026" },
-    { municipio:"Pedroche",               semaforo:{color:"VERDE",icono:"🟢",texto:"Apta"},   calificacion:"Apta",   resolucion_no_apta:false, red:"Pedroche",       fecha_analisis:"oct 2026" },
-  ]
-};
+// Sin datos de ejemplo: solo se pinta data/sinac_calidad.json
+const SINAC_DATA = { meta:{generado:null,fuente:'sin datos'}, resumen:{VERDE:0,ROJO:0,GRIS:0}, municipios:[] };
 
 // Embalses: data/embalses.json (scraper_embalses.py, GitHub Actions cada hora)
 
@@ -1220,7 +1182,7 @@ function renderSINAC(data) {
   document.getElementById('kpi-gris').textContent  = resumen.GRIS  || 0;
   document.getElementById('nb-alerta').textContent = resumen.ROJO  || 0;
   // Solo mostrar timestamp si los datos son reales (no de ejemplo)
-  const esDatoReal = meta.generado && meta.generado !== null && !meta.fuente.includes('ejemplo');
+  const esDatoReal = !!meta.generado && !String(meta.fuente || meta.fuente_principal || '').includes('ejemplo');
   document.getElementById('sinac-ts').textContent = esDatoReal ? ('🕐 ' + (meta.fecha_consulta_legible || '—')) : '';
 
   // Banner alertas
@@ -1247,7 +1209,7 @@ function renderMunicipios(municipios, filtro='') {
       <div class="muni-semaforo">${m.semaforo.icono}</div>
       <div class="muni-info">
         <div class="muni-nombre">${m.municipio}</div>
-        <div class="muni-estado ${c}">${m.semaforo.texto}</div>
+        <div class="muni-estado ${c}">${(m.semaforo.color==='VERDE' && m.calificacion && m.calificacion!=='Apta') ? m.calificacion : m.semaforo.texto}</div>
       </div>`;
     div.onclick = () => openModal(m);
     grid.appendChild(div);
@@ -1255,7 +1217,7 @@ function renderMunicipios(municipios, filtro='') {
 }
 
 function filtrarMunicipios(val) {
-  renderMunicipios(SINAC_DATA.municipios, val);
+  renderMunicipios((window._sinacDataActual || SINAC_DATA).municipios, val);
 }
 
 function openModal(m) {
@@ -1292,12 +1254,12 @@ function openModal(m) {
 function closeModal() { document.getElementById('muni-modal').classList.remove('open'); }
 
 // Estado de llenado de embalses (formato estándar del panel)
-const SEM_LLENADO_REF = 'Normal ≥ 60 % · vigilancia 40–60 % · bajo < 40 %';
+const SEM_LLENADO_REF = 'Más del 90 % · más de 70 a 90 % · 60 a 70 % · 40 a 60 % · menos del 40 % (semáforo propio, no escenario oficial de sequía)';
+const SEM_COL = p => { const r = Math.round(p*10)/10; return r>90?['#34b36b','Más del 90 %']:r>70?['#3b8de0','70–90 %']:r>=60?['#8e5fd6','60–70 %']:r>=40?['#c9d646','40–60 %']:['#e5483a','Menos del 40 %']; };
 function badgeLlenado(p) {
   if (p == null) return '<span class="param-badge param-gris">— S/D</span>';
-  return p >= 60 ? '<span class="param-badge param-ok">✓ Normal</span>'
-       : p >= 40 ? '<span class="param-badge param-warn">⚠ Vigilancia</span>'
-       :           '<span class="param-badge param-bad">✕ Bajo</span>';
+  const [c, t] = SEM_COL(p);
+  return `<span class="param-badge" style="background:${c}22;color:${c};border:1px solid ${c}">● ${t}</span>`;
 }
 function filasEmbalse(tbodyId, filas) {
   const tb = document.getElementById(tbodyId);
@@ -1344,8 +1306,8 @@ function pintarEmbalse(key, e) {
   pct.textContent = fmt(e.pct, 1) + ' %';
   document.getElementById(key + '-vol').textContent = fmt(e.volumen, e.volumen >= 100 ? 1 : 2) + ' hm³';
   bar.style.width = Math.min(100, e.pct) + '%';
-  bar.className = 'nivel-bar ' + (e.pct >= 60 ? 'alto' : e.pct >= 30 ? 'medio' : 'bajo');
-  const f = e.fecha ? new Date(e.fecha) : null;
+  bar.className = 'nivel-bar'; bar.style.background = SEM_COL(e.pct)[0]; pct.style.color = SEM_COL(e.pct)[0];
+  const f = e.fecha ? new Date(/SIRA/.test(e.fuente||'') && !/Z$/.test(e.fecha) ? e.fecha + 'Z' : e.fecha) : null;
   document.getElementById(key + '-ts').textContent = '🕐 ' + (f ? f.toLocaleString('es-ES', {day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit'}) + ' · ' + (e.fuente || 'SAIH') : '—');
 }
 
@@ -1487,6 +1449,8 @@ function aplicarReglaRojo(perfil) {
   renderMunicipios(data.municipios);
 }
 
+const horaLocal = t => { if (!t) return '—'; const d = new Date(String(t).replace(' ', 'T') + (/Z$/.test(t) ? '' : 'Z')); return isNaN(d) ? t : d.toLocaleString('es-ES', {timeZone:'Europe/Madrid', day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit'}); };
+const numES = (v, d) => v == null ? '—' : Number(v).toLocaleString('es-ES', {minimumFractionDigits:d, maximumFractionDigits:d});
 // ============================================================
 //  CARGA SIRA REAL (data/sira.json)
 // ============================================================
@@ -1502,15 +1466,15 @@ async function intentarCargarSIRA() {
     if (eaa && eaa.ok) {
       // KPI fosfatos
       const fEl = document.getElementById('sira-fosf');
-      if (fEl) fEl.textContent = eaa.fosfatos_mgl !== null ? eaa.fosfatos_mgl.toFixed(2) : '—';
+      if (fEl) fEl.textContent = numES(eaa.fosfatos_mgl, 2);
 
       // KPI conductividad
       const cEl = document.getElementById('sira-eaa-cond');
-      if (cEl) cEl.textContent = eaa.conductividad_uscm !== null ? Math.round(eaa.conductividad_uscm) : '—';
+      if (cEl) cEl.textContent = numES(eaa.conductividad_uscm, 0);
 
       // Timestamp
       const tsEl = document.getElementById('sira-eaa-ts');
-      if (tsEl) tsEl.textContent = '🕐 ' + (eaa.hora_obs || '—');
+      if (tsEl) tsEl.textContent = '🕐 ' + horaLocal(eaa.hora_obs) + ' (hora peninsular)';
 
       // Tabla EAA-421 — parámetros reales
       const eaaTbody = document.getElementById('sira-eaa-tbody');
@@ -1525,18 +1489,18 @@ async function intentarCargarSIRA() {
           { param:'pH',            valor: eaa.ph,                unidad:'—',     ref:'Alerta 8,70 · alarma 9,00 (umbrales SIRA)', estado: U(eaa.ph, 8.7, 9.0) },
           { param:'Conductividad', valor: eaa.conductividad_uscm, unidad:'µS/cm', ref:'Alerta 1.500 · alarma 2.500 (umbrales SIRA)', estado: U(eaa.conductividad_uscm, 1500, 2500) },
           { param:'Turbidez',      valor: eaa.turbidez_ntu,      unidad:'NTU',   ref:'Alerta 75 · alarma 100 (umbrales SIRA)', estado: U(eaa.turbidez_ntu, 75, 100) },
-          { param:'Oxígeno dis.',  valor: eaa.oxigeno_mgl,       unidad:'mg/L',  ref:'Mínimo 5 mg/L (límite bueno/moderado, RD 817/2015)', estado: eaa.oxigeno_mgl == null ? 'gris' : (eaa.oxigeno_mgl < 5 ? 'bad' : 'ok'), lbl: '✕ Bajo el mínimo' },
+          { param:'Oxígeno dis.',  valor: eaa.oxigeno_mgl,       unidad:'mg/L',  ref:'Mínimo 5 mg/L (referencia bueno/moderado del RD 817/2015; tipo de río por confirmar con la CHG)', estado: eaa.oxigeno_mgl == null ? 'gris' : (eaa.oxigeno_mgl < 5 ? 'bad' : 'ok'), lbl: '✕ Bajo el mínimo' },
           { param:'Temperatura',   valor: eaa.temp_agua_c,       unidad:'°C',    ref:'Informativo', estado: 'gris', lbl:'Informativo' },
         ].filter(p => p.valor !== null && p.valor !== undefined);
 
         eaaTbody.innerHTML = params.map(p => `
           <tr>
             <td>${p.param}</td>
-            <td style="font-family:var(--font-mono);font-weight:600">${typeof p.valor === 'number' ? (Number.isInteger(p.valor) ? p.valor : p.valor.toFixed(2)) : p.valor}</td>
+            <td style="font-family:var(--font-mono);font-weight:600">${typeof p.valor === 'number' ? numES(p.valor, Number.isInteger(p.valor) ? 0 : 2) : p.valor}</td>
             <td style="color:var(--fg-muted)">${p.unidad}</td>
             <td style="color:var(--fg-muted)">${p.ref}</td>
             <td><span class="param-badge param-${p.estado}">${
-              (p.estado==='bad' && p.lbl) ? p.lbl : (p.estado==='gris' && p.lbl) ? p.lbl : p.estado==='ok' ? '✓ OK' : p.estado==='warn' ? '⚠ Alerta' : p.estado==='bad' ? '✕ Excede' : '— S/D'
+              (p.estado==='bad' && p.lbl) ? p.lbl : (p.estado==='gris' && p.lbl) ? p.lbl : p.estado==='ok' ? '✓ Bien' : p.estado==='warn' ? '⚠ Alerta' : p.estado==='bad' ? '✕ Alarma' : '— S/D'
             }</span></td>
           </tr>`).join('');
 
@@ -1547,8 +1511,8 @@ async function intentarCargarSIRA() {
             banner.style.display = 'flex';
             const title = banner.querySelector('.alerta-title');
             const body  = banner.querySelector('.alerta-body');
-            if (title) title.textContent = '🔒 INTERNO · EAA-421 Guadarramilla — Parámetros críticos';
-            if (body)  body.textContent  = `Fosfatos: ${eaa.fosfatos_mgl} mg/L · Amonio: ${eaa.amonio_mgl} mg/L · O₂: ${eaa.oxigeno_mgl} mg/L · ${eaa.hora_obs}`;
+            if (title) title.textContent = 'Alarma · EAA-421 Guadarramilla (El Viso): parámetros por encima del umbral de alarma de SIRA';
+            if (body)  body.textContent  = `Fosfatos ${numES(eaa.fosfatos_mgl,2)} mg/L · amonio ${numES(eaa.amonio_mgl,2)} mg/L · oxígeno ${numES(eaa.oxigeno_mgl,2)} mg/L · ${horaLocal(eaa.hora_obs)}. Lecturas automáticas sin validar.`;
           }
         }
       }
@@ -1571,12 +1535,12 @@ async function intentarCargarSIRA() {
       const cap = (col.volumen_hm3 != null && col.pct_capacidad) ? col.volumen_hm3 / (col.pct_capacidad / 100) : null;
       const bSem = badgeLlenado(col.pct_capacidad);
       filasEmbalse('sira-colada-tbody', [
-        ['Nivel', fmtC(col.nivel_msnm, 2), 'msnm', 'NMN no incluido en la tabla pública de SIRA', bSem],
+        ['Nivel', fmtC(col.nivel_msnm, 2), 'msnm', 'NMN no incluido en la tabla pública de SIRA', '<span class="param-badge param-gris">Informativo</span>'],
         ['Volumen embalsado', fmtC(col.volumen_hm3, 2), 'hm³', cap ? 'Capacidad ' + fmtC(cap, 1) + ' hm³ (deducida de SIRA)' : '—', bSem],
         ['Llenado', fmtC(col.pct_capacidad, 1), '%', SEM_LLENADO_REF, bSem],
         ['Caudal de salida al río', fmtC(col.q_salida_m3s, 4), 'm³/s', 'Sin referencia pública', '<span class="param-badge param-gris">Informativo</span>'],
       ]);
-      if (coladaTs) coladaTs.textContent = '🕐 ' + (col.hora_obs || '—') + ' · SIRA Guadiana (CHG). No incluye calidad del agua del embalse.';
+      if (coladaTs) coladaTs.textContent = '🕐 ' + horaLocal(col.hora_obs) + ' · SIRA Guadiana (CHG). No incluye calidad del agua del embalse.';
     } else {
       if (coladaTbody) coladaTbody.innerHTML = `
         <tr><td colspan="5" style="text-align:center;color:var(--fg-muted);padding:18px 12px;font-size:13px">
@@ -1591,12 +1555,12 @@ async function intentarCargarSIRA() {
       const eaaOk = eaa && eaa.ok;
       const colOk = col && col.ok;
       if (eaaOk && !colOk) {
-        pill.textContent = 'EAA-421 en vivo · La Colada sin datos · ' + (d.generado ? d.generado.slice(0,16).replace('T',' ') + ' UTC' : '—');
+        pill.textContent = 'EAA-421 en vivo · La Colada sin datos · ' + (d.generado ? horaLocal(d.generado) : '—');
         pill.className = 'status-pill';
         pill.style.background = 'var(--ambar, #d97706)';
         pill.style.color = '#fff';
       } else if (eaaOk && colOk) {
-        pill.textContent = 'SIRA en vivo · ' + (d.generado ? d.generado.slice(0,16).replace('T',' ') + ' UTC' : '—');
+        pill.textContent = 'SIRA en vivo · ' + (d.generado ? horaLocal(d.generado) : '—');
         pill.className = 'status-pill live';
         pill.style = '';
       }
@@ -1672,13 +1636,13 @@ function updateTS() {
     w.className=''; w.style.cssText='background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:18px;display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start';
     w.innerHTML=`<img src="./data/sentinel2_thumb.jpg?${Date.now()}" alt="Imagen Sentinel-2 del embalse de La Colada" style="width:240px;max-width:100%;border-radius:10px;border:1px solid var(--border)">
     <div style="flex:1;min-width:240px">
-      <div style="display:inline-block;background:${col};color:#fff;font-weight:800;padding:4px 12px;border-radius:14px;font-size:13px">${i.semaforo||'—'}</div>
-      <p style="margin:10px 0 4px;font-size:14px;color:var(--fg)"><b>${i.observacion||'Sin observación'}</b></p>
+      <div style="display:inline-block;background:#8a98a5;color:#fff;font-weight:800;padding:4px 12px;border-radius:14px;font-size:13px">Índices sin calibrar</div>
+      <p style="margin:10px 0 4px;font-size:14px;color:var(--fg)"><b>${i.estado_agua==='agua_confirmada'?'Lámina de agua detectada':'Lámina de agua no confirmada'}; la calidad no se deduce de estos índices hasta calibrarlos con muestras.</b></p>
       <p style="margin:0 0 12px;font-size:12px;color:var(--fg-muted)">Imagen del ${m.fecha_legible||'—'} · nubosidad ${f(m.nubosidad_pct,1)} % · ${m.fuente||'Copernicus/Sentinel-2'}</p>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px">
         <div><div style="font-size:11px;color:var(--fg-muted)">Agua (NDWI)</div><div style="font-size:18px;font-weight:700">${f(i.ndwi_medio,2)}</div></div>
-        <div><div style="font-size:11px;color:var(--fg-muted)">Turbidez</div><div style="font-size:18px;font-weight:700">${turb}</div></div>
-        <div><div style="font-size:11px;color:var(--fg-muted)">Clorofila (ratio)</div><div style="font-size:18px;font-weight:700">${f(i.chl_ratio_medio,2)}</div></div>
+        <div><div style="font-size:11px;color:var(--fg-muted)">Turbidez (NDTI)</div><div style="font-size:18px;font-weight:700">${f(i.ndti_medio,2)}</div></div>
+        <div><div style="font-size:11px;color:var(--fg-muted)">Clorofila (índice)</div><div style="font-size:18px;font-weight:700">${f(i.chl_ratio_medio,2)}</div></div>
       </div>
     </div></div>`;
   }catch(e){ w.innerHTML='<div class="icon">🛰️</div><h3>Sin imagen disponible ahora</h3><p>La capa se actualiza sola cada día. Vuelve a intentarlo más tarde.</p>'; }
@@ -1760,15 +1724,16 @@ function pintaMeteo(D) {
   // ---- lectura automática del cruce ----
   const suma = m.reduce((s, r) => s + (r.ll > 0 ? r.ll : 0), 0);
   const med = (a, k) => { const v = a.map(r => r[k]).filter(z => z != null && !isNaN(z)); return v.length ? v.reduce((s, z) => s + z, 0) / v.length : null; };
-  const lluvias = m.filter(r => r.ll > 0);
+  const UMBRAL_LL = 5; // mm en 24 h: por debajo no se interpreta efecto de la lluvia
+  const lluvias = m.filter(r => r.ll > 0 && m.filter(z => z.t <= r.t && z.t > r.t - 24 * 3600e3).reduce((a, z) => a + (z.ll > 0 ? z.ll : 0), 0) >= UMBRAL_LL);
   let txt = `<b>En esta ventana</b> (${MET_H <= 48 ? MET_H + ' h' : Math.round(MET_H / 24) + ' días'}): lluvia acumulada en Pozoblanco ${f(suma, 1)} mm; fosfatos medios en EAA-421 ${f(med(q, 'po'), 2)} mg/L; turbidez media ${f(med(q, 'tu'), 1)} NTU; caudal máximo CR2-08 ${f(Math.max(...m.map(r => r.q8).filter(v => v != null)), 2)} m³/s.`;
   if (lluvias.length) {
     const t0 = lluvias[0].t, antes = q.filter(r => r.t < t0 && r.t >= t0 - 24 * 3600e3), despues = q.filter(r => r.t >= t0 && r.t <= t0 + 48 * 3600e3);
     const pa = med(antes, 'po'), pd = med(despues, 'po'), ta = med(antes, 'tu'), td = med(despues, 'tu');
-    txt += `<br><b>Respuesta a la primera lluvia</b> (${new Date(t0).toLocaleString('es-ES', { timeZone: 'Europe/Madrid', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}): fosfatos ${f(pa, 2)} → ${f(pd, 2)} mg/L y turbidez ${f(ta, 1)} → ${f(td, 1)} NTU (media 24 h antes frente a 48 h después).`;
-    if (pa != null && pd != null) txt += pd < pa ? ' El fosfato baja con la lluvia: dilución del caudal base (régimen de estiaje, carga de la depuradora).' : ' El fosfato sube con la lluvia: arrastre de la escorrentía de la cuenca.';
+    txt += `<br><b>Respuesta al primer episodio de lluvia (≥ ${UMBRAL_LL} mm en 24 h)</b> (${new Date(t0).toLocaleString('es-ES', { timeZone: 'Europe/Madrid', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}): fosfatos ${f(pa, 2)} → ${f(pd, 2)} mg/L y turbidez ${f(ta, 1)} → ${f(td, 1)} NTU (media 24 h antes frente a 48 h después).`;
+    if (pa != null && pd != null) txt += pd < pa ? ' El fosfato baja tras la lluvia: compatible con dilución del caudal base, en el que pesa el vertido continuo.' : ' El fosfato sube tras la lluvia: compatible con arrastre de la cuenca, a confirmar con más episodios.';
   } else {
-    txt += '<br>Sin lluvia registrada en la ventana: el río va en <b>caudal base</b>, el régimen en el que pesa más el vertido continuo.';
+    txt += suma > 0 ? `<br>Lluvia escasa en la ventana (${f(suma, 1)} mm, ningún día con ${UMBRAL_LL} mm o más): no se interpreta efecto sobre la calidad; el río va en <b>caudal base</b>, el régimen en el que pesa más el vertido continuo.` : '<br>Sin lluvia registrada en la ventana: el río va en <b>caudal base</b>, el régimen en el que pesa más el vertido continuo.';
   }
   if (M.length && M[0].t > ini) txt += `<br><span style="color:var(--fg-muted)">La serie de lluvia y caudal se registra desde el ${new Date(M[0].t).toLocaleString('es-ES',{timeZone:'Europe/Madrid',day:'2-digit',month:'2-digit',year:'numeric'})}; antes de esa fecha la ventana solo tiene datos de calidad.</span>`;
   document.getElementById('met-lectura').innerHTML = txt;
