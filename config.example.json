@@ -1,6 +1,9 @@
 {
-  "_aviso": "Copia este archivo a config.json. El archivo config.json NO debe subirse a GitHub (está en .gitignore).",
-  "aemet_api_key": "PON_TU_CLAVE_AEMET_AQUI",
+  "_aviso": "Copia este archivo a config.json y rellena los valores. config.json NUNCA se sube a GitHub ni a la carpeta web.",
+  "aemet_api_key": "PEDIR_A_ANTONIO",
+  "sentinel2_client_id": "PEDIR_A_ANTONIO",
+  "sentinel2_client_secret": "PEDIR_A_ANTONIO",
+  "sentinel2_bbox_la_colada": [-5.04, 38.47, -4.96, 38.56],
   "ntfy_topic": "",
   "ntfy_server": "https://ntfy.sh",
   "correo_smtp": "",

@@ -19,6 +19,8 @@ Fuente oficial: Copernicus Data Space Ecosystem (dataspace.copernicus.eu)
 Autor: Proyecto Hídrico — AGS Norte de Córdoba
 """
 
+from __future__ import annotations
+
 import json
 import logging
 import os
@@ -33,7 +35,7 @@ from pathlib import Path
 # ── Configuración ─────────────────────────────────────────────────────────────
 
 SCRIPT_DIR  = Path(__file__).parent
-CONFIG_PATH = SCRIPT_DIR / "config.json"
+CONFIG_PATH = Path(os.environ.get("HIDRICO_CONFIG") or (SCRIPT_DIR / "config.json"))
 SALIDA_DIR  = Path(os.environ.get("HIDRICO_SALIDA", SCRIPT_DIR / "data"))
 LOG_PATH    = SCRIPT_DIR / "sentinel2.log"
 
@@ -64,6 +66,15 @@ LOOKBACK_DAYS    = 30
 MAX_NUBOSIDAD    = 10   # %
 
 
+def _ctx_tls():
+    """Contexto TLS verificado. Solo si HIDRICO_TLS_INSEGURO=1 (red con inspección TLS cuya CA no
+    se puede instalar) se desactiva la verificación; es el último recurso."""
+    import ssl
+    if os.environ.get("HIDRICO_TLS_INSEGURO") == "1":
+        return ssl._create_unverified_context()
+    return ssl.create_default_context()
+
+
 # ── OAuth2 — obtener token ────────────────────────────────────────────────────
 
 def obtener_token(client_id: str, client_secret: str) -> str:
@@ -79,8 +90,7 @@ def obtener_token(client_id: str, client_secret: str) -> str:
         method="POST",
     )
     try:
-        import ssl
-        ctx = ssl._create_unverified_context()
+        ctx = _ctx_tls()
         with urllib.request.urlopen(req, context=ctx, timeout=30) as r:
             resp = json.loads(r.read().decode("utf-8"))
             token = resp.get("access_token")
@@ -114,8 +124,7 @@ def buscar_imagen(bbox: list, token: str) -> dict | None:
         "limit": 5,
     }).encode("utf-8")
 
-    import ssl
-    ctx = ssl._create_unverified_context()
+    ctx = _ctx_tls()
     req = urllib.request.Request(
         CATALOG_URL,
         data=payload,
@@ -265,8 +274,7 @@ function evaluatePixel(s) {
         }
     }).encode("utf-8")
 
-    import ssl
-    ctx = ssl._create_unverified_context()
+    ctx = _ctx_tls()
     stat_url = "https://sh.dataspace.copernicus.eu/api/v1/statistics"
     req = urllib.request.Request(
         stat_url,
@@ -333,8 +341,7 @@ function evaluatePixel(s) {
         "evalscript": evalscript_rgb,
     }).encode("utf-8")
 
-    import ssl
-    ctx = ssl._create_unverified_context()
+    ctx = _ctx_tls()
     req = urllib.request.Request(
         PROCESS_URL,
         data=payload,

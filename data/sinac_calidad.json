@@ -1,7 +1,7 @@
 {
   "meta": {
-    "generado": "2026-12-01T18:51:20Z",
-    "fecha_consulta_legible": "1 diciembre 2026 18:51",
+    "generado": "2026-12-04T05:56:16Z",
+    "fecha_consulta_legible": "4 diciembre 2026 05:56",
     "fuentes": [
       "elmapadelagua.com (volcado SINAC — Ministerio de Sanidad)"
     ],
@@ -244,7 +244,7 @@
       "cod_ine": "14047",
       "calificacion": "Con datos analíticos",
       "resolucion_no_apta": false,
-      "fecha_analisis": "2026-05-14",
+      "fecha_analisis": "2026-10-29",
       "semaforo": {
         "color": "VERDE",
         "icono": "🟢",
