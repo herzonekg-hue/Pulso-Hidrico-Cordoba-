@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GUAD² — Corredor Ecológico Binuclear · Mapa Técnico v4.9</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #f5f0e8;
+    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 20px;
+  }
+  .page {
+    background: #fdfaf4;
+    width: 820px;
+    border: 1px solid #c8b89a;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.18);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .header {
+    background: #15231D;
+    color: white;
+    padding: 18px 24px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .header-left h1 { font-size: 21px; font-weight: 700; letter-spacing: 1px; color: #7FD6C2; }
+  .header-left h2 { font-size: 11.5px; font-weight: 400; color: #b9cdc6; margin-top: 3px; letter-spacing: 0.3px; }
+  .header-badges { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; max-width: 250px; }
+  .badge { padding: 3px 9px; border-radius: 12px; font-size: 9.5px; font-weight: 600; letter-spacing: 0.3px; white-space: nowrap; }
+  .badge-zec { background: #2d6a4f; color: #b7e4c7; }
+  .badge-dma { background: #1a5276; color: #aed6f1; }
+  .badge-iot { background: #7E5109; color: #fad7a0; }
+  .main { display: flex; gap: 0; }
+  .map-col { flex: 0 0 540px; border-right: 1px solid #d5c9b0; background: #fdf8f0; position: relative; }
+  .sidebar { flex: 1; padding: 16px 14px; background: #fdfaf4; overflow: hidden; }
+  .footer { background: #15231D; color: #b9cdc6; font-size: 9px; padding: 6px 20px; display: flex; justify-content: space-between; }
+  .sidebar h3 { font-size: 10px; font-weight: 700; color: #15231D; text-transform: uppercase; letter-spacing: 0.8px; border-bottom: 1px solid #c8b89a; padding-bottom: 4px; margin-bottom: 8px; margin-top: 12px; }
+  .sidebar h3:first-child { margin-top: 0; }
+  .legend-item { display: flex; align-items: center; gap: 7px; margin-bottom: 5px; font-size: 9.5px; color: #2c2c2c; line-height: 1.3; }
+  .leg-swatch { width: 14px; height: 14px; border-radius: 2px; flex-shrink: 0; }
+  .tbl { width: 100%; border-collapse: collapse; font-size: 8.5px; }
+  .tbl th { background: #15231D; color: #7FD6C2; padding: 3px 5px; text-align: left; font-weight: 600; }
+  .tbl td { padding: 3px 5px; border-bottom: 1px solid #e8e0d0; vertical-align: top; color: #2c2c2c; }
+  .tbl tr:nth-child(even) td { background: #f5f0e8; }
+  .dot { width:8px;height:8px;border-radius:50%;display:inline-block; }
+  .nota-box { background: #e8f4f8; border-left: 3px solid #1F7A8C; padding: 6px 8px; font-size: 8.5px; color: #1a3a4a; margin-top: 6px; line-height: 1.5; border-radius: 0 3px 3px 0; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="header">
+    <div class="header-left">
+      <h1>GUAD² · CORREDOR ECOLÓGICO BINUCLEAR</h1>
+      <h2>Guadarramilla (≈25 km libres de la EDAR a la cola del embalse) → Embalse La Colada (río Guadamatilla) → ETAP Sierra Boyera · ~80.000 hab · 27 municipios</h2>
+    </div>
+    <div class="header-badges">
+      <span class="badge badge-zec">Red Natura: ZEC Guadamatilla</span>
+      <span class="badge badge-dma">DMA Art. 7</span>
+      <span class="badge badge-iot">IoT Monit.</span>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="map-col">
+<svg viewBox="0 0 540 1120" xmlns="http://www.w3.org/2000/svg" width="540" height="1120" style="display:block;">
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fdf8f0"/>
+      <stop offset="100%" stop-color="#f5efe0"/>
+    </linearGradient>
+    <linearGradient id="river-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2a9dc8"/>
+      <stop offset="100%" stop-color="#1a6fa0"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="1" dy="1" stdDeviation="1.5" flood-color="#00000033"/>
+    </filter>
+    <filter id="lshadow">
+      <feDropShadow dx="0.5" dy="0.5" stdDeviation="1" flood-color="#00000022"/>
+    </filter>
+  </defs>
+
+  <rect width="540" height="1120" fill="url(#paper)"/>
+
+  <g opacity="0.06" stroke="#8B6914" stroke-width="0.5" fill="none">
+    <path d="M 0 200 Q 100 190 200 205 Q 300 215 400 198 Q 480 188 540 195"/>
+    <path d="M 0 450 Q 150 440 270 455 Q 380 465 540 448"/>
+    <path d="M 0 700 Q 120 690 250 705 Q 380 718 540 700"/>
+    <path d="M 0 950 Q 180 940 300 952 Q 420 962 540 945"/>
+  </g>
+
+  <path d="M 270 60 C 265 150 275 250 270 364 C 265 480 275 580 270 666 C 265 760 275 860 270 1060"
+        stroke="#a8d8ea" stroke-width="11" fill="none" opacity="0.4"/>
+  <path d="M 270 60 C 265 150 275 250 270 364 C 265 480 275 580 270 666 C 265 760 275 860 270 1060"
+        stroke="url(#river-grad)" stroke-width="6" fill="none" filter="url(#glow)" stroke-linecap="round"/>
+  <g fill="#1a6fa0" opacity="0.6">
+    <polygon points="270,180 266,170 274,170"/>
+    <polygon points="270,420 266,410 274,410"/>
+    <polygon points="270,760 266,750 274,750"/>
+    <polygon points="270,980 266,970 274,970"/>
+  </g>
+
+  <g font-size="8.5" fill="#5a4a2a" font-family="monospace" font-weight="600">
+    <line x1="258" y1="60" x2="275" y2="60" stroke="#8B6914" stroke-width="1"/>
+    <text x="253" y="63" text-anchor="end">km 0</text>
+    <line x1="258" y1="260" x2="275" y2="260" stroke="#8B6914" stroke-width="1"/>
+    <text x="253" y="263" text-anchor="end">km 5</text>
+    <line x1="258" y1="460" x2="275" y2="460" stroke="#8B6914" stroke-width="1"/>
+    <text x="253" y="463" text-anchor="end">km 10</text>
+    <line x1="258" y1="660" x2="275" y2="660" stroke="#8B6914" stroke-width="1"/>
+    <text x="253" y="663" text-anchor="end">km 15</text>
+    <line x1="258" y1="860" x2="275" y2="860" stroke="#8B6914" stroke-width="1"/>
+    <text x="253" y="863" text-anchor="end">km 20</text>
+    <line x1="258" y1="1060" x2="275" y2="1060" stroke="#8B6914" stroke-width="1"/>
+    <text x="253" y="1063" text-anchor="end">km 25</text>
+  </g>
+
+  <!-- km 0: EDAR -->
+  <circle cx="270" cy="60" r="8" fill="#c0392b" stroke="white" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="270" y="63" font-size="7" fill="white" text-anchor="middle" font-weight="700">P</text>
+  <line x1="278" y1="60" x2="340" y2="60" stroke="#c0392b" stroke-width="1" stroke-dasharray="3,2" opacity="0.7"/>
+  <rect x="341" y="45" width="172" height="30" rx="3" fill="white" stroke="#c0392b" stroke-width="1.5" filter="url(#lshadow)"/>
+  <rect x="341" y="45" width="6" height="30" rx="3" fill="#c0392b"/>
+  <text x="354" y="57" font-size="8.5" fill="#c0392b" font-weight="700">EDAR Pozoblanco</text>
+  <text x="354" y="69" font-size="7.5" fill="#555">Vertido autorizado ≈63,5 l/s medios</text>
+
+  <!-- HCVP · THERESA (fuera de la escala km; km 0 = vertido de la EDAR) -->
+  <line x1="201" y1="59" x2="262" y2="60" stroke="#B03A6F" stroke-width="1" stroke-dasharray="3,2" opacity="0.8"/>
+  <rect x="38" y="36" width="162" height="46" rx="3" fill="white" stroke="#B03A6F" stroke-width="1.5" filter="url(#lshadow)"/>
+  <rect x="194" y="36" width="6" height="46" rx="3" fill="#B03A6F"/>
+  <text x="48" y="48" font-size="8.5" fill="#B03A6F" font-weight="700">HCVP · Proyecto THERESA</text>
+  <text x="48" y="59" font-size="7.5" fill="#555">Pretratamiento en el hospital</text>
+  <text x="48" y="69" font-size="7.5" fill="#888">Fármacos, metales y contrastes</text>
+  <text x="48" y="78" font-size="7" fill="#B03A6F" font-style="italic">Antes de la red y de la EDAR</text>
+
+  <!-- METland km 1-3 -->
+  <rect x="254" y="100" width="32" height="80" rx="5" fill="#7B4F9E" opacity="0.18" stroke="#7B4F9E" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <g fill="#7B4F9E" opacity="0.65"><rect x="262" y="114" width="16" height="4" rx="1"/><rect x="262" y="138" width="16" height="4" rx="1"/><rect x="262" y="162" width="16" height="4" rx="1"/></g>
+  <line x1="254" y1="140" x2="201" y2="120" stroke="#7B4F9E" stroke-width="1" stroke-dasharray="3,2" opacity="0.8"/>
+  <rect x="38" y="84" width="162" height="76" rx="3" fill="white" stroke="#7B4F9E" stroke-width="1.5" filter="url(#lshadow)"/>
+  <rect x="194" y="84" width="6" height="76" rx="3" fill="#7B4F9E"/>
+  <text x="48" y="98" font-size="8.5" fill="#7B4F9E" font-weight="700">METland de cabecera</text>
+  <text x="48" y="109" font-size="7.5" fill="#555">km 1-3 · toma lateral 5-10 l/s</text>
+  <text x="48" y="120" font-size="7.5" fill="#555">Parcelas 115/118 Añora (7.457 m²)</text>
+  <text x="48" y="131" font-size="7.5" fill="#888">IMDEA Agua · METfilter S.L.</text>
+  <text x="48" y="142" font-size="7" fill="#7B4F9E" font-style="italic">Afino del río, no terciario EDAR</text>
+  <text x="48" y="153" font-size="7" fill="#B03A6F" font-style="italic">Opción año 0: celda de sustrato para P</text>
+
+  <!-- B1 -->
+  <rect x="263" y="180" width="14" height="80" rx="3" fill="#4E7A34" opacity="0.25"/>
+  <circle cx="270" cy="180" r="5" fill="#4E7A34" stroke="white" stroke-width="1"/>
+  <circle cx="270" cy="260" r="5" fill="#4E7A34" stroke="white" stroke-width="1"/>
+  <line x1="262" y1="220" x2="201" y2="190" stroke="#4E7A34" stroke-width="1" stroke-dasharray="3,2" opacity="0.7"/>
+  <rect x="38" y="164" width="162" height="40" rx="3" fill="white" stroke="#4E7A34" stroke-width="1.5" filter="url(#lshadow)"/>
+  <rect x="194" y="164" width="6" height="40" rx="3" fill="#4E7A34"/>
+  <text x="48" y="178" font-size="8.5" fill="#4E7A34" font-weight="700">B1 · Franjas Ribereñas</text>
+  <text x="48" y="189" font-size="7.5" fill="#555">km 3-5 · 6 ha · álamos/sauces</text>
+
+  <!-- S1 (km 1) -->
+  <polygon points="270,93 276,100 270,107 264,100" fill="#E67E22" stroke="white" stroke-width="1.5" filter="url(#shadow)"/>
+  <line x1="276" y1="100" x2="320" y2="110" stroke="#E67E22" stroke-width="1" stroke-dasharray="3,2" opacity="0.7"/>
+  <rect x="321" y="96" width="190" height="32" rx="3" fill="white" stroke="#E67E22" stroke-width="1.5" filter="url(#lshadow)"/>
+  <rect x="321" y="96" width="5" height="32" rx="3" fill="#E67E22"/>
+  <text x="332" y="109" font-size="8" fill="#E67E22" font-weight="700">S₁ — Sonda IoT centinela · km 1</text>
+  <text x="332" y="120" font-size="7" fill="#555">Carga que recibe el río, en la toma del METland</text>
+
+  <!-- B-R1 -->
+  <rect x="263" y="303" width="14" height="61" rx="3" fill="#B9853A" opacity="0.3"/>
+  <g stroke="#B9853A" stroke-width="2" fill="none" opacity="0.9">
+    <polyline points="263,312 270,318 277,312"/>
+    <polyline points="263,324 270,330 277,324"/>
+    <polyline points="263,336 270,342 277,336"/>
+    <polyline points="263,348 270,354 277,348"/>
+  </g>
+  <line x1="263" y1="334" x2="201" y2="334" stroke="#B9853A" stroke-width="1" stroke-dasharray="3,2" opacity="0.7"/>
+  <rect x="38" y="313" width="162" height="50" rx="3" fill="white" stroke="#B9853A" stroke-width="1.5" filter="url(#lshadow)"/>
+  <rect x="194" y="313" width="6" height="50" rx="3" fill="#B9853A"/>
+  <text x="48" y="328" font-size="8.5" fill="#B9853A" font-weight="700">B-R1 · Rápidos de Piedra</text>
+  <text x="48" y="339" font-size="7.5" fill="#555">km 6-8 · granito/cuarcita autóctona</text>
+  <text x="48" y="359" font-size="7" fill="#c0392b" font-style="italic">Autorización art. 78 RDPH</text>
+
+  <!-- P-1 -->
+  <ellipse cx="270" cy="384" rx="10" ry="16" fill="#8B5A2B" opacity="0.35"/>
+  <ellipse cx="270" cy="384" rx="6" ry="10" fill="#8B5A2B" opacity="0.6"/>
+  <line x1="280" y1="384" x2="330" y2="372" stroke="#8B5A2B" stroke-width="1" stroke-dasharray="3,2" opacity="0.7"/>
+  <rect x="331" y="358" width="185" height="52" rx="3" fill="white" stroke="#8B5A2B" stroke-width="1.5" filter="url(#lshadow)"/>
+  <rect x="331" y="358" width="6" height="52" rx="3" fill="#8B5A2B"/>
+  <text x="344" y="371" font-size="8.5" fill="#8B5A2B" font-weight="700">P-1 · Pozas de Refugio</text>
+  <text x="344" y="382" font-size="7.5" fill="#555">km 7-9 · excav. 1,0-1,5 m + bloques</text>
+  <text x="344" y="392" font-size="7.5" fill="#888">Refugio piscícola · retención sed.</text>
+  <text x="344" y="402" font-size="7" fill="#888">Recarga hiporreica · sin mant.</text>
+
+  <!-- B2 -->
+  <rect x="263" y="394" width="14" height="40" rx="2" fill="#1F7A8C" opacity="0.2"/>
+  <line x1="263" y1="414" x2="201" y2="425" stroke="#1F7A8C" stroke-width="1" stroke-dasharray="3,2" opacity="0.7"/>
+  <rect x="38" y="410" width="162" height="40" rx="3" fill="white" stroke="#1F7A8C" stroke-width="1.5" filter="url(#lshadow)"/>
+  <rect x="194" y="410" width="6" height="40" rx="3" fill="#1F7A8C"/>
+  <text x="48" y="422" font-size="8.5" fill="#1F7A8C" font-weight="700">B2 · Microhumedales HSSF</text>
+  <text x="48" y="433" font-size="7.5" fill="#555">km 8-10 · 3 tributarios de margen</text>
+  <text x="48" y="443" font-size="7.5" fill="#888">a identificar con MDT</text>
+
+  <!-- EAA-421 (km 13,6) -->
+  <rect x="262" y="596" width="16" height="16" rx="2" fill="#1a5276" stroke="white" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="270" y="608" font-size="6.5" fill="white" text-anchor="middle" font-weight="700">CHG</text>
+  <line x1="278" y1="604" x2="330" y2="606" stroke="#1a5276" stroke-width="1" stroke-dasharray="3,2" opacity="0.8"/>
+  <rect x="331" y="584" width="196" height="46" rx="3" fill="white" stroke="#1a5276" stroke-width="1.5" filter="url(#lshadow)"/>
+  <rect x="331" y="584" width="6" height="46" rx="3" fill="#1a5276"/>
+  <text x="344" y="597" font-size="8.5" fill="#1a5276" font-weight="700">EAA-421 · estación CHG existente</text>
+  <text x="344" y="608" font-size="7.5" fill="#555">km 13,6 · El Viso · SIRA, lectura cada 15 min</text>
+  <text x="344" y="618" font-size="7.5" fill="#888">PO₄ mediana 9,07 mg/l (2024-2026)</text>
+  <text x="344" y="627" font-size="7" fill="#1a5276" font-style="italic">1,4 km aguas arriba del H2: su entrada</text>
+
+
+  <!-- km 12-20 -->
+  <rect x="255" y="462" width="30" height="168" rx="4" fill="#2d6a4f" opacity="0.06"/>
+  <text x="308" y="482" font-size="7" fill="#2d6a4f" font-style="italic" opacity="0.85">↓ corredor libre</text>
+  <text x="308" y="495" font-size="7" fill="#2d6a4f" font-style="italic" opacity="0.85">km 10 – 15</text>
+  <text x="308" y="508" font-size="6.5" fill="#2d6a4f" opacity="0.7">solo PT-1 y la EAA-421</text>
+  
+  <text x="308" y="560" font-size="6.5" fill="#2d6a4f" font-weight="700" opacity="0.85">Guadarramilla: cauce</text>
+  <text x="308" y="572" font-size="6.5" fill="#2d6a4f" font-weight="700" opacity="0.85">fuera de ZEC</text>
+
+
+  <!-- PT-1 -->
+  <ellipse cx="270" cy="546" rx="11" ry="18" fill="#3D5A80" opacity="0.3"/>
+  <ellipse cx="270" cy="546" rx="7" ry="11" fill="#3D5A80" opacity="0.7"/>
+  <line x1="259" y1="546" x2="201" y2="546" stroke="#3D5A80" stroke-width="1" stroke-dasharray="3,2" opacity="0.8"/>
+  <rect x="38" y="524" width="162" height="46" rx="3" fill="white" stroke="#3D5A80" stroke-width="1.5" filter="url(#lshadow)"/>
+  <rect x="194" y="524" width="6" height="46" rx="3" fill="#3D5A80"/>
+  <text x="48" y="538" font-size="8.5" fill="#3D5A80" font-weight="700">PT-1 · Poza de inercia térmica</text>
+  <text x="48" y="549" font-size="7.5" fill="#555">km 11-13 · 1,5-2 m · acuífero aluvial</text>
+  <text x="48" y="560" font-size="7.5" fill="#888">Refugio entre P-1 y P-2 · sin mant.</text>
+
+  <!-- H2 -->
+  <rect x="254" y="636" width="32" height="60" rx="4" fill="#1F7A8C" opacity="0.2" stroke="#1F7A8C" stroke-width="1" stroke-dasharray="4,2"/>
+  <g stroke="#1F7A8C" stroke-width="1.5" opacity="0.7">
+    <line x1="264" y1="690" x2="264" y2="650"/>
+    <ellipse cx="264" cy="648" rx="3" ry="5" fill="#1F7A8C" opacity="0.5"/>
+    <line x1="271" y1="693" x2="271" y2="648"/>
+    <ellipse cx="271" cy="646" rx="3" ry="5" fill="#1F7A8C" opacity="0.5"/>
+    <line x1="278" y1="690" x2="278" y2="652"/>
+    <ellipse cx="278" cy="650" rx="3" ry="5" fill="#1F7A8C" opacity="0.5"/>
+  </g>
+  <line x1="286" y1="666" x2="330" y2="655" stroke="#1F7A8C" stroke-width="1" stroke-dasharray="3,2" opacity="0.7"/>
+  <rect x="331" y="634" width="190" height="62" rx="3" fill="white" stroke="#1F7A8C" stroke-width="1.5" filter="url(#lshadow)"/>
+  <rect x="331" y="634" width="6" height="62" rx="3" fill="#1F7A8C"/>
+  <text x="344" y="648" font-size="8.5" fill="#1F7A8C" font-weight="700">H2 · Humedal híbrido VF + HSSF</text>
+  <text x="344" y="659" font-size="7.5" fill="#555">km 15 · vertical (nitrifica) + horizontal</text>
+  <text x="344" y="670" font-size="7.5" fill="#888">Amonio → nitrato → N₂ · sifón sin energía</text>
+  <rect x="344" y="675" width="168" height="16" rx="2" fill="#7B4F9E" opacity="0.12"/>
+  <text x="350" y="686" font-size="7.5" fill="#7B4F9E" font-weight="700">⚡ AIREABLE · difusores embebidos</text>
+  <text x="350" y="694" font-size="6.5" fill="#7B4F9E">Soplante solar si la campaña año 0 lo exige</text>
+
+  <!-- B-R2 -->
+  <rect x="263" y="727" width="14" height="60" rx="3" fill="#B9853A" opacity="0.3"/>
+  <g stroke="#B9853A" stroke-width="2" fill="none" opacity="0.9">
+    <polyline points="263,736 270,742 277,736"/>
+    <polyline points="263,748 270,754 277,748"/>
+    <polyline points="263,760 270,766 277,760"/>
+    <polyline points="263,772 270,778 277,772"/>
+  </g>
+  <line x1="263" y1="757" x2="201" y2="757" stroke="#B9853A" stroke-width="1" stroke-dasharray="3,2" opacity="0.7"/>
+  <rect x="38" y="738" width="162" height="50" rx="3" fill="white" stroke="#B9853A" stroke-width="1.5" filter="url(#lshadow)"/>
+  <rect x="194" y="738" width="6" height="50" rx="3" fill="#B9853A"/>
+  <text x="48" y="753" font-size="8.5" fill="#B9853A" font-weight="700">B-R2 · Rápidos de Piedra</text>
+  <text x="48" y="764" font-size="7.5" fill="#555">km 16-18 · reaireación antes del afino</text>
+  <text x="48" y="784" font-size="7" fill="#c0392b" font-style="italic">Autorización art. 78 RDPH</text>
+
+  <!-- P-2 -->
+  <ellipse cx="270" cy="800" rx="10" ry="16" fill="#8B5A2B" opacity="0.35"/>
+  <ellipse cx="270" cy="800" rx="6" ry="10" fill="#8B5A2B" opacity="0.6"/>
+  <line x1="280" y1="800" x2="330" y2="790" stroke="#8B5A2B" stroke-width="1" stroke-dasharray="3,2" opacity="0.7"/>
+  <rect x="331" y="774" width="185" height="52" rx="3" fill="white" stroke="#8B5A2B" stroke-width="1.5" filter="url(#lshadow)"/>
+  <rect x="331" y="774" width="6" height="52" rx="3" fill="#8B5A2B"/>
+  <text x="344" y="787" font-size="8.5" fill="#8B5A2B" font-weight="700">P-2 · Pozas de Refugio</text>
+  <text x="344" y="798" font-size="7.5" fill="#555">km 17-19 · excav. 1,0-1,5 m + bloques</text>
+  <text x="344" y="808" font-size="7.5" fill="#888">Trampa sedimentos finos post-H2</text>
+  <text x="344" y="818" font-size="7" fill="#888">Continuidad biológica en estiaje</text>
+
+  <!-- S2 (km 19) -->
+  <polygon points="270,811 276,818 270,825 264,818" fill="#E67E22" stroke="white" stroke-width="1.5" filter="url(#shadow)"/>
+  <line x1="264" y1="818" x2="210" y2="855" stroke="#E67E22" stroke-width="1" stroke-dasharray="3,2" opacity="0.7"/>
+  <rect x="38" y="842" width="172" height="34" rx="3" fill="white" stroke="#E67E22" stroke-width="1.5" filter="url(#lshadow)"/>
+  <rect x="38" y="842" width="5" height="34" rx="3" fill="#E67E22"/>
+  <text x="49" y="855" font-size="8" fill="#E67E22" font-weight="700">S₂ — Sonda IoT centinela · km 19</text>
+  <text x="49" y="866" font-size="7" fill="#555">Salida del H2 y de los rápidos; entrada al H3</text>
+
+  <!-- PT-2 -->
+  <ellipse cx="270" cy="896" rx="10" ry="14" fill="#3D5A80" opacity="0.3"/>
+  <ellipse cx="270" cy="896" rx="6" ry="9" fill="#3D5A80" opacity="0.7"/>
+  <line x1="260" y1="896" x2="201" y2="900" stroke="#3D5A80" stroke-width="1" stroke-dasharray="3,2" opacity="0.8"/>
+  <rect x="38" y="880" width="162" height="40" rx="3" fill="white" stroke="#3D5A80" stroke-width="1.5" filter="url(#lshadow)"/>
+  <rect x="194" y="880" width="6" height="40" rx="3" fill="#3D5A80"/>
+  <text x="48" y="894" font-size="8.5" fill="#3D5A80" font-weight="700">PT-2 · Poza de inercia térmica</text>
+  <text x="48" y="905" font-size="7.5" fill="#555">km 20-21 · antes del afino</text>
+  <text x="48" y="915" font-size="7" fill="#888">Reservorio biológico en estiaje</text>
+
+  <!-- H3 -->
+  <rect x="254" y="909" width="32" height="151" rx="6" fill="#2d6a4f" opacity="0.15" stroke="#2d6a4f" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <g fill="#2d6a4f" opacity="0.5">
+    <rect x="262" y="930" width="16" height="4" rx="1"/>
+    <rect x="262" y="950" width="16" height="4" rx="1"/>
+    <rect x="262" y="970" width="16" height="4" rx="1"/>
+    <rect x="262" y="990" width="16" height="4" rx="1"/>
+    <rect x="262" y="1010" width="16" height="4" rx="1"/>
+    <rect x="262" y="1030" width="16" height="4" rx="1"/>
+  </g>
+  <line x1="286" y1="985" x2="330" y2="975" stroke="#2d6a4f" stroke-width="1" stroke-dasharray="3,2" opacity="0.7"/>
+  <rect x="331" y="936" width="196" height="92" rx="3" fill="white" stroke="#2d6a4f" stroke-width="1.5" filter="url(#lshadow)"/>
+  <rect x="331" y="936" width="6" height="92" rx="3" fill="#2d6a4f"/>
+  <text x="344" y="955" font-size="8.5" fill="#2d6a4f" font-weight="700">H3 · Humedal de afino + retención</text>
+  <text x="344" y="966" font-size="7.5" fill="#555">km 21-25 · laguna temporal tipo 3170*</text>
+  <text x="344" y="977" font-size="7.5" fill="#888">Llanura de retención de crecidas</text>
+  <text x="344" y="988" font-size="7.5" fill="#888">Aliviadero lateral de labio fijo</text>
+  <text x="344" y="999" font-size="7.5" fill="#888">Sin METland en este tramo (v3.2)</text>
+  <text x="344" y="1010" font-size="7" fill="#c0392b" font-style="italic">Parcelas y MDT del km 21-25 pendientes</text>
+  <text x="344" y="1021" font-size="7" fill="#c0392b" font-style="italic">y encaje con la derivación de 2013</text>
+
+  <!-- S3 (km 24,6) -->
+  <polygon points="270,1037 276,1044 270,1051 264,1044" fill="#E67E22" stroke="white" stroke-width="1.5" filter="url(#shadow)"/>
+  <line x1="264" y1="1044" x2="210" y2="1015" stroke="#E67E22" stroke-width="1" stroke-dasharray="3,2" opacity="0.7"/>
+  <rect x="38" y="990" width="172" height="34" rx="3" fill="white" stroke="#E67E22" stroke-width="1.5" filter="url(#lshadow)"/>
+  <rect x="38" y="990" width="5" height="34" rx="3" fill="#E67E22"/>
+  <text x="49" y="1003" font-size="8" fill="#E67E22" font-weight="700">S₃ — Sonda IoT centinela · km 24-25</text>
+  <text x="49" y="1014" font-size="7" fill="#555">Salida del H3, sobre la cota de oscilación (MDT)</text>
+
+  <!-- km 25: cola del embalse -->
+  <circle cx="270" cy="1060" r="9" fill="#1F7A8C" stroke="white" stroke-width="2" filter="url(#shadow)"/>
+  <text x="270" y="1064" font-size="7" fill="white" text-anchor="middle" font-weight="700">↓</text>
+  <line x1="261" y1="1060" x2="201" y2="1060" stroke="#1F7A8C" stroke-width="1" stroke-dasharray="3,2" opacity="0.7"/>
+  <rect x="38" y="1044" width="162" height="32" rx="3" fill="white" stroke="#1F7A8C" stroke-width="1.5" filter="url(#lshadow)"/>
+  <rect x="194" y="1044" width="6" height="32" rx="3" fill="#1F7A8C"/>
+  <text x="48" y="1057" font-size="8.5" fill="#1F7A8C" font-weight="700">Cola de La Colada (km ≈25)</text>
+  <text x="48" y="1068" font-size="7.5" fill="#555">Contorno del embalse · 57,7 hm³</text>
+
+  <g transform="translate(20, 1090)">
+    <rect x="0" y="0" width="200" height="4" fill="none" stroke="#8B6914" stroke-width="1"/>
+    <rect x="0" y="0" width="100" height="4" fill="#8B6914" opacity="0.5"/>
+    <rect x="100" y="0" width="100" height="4" fill="#8B6914" opacity="0.2"/>
+    <text x="0" y="14" font-size="7.5" fill="#5a4a2a" font-family="monospace">0</text>
+    <text x="88" y="14" font-size="7.5" fill="#5a4a2a" font-family="monospace">2,5 km</text>
+    <text x="190" y="14" font-size="7.5" fill="#5a4a2a" font-family="monospace">5 km</text>
+  </g>
+  <text x="228" y="1100" font-size="6.5" fill="#8a7a5a" font-style="italic">Esquema lineal: escala de distancia a lo largo del cauce</text>
+
+  <g transform="translate(490, 1080)">
+    <circle cx="0" cy="0" r="18" fill="white" stroke="#15231D" stroke-width="1.5" opacity="0.9"/>
+    <polygon points="0,-14 4,2 0,-2 -4,2" fill="#15231D"/>
+    <polygon points="0,14 4,-2 0,2 -4,-2" fill="#aaaaaa"/>
+    <text x="0" y="-17" font-size="8" fill="#15231D" text-anchor="middle" font-weight="700">N</text>
+  </g>
+
+  <g transform="translate(270, 20)">
+    <rect x="-200" y="-13" width="400" height="22" rx="3" fill="#15231D" opacity="0.08"/>
+    <text x="0" y="4" font-size="11" fill="#15231D" text-anchor="middle" font-weight="700" letter-spacing="0.5">TREN DE INTERVENCIÓN v1.8 — GUADARRAMILLA (≈25 km)</text>
+  </g>
+  <text x="270" y="47" font-size="7.5" fill="#1a5276" text-anchor="middle" font-weight="600">▲ Pozoblanco (cabecera)</text>
+</svg>
+    </div>
+
+    <div class="sidebar">
+      <h3>Leyenda</h3>
+      <div class="legend-item"><div class="leg-swatch" style="background:#c0392b;"></div><span><strong>EDAR</strong> — vertido punto origen</span></div>
+      <div class="legend-item"><div class="leg-swatch" style="background:#4E7A34;"></div><span><strong>Franjas ribereñas</strong> (B1) — revegetación autóctona</span></div>
+      <div class="legend-item"><div class="leg-swatch" style="background:#B9853A;"></div><span><strong>Rápidos de piedra</strong> (B-R) — oxigenación pasiva</span></div>
+      <div class="legend-item"><div class="leg-swatch" style="background:#8B5A2B;"></div><span><strong>Pozas de refugio</strong> (P) — excav. 1,0-1,5 m + bloques</span></div>
+      <div class="legend-item"><div class="leg-swatch" style="background:#3D5A80;"></div><span><strong>Pozas de inercia térmica</strong> (PT) — 1,5-2 m</span></div>
+      <div class="legend-item"><div class="leg-swatch" style="background:#1F7A8C;"></div><span><strong>Humedales</strong> B2 (HSSF) · H2 (híbrido VF + HSSF)</span></div>
+      <div class="legend-item"><div class="leg-swatch" style="background:#7B4F9E;"></div><span><strong>METland</strong> (km 1-3) — biofiltro electroconductor</span></div>
+      <div class="legend-item"><div class="leg-swatch" style="background:#2d6a4f;"></div><span><strong>Afino</strong> (H3) — laguna temporal + retención</span></div>
+      <div class="legend-item"><div class="leg-swatch" style="background:#E67E22; border-radius:50%;"></div><span><strong>Sondas IoT</strong> (S₁ km 1 · S₂ km 19 · S₃ km 24-25)</span></div>
+      <div class="legend-item"><div class="leg-swatch" style="background:#1a5276;"></div><span><strong>EAA-421</strong> (CHG, km 13,6) — estación existente</span></div>
+      <div class="legend-item"><div class="leg-swatch" style="background:#B03A6F;"></div><span><strong>THERESA</strong> — pretratamiento en el hospital</span></div>
+
+      <h3>Intervenciones</h3>
+      <table class="tbl">
+        <tr><th>Elem.</th><th>km</th><th>Tipo</th><th>Mant.</th></tr>
+        <tr><td><span class="dot" style="background:#B03A6F"></span> THERESA</td><td>—</td><td>En el hospital, antes de la red (fuera de la escala km)</td><td>Con operación</td></tr>
+        <tr><td><span class="dot" style="background:#7B4F9E"></span> METland</td><td>1-3</td><td>Electroconductor</td><td>Ligero</td></tr>
+        <tr><td><span class="dot" style="background:#4E7A34"></span> B1</td><td>3-5</td><td>Franjas rib.</td><td style="color:#2d6a4f;font-weight:700">Nulo</td></tr>
+        <tr><td><span class="dot" style="background:#B9853A"></span> B-R1</td><td>6-8</td><td>Rápidos</td><td style="color:#2d6a4f;font-weight:700">Nulo</td></tr>
+        <tr><td><span class="dot" style="background:#8B5A2B"></span> P-1</td><td>7-9</td><td>Pozas refug.</td><td style="color:#2d6a4f;font-weight:700">Nulo</td></tr>
+        <tr><td><span class="dot" style="background:#1F7A8C"></span> B2</td><td>8-10</td><td>HSSF</td><td>Ligero</td></tr>
+        <tr><td><span class="dot" style="background:#3D5A80"></span> PT-1</td><td>11-13</td><td>Poza inercia</td><td style="color:#2d6a4f;font-weight:700">Nulo</td></tr>
+        <tr><td><span class="dot" style="background:#1a5276"></span> EAA-421</td><td>13,6</td><td>Estación CHG</td><td>Existente</td></tr>
+        <tr><td><span class="dot" style="background:#1F7A8C"></span> H2</td><td>15</td><td>VF+HSSF, aireable</td><td>Ligero</td></tr>
+        <tr><td><span class="dot" style="background:#B9853A"></span> B-R2</td><td>16-18</td><td>Rápidos</td><td style="color:#2d6a4f;font-weight:700">Nulo</td></tr>
+        <tr><td><span class="dot" style="background:#8B5A2B"></span> P-2</td><td>17-19</td><td>Pozas refug.</td><td style="color:#2d6a4f;font-weight:700">Nulo</td></tr>
+        <tr><td><span class="dot" style="background:#3D5A80"></span> PT-2</td><td>20-21</td><td>Poza inercia</td><td style="color:#2d6a4f;font-weight:700">Nulo</td></tr>
+        <tr><td><span class="dot" style="background:#2d6a4f"></span> H3</td><td>21-25</td><td>Afino + retención</td><td>Ligero</td></tr>
+        <tr><td><span class="dot" style="background:#2d6a4f"></span> G1</td><td>Lanchar</td><td>HSSF de afino</td><td>Ligero</td></tr>
+        <tr><td><span class="dot" style="background:#2d6a4f"></span> A1</td><td>Arenoso</td><td>Afino El Viso</td><td>Ligero</td></tr>
+        <tr><td><span class="dot" style="background:#E67E22"></span> G1-B</td><td>Almarrán</td><td>Seguimiento</td><td>Nulo</td></tr>
+      </table>
+
+      
+
+      <h3>Notas técnicas</h3>
+      <div class="nota-box" style="border-left-color:#c0392b; background:#fdf0f0;">
+        <strong>EAA-421 (km 13,6; SIRA, nov. 2024-nov. 2026, 5.699 lecturas):</strong> fosfatos por encima de 0,4 mg PO₄/l en el 85 % de las lecturas (mediana 9,07); oxígeno bajo 5 mg/l en el 43 %; amonio sobre 1 mg/l en el 17 %. El valor 20,00 de amonio es el techo del sensor. Umbrales del RD 817/2015 (tipo R-T01). Con 30 mm o más en 48 h la turbidez mediana sube de 11 a 75 NTU y los fosfatos bajan por dilución (lluvia de reanálisis ERA5-Land, no de pluviómetro).
+      </div>
+      <div class="nota-box" style="border-left-color:#B03A6F; background:#fbeff5; margin-top:5px;">
+        <strong>Fosfatos, eje del tren v1.8:</strong> la derivación del METland (5-10 l/s sobre ≈63,5 l/s del vertido) solo puede tocar entre el 8 y el 16 % de la carga. El tren mide la atenuación tramo a tramo (S₁, EAA-421, S₂, S₃) y el año 0 decide la celda de sustrato reactivo.
+      </div>
+      <div class="nota-box" style="border-left-color:#B03A6F; background:#fbeff5; margin-top:5px;">
+        <strong>THERESA:</strong> tratamiento en el hospital de citostáticos, antibióticos, metales y contrastes, antes de la red y de la EDAR. No actúa sobre fósforo ni amonio. Diseño propio; comparte nombre con el proyecto europeo THERESA PCP.
+      </div>
+      <div class="nota-box" style="margin-top:5px;">
+        <strong>Pozas de refugio:</strong> estructuras independientes de los rápidos. Excavación selectiva 1,0-1,5 m en lecho + bloques de litología autóctona. Refugio piscícola en estiaje, trampa de finos, recarga hiporreica.
+      </div>
+      <div class="nota-box" style="border-left-color:#7B4F9E; background:#f5f0fb; margin-top:5px;">
+        <strong>METland (km 1-3):</strong> toma lateral de 5-10 l/s del río ya mezclado aguas abajo del vertido, con caudal continuo todo el año. Actúa desde que sale el agua: afino del río ya mezclado, sin pedir nada a la EDAR.
+      </div>
+      <div class="nota-box" style="border-left-color:#B9853A; background:#fbf5ea; margin-top:5px;">
+        <strong>Antecedente (2013):</strong> proyecto de bombeo de derivación del Guadarramilla (4 × 70 l/s; 280 l/s) que devuelve el caudal al Guadamatilla 1.900 m aguas abajo de la presa. Verificar si está construido y operativo antes de fijar el afino H3.
+      </div>
+      <div class="nota-box" style="border-left-color:#2d6a4f; background:#eef6f0; margin-top:5px;">
+        <strong>Red Natura 2000:</strong> ZEC ES6130011 Río Guadamatilla y ES6130010 Río Guadamatilla y arroyo del Tamujar (Decreto 111/2015). El Guadarramilla no está incluido en ZEC.
+      </div>
+      <div class="nota-box" style="border-left-color:#c0392b; background:#fdf0f0; margin-top:5px;">
+        <strong>Vertidos que llegan a La Colada (trazado sobre la red de cauces):</strong> Pozoblanco (Guadarramilla, ≈63,5 l/s), El Viso-Villaralto (arroyo Arenoso, ≈13,5 l/s; nodo A1), Alcaracejos-Villanueva del Duque (Las Cruces → Lanchar → Guadamatilla, ≈7,4 l/s; nodo G1) y Fuente la Lancha (Almarrán → Guadamatilla, ≈1,1 l/s; seguimiento G1-B). No llegan: Añora-Dos Torres, Pedroche, El Guijo y Torrecampo (hacia el Guadalmez); Hinojosa del Duque y Belalcázar (hacia el Zújar).
+      </div>
+      <div class="nota-box" style="border-left-color:#c0392b; background:#fdf0f0; margin-top:5px;">
+        <strong>DMA Art. 7:</strong> La Colada → ETAP Sierra Boyera → ~80.000 hab / 27 municipios.
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>GUAD² Corredor Ecológico Binuclear · Tren de intervención v1.8 · CHG competente</span>
+    <span>AGS Norte de Córdoba · SAS · Nov. 2026 · Mapa técnico v4.9 (memoria v3.9)</span>
+  </div>
+
+</div>
+</body>
+</html>
