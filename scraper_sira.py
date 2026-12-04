@@ -20,6 +20,8 @@ Escribe: sira.json (leído por index.html y alertas.py)
 Autor: Proyecto Hídrico — AGS Norte de Córdoba
 """
 
+from __future__ import annotations
+
 import json
 import os
 import sys

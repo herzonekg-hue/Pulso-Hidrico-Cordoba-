@@ -28,6 +28,8 @@ Escribe: data/sinac_calidad.json (leído por index.html)
 Autor: Proyecto Hídrico — AGS Norte de Córdoba
 """
 
+from __future__ import annotations
+
 import json
 import logging
 import os
