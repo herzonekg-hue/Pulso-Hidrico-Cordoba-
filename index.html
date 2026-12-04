@@ -833,6 +833,10 @@ body.perfil-tecnico .ciudadano-only { display: none; }
       <span class="nav-icon">🌧️</span> Lluvia y escorrentía
     </button>
 
+    <button class="nav-item" onclick="showSection('corredor',this)">
+      <span class="nav-icon">🗺️</span> Corredor GUAD²
+    </button>
+
     <div class="sidebar-divider"></div>
     <div class="sidebar-section-label">Satélite</div>
     <button class="nav-item" onclick="showSection('sentinel',this)">
@@ -850,6 +854,27 @@ body.perfil-tecnico .ciudadano-only { display: none; }
 
   <!-- Main content -->
   <main class="main">
+
+    <!-- ===== CORREDOR GUAD² ===== -->
+    <section class="section" id="sec-corredor">
+      <div class="section-header">
+        <div class="section-title">
+          <span class="capa-label">Corredor GUAD²</span>
+          El tren de intervención, km a km, y la lectura de hoy
+        </div>
+        <div class="section-meta">
+          <span class="status-pill" id="cor-pill">Cargando…</span>
+          <span class="data-ts" id="cor-ts">—</span>
+        </div>
+      </div>
+      <div class="kpi-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:14px">
+        <div class="kpi-card"><div class="kpi-label">Fosfatos · EAA-421 (km 13,6)</div><div class="kpi-value" id="cor-fosf">—</div><div class="kpi-sub" id="cor-fosf-sub">mg/l</div></div>
+        <div class="kpi-card"><div class="kpi-label">Oxígeno disuelto · EAA-421</div><div class="kpi-value" id="cor-o2">—</div><div class="kpi-sub">mg/l</div></div>
+        <div class="kpi-card"><div class="kpi-label">Llenado de La Colada</div><div class="kpi-value" id="cor-col">—</div><div class="kpi-sub" id="cor-col-sub">SIRA, estación E2-40</div></div>
+      </div>
+      <p style="font-size:12px;color:var(--fg-muted);margin:0 0 12px">El mapa muestra una propuesta de diseño: ningún elemento está instalado. Todas las distancias se miden desde el vertido de la EDAR de Pozoblanco (km 0). Las lecturas son datos automáticos de SIRA Guadiana (CHG) sin validar y no sustituyen avisos oficiales.</p>
+      <iframe src="./mapa_tecnico.html" title="Mapa técnico del corredor GUAD² v4.9" loading="lazy" style="width:100%;height:1180px;border:1px solid var(--border);border-radius:8px;background:#fff"></iframe>
+    </section>
 
     <!-- ===== CAPA 3: SINAC ===== -->
     <section class="section active" id="sec-sinac">
@@ -1389,6 +1414,34 @@ function renderSIRA() {
 }
 
 // ============================================================
+//  CORREDOR GUAD²: lecturas reales sobre el mapa
+// ============================================================
+async function cargarCorredor() {
+  const pill=document.getElementById('cor-pill'), ts=document.getElementById('cor-ts');
+  try {
+    const r = await fetch('./data/sira.json?' + Date.now());
+    if (!r.ok) throw new Error(r.status);
+    const d = await r.json();
+    const eaa = (d.calidad||[]).find(e => e.cod === 'EAA-421');
+    const col = (d.embalses||[]).find(e => e.cod === 'E2-40');
+    if (eaa && eaa.ok) {
+      document.getElementById('cor-fosf').textContent = numES(eaa.fosfatos_mgl, 2);
+      const f = eaa.fosfatos_mgl, a = eaa.umbral_fosfatos_alerta_mgl, c = eaa.umbral_fosfatos_critico_mgl;
+      document.getElementById('cor-fosf-sub').textContent = 'mg/l · ' + (f>=c ? '✕ Alarma' : f>=a ? '⚠ Alerta' : '✓ Bien') + ' (umbral de alerta ' + numES(a,1) + ')';
+      document.getElementById('cor-o2').textContent = numES(eaa.oxigeno_mgl, 2);
+      ts.textContent = 'Lectura: ' + eaa.hora_obs;
+    }
+    if (col && col.ok) {
+      document.getElementById('cor-col').textContent = numES(col.pct_capacidad, 1) + ' %';
+      document.getElementById('cor-col-sub').textContent = numES(col.volumen_hm3, 1) + ' hm³ · ' + col.hora_obs;
+    }
+    pill.textContent = 'Datos reales SIRA'; pill.className = 'status-pill live';
+  } catch (e) {
+    pill.textContent = 'Sin datos'; ts.textContent = 'No se pudo leer sira.json';
+  }
+}
+
+// ============================================================
 //  NAVEGACIÓN
 // ============================================================
 
@@ -1620,6 +1673,7 @@ function updateTS() {
   intentarCargarEmbalses();
   renderSIRA();
   intentarCargarSIRA();   // sobreescribe SIRA hardcoded con datos reales del JSON
+  cargarCorredor();
   cargaMeteo();
   setInterval(cargaMeteo, 600000);
 })();
