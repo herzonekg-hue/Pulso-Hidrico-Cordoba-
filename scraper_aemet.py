@@ -44,12 +44,10 @@ COD_POZOBLANCO = "14054"   # código INE del municipio (figura en aemet.es/.../p
 # (campo "ubi") de cada respuesta: si no coincide, la estación NO entra en el cálculo.
 # Para añadir más: python scraper_aemet.py --listar-estaciones  y copiarlas a config.json
 # en "aemet_estaciones". Los pesos son del proyecto (criterio de trabajo, sin calibrar).
-ESTACIONES_DEFECTO = [
-    {"id": "4267X", "nombre": "Hinojosa del Duque", "cuenca": "Zújar", "peso_colada": 0.4,
-     "nota": "Código comprobado en aemet.es. Cuenca alta del Zújar."},
-    {"id": "5390Y", "nombre": "Villanueva de Córdoba", "cuenca": "Yeguas", "peso_colada": 0.6,
-     "nota": "Código comprobado en aemet.es. Zona de Sierra Boyera."},
-]
+ESTACIONES_DEFECTO = []   # Sin estaciones por defecto: Hinojosa del Duque (Zújar) y Villanueva de Córdoba (Yeguas)
+#                           quedan fuera porque no representan la lluvia de la cuenca del Guadarramilla ni del
+#                           Guadamatilla. La lluvia del panel sale de la estación SIRA EM2-05 (Pozoblanco).
+#                           Para usar AEMET, añadir en config.json estaciones de la cuenca vertiente a La Colada.
 
 UMBRAL_ALERTA = 15.0    # mm ponderados acumulados en 24 h (umbral de trabajo, sin calibrar)
 UMBRAL_CRITICO = 30.0
