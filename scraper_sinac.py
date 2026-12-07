@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-AQUASALUD NORTE — Capa 3: Calidad agua de consumo (SINAC)
+AQUARIUS — Capa 3: Calidad agua de consumo (SINAC)
 Scraper del Sistema de Información Nacional de Aguas de Consumo.
 
 Fuentes por orden de prioridad:
@@ -17,7 +17,7 @@ Regla de seguridad (OBLIGATORIA — nunca modificar):
     inmediata a Antonio González Caballero (vía correo + ntfy).
   - La vista ciudadana muestra "En verificación" (ámbar) hasta que el
     técnico AGS confirme o desestime la resolución.
-  - Para AQUASALUD NORTE el NO APTA es SIEMPRE alerta interna — nunca público.
+  - Para AQUARIUS el NO APTA es SIEMPRE alerta interna — nunca público.
 
 Fuente oficial SINAC: sinacv2.sanidad.gob.es (Ministerio de Sanidad)
 Fuente derivada: elmapadelagua.com (volcado SINAC público, sin auth)
@@ -67,35 +67,33 @@ log = logging.getLogger("sinac")
 ELMAPADELAGUA_API = "https://elmapadelagua.com/api"
 SINAC_V2_BASE     = "https://sinacv2.sanidad.gob.es/CiudadanoWeb/ciudadano"
 
-# ── 27 municipios del norte de Córdoba ────────────────────────────────────────
+# ── 25 municipios del Área Sanitaria Norte de Córdoba (zonas básicas SAS) ────────────────────────────────────────
 MUNICIPIOS = [
-    {"cod_ine": "14006", "municipio": "Añora"},
-    {"cod_ine": "14001", "municipio": "Adamuz"},
-    {"cod_ine": "14003", "municipio": "Alcaracejos"},
-    {"cod_ine": "14008", "municipio": "Belalcázar"},
-    {"cod_ine": "14009", "municipio": "Belmez"},
-    {"cod_ine": "14016", "municipio": "Cardeña"},
-    {"cod_ine": "14020", "municipio": "Conquista"},
-    {"cod_ine": "14023", "municipio": "Dos Torres"},
-    {"cod_ine": "14074", "municipio": "El Viso"},
-    {"cod_ine": "14026", "municipio": "Espiel"},
-    {"cod_ine": "14028", "municipio": "Fuente la Lancha"},
-    {"cod_ine": "14029", "municipio": "Fuente Obejuna"},
-    {"cod_ine": "14033", "municipio": "Guadalcázar"},
-    {"cod_ine": "14034", "municipio": "El Guijo"},
-    {"cod_ine": "14035", "municipio": "Hinojosa del Duque"},
-    {"cod_ine": "14043", "municipio": "Montoro"},
-    {"cod_ine": "14047", "municipio": "Obejo"},
-    {"cod_ine": "14051", "municipio": "Pedroche"},
-    {"cod_ine": "14052", "municipio": "Peñarroya-Pueblonuevo"},
     {"cod_ine": "14054", "municipio": "Pozoblanco"},
+    {"cod_ine": "14003", "municipio": "Alcaracejos"},
+    {"cod_ine": "14006", "municipio": "Añora"},
+    {"cod_ine": "14023", "municipio": "Dos Torres"},
+    {"cod_ine": "14028", "municipio": "Fuente la Lancha"},
+    {"cod_ine": "14034", "municipio": "El Guijo"},
+    {"cod_ine": "14051", "municipio": "Pedroche"},
     {"cod_ine": "14061", "municipio": "Santa Eufemia"},
     {"cod_ine": "14062", "municipio": "Torrecampo"},
-    {"cod_ine": "14068", "municipio": "Villaharta"},
-    {"cod_ine": "14069", "municipio": "Villanueva de Córdoba"},
     {"cod_ine": "14070", "municipio": "Villanueva del Duque"},
     {"cod_ine": "14072", "municipio": "Villaralto"},
-    {"cod_ine": "14073", "municipio": "Villaviciosa de Córdoba"},
+    {"cod_ine": "14074", "municipio": "El Viso"},
+    {"cod_ine": "14069", "municipio": "Villanueva de Córdoba"},
+    {"cod_ine": "14016", "municipio": "Cardeña"},
+    {"cod_ine": "14020", "municipio": "Conquista"},
+    {"cod_ine": "14035", "municipio": "Hinojosa del Duque"},
+    {"cod_ine": "14008", "municipio": "Belalcázar"},
+    {"cod_ine": "14052", "municipio": "Peñarroya-Pueblonuevo"},
+    {"cod_ine": "14009", "municipio": "Belmez"},
+    {"cod_ine": "14011", "municipio": "Los Blázquez"},
+    {"cod_ine": "14026", "municipio": "Espiel"},
+    {"cod_ine": "14029", "municipio": "Fuente Obejuna"},
+    {"cod_ine": "14032", "municipio": "La Granjuela"},
+    {"cod_ine": "14064", "municipio": "Valsequillo"},
+    {"cod_ine": "14071", "municipio": "Villanueva del Rey"},
 ]
 
 
@@ -411,7 +409,7 @@ def enviar_alerta_interna(municipios_rojo: list, cfg: dict):
     nombres = ", ".join(m["municipio"] for m in municipios_rojo)
     titulo  = f"🔒 SINAC INTERNO — {len(municipios_rojo)} NO APTA: {nombres}"
     cuerpo  = (
-        f"AVISO INTERNO — AQUASALUD NORTE — {datetime.now().strftime('%d/%m/%Y %H:%M')}\n\n"
+        f"AVISO INTERNO — AQUARIUS — {datetime.now().strftime('%d/%m/%Y %H:%M')}\n\n"
         f"Municipios con resolución de no aptitud vigente en SINAC:\n\n"
     )
     for m in municipios_rojo:
