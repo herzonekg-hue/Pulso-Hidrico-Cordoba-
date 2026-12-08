@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AQUARIUS — Corredor Ecológico Binuclear · Mapa Técnico v5.2</title>
+<title>AQUARIUS — Corredor Ecológico Binuclear · Mapa Técnico v5.3</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
@@ -117,7 +117,7 @@
 
   <g font-size="8.5" fill="#5a4a2a" font-family="monospace" font-weight="600">
     <line x1="258" y1="60" x2="275" y2="60" stroke="#8B6914" stroke-width="1"/>
-    <text x="253" y="63" text-anchor="end">km 0</text>
+    <text x="284" y="55" text-anchor="start">km 0</text>
     <line x1="258" y1="260" x2="275" y2="260" stroke="#8B6914" stroke-width="1"/>
     <text x="253" y="263" text-anchor="end">km 5</text>
     <line x1="258" y1="460" x2="275" y2="460" stroke="#8B6914" stroke-width="1"/>
@@ -131,12 +131,11 @@
   </g>
 
   <!-- km 0: EDAR -->
-  <circle cx="270" cy="60" r="8" fill="#c0392b" stroke="white" stroke-width="1.5" filter="url(#shadow)"/>
-  <text x="270" y="63" font-size="7" fill="white" text-anchor="middle" font-weight="700">P</text>
+  <circle cx="270" cy="60" r="5.5" fill="#c0392b" stroke="white" stroke-width="1.5" filter="url(#shadow)"/>
   <line x1="278" y1="60" x2="340" y2="60" stroke="#c0392b" stroke-width="1" stroke-dasharray="3,2" opacity="0.7"/>
   <rect x="341" y="45" width="172" height="30" rx="3" fill="white" stroke="#c0392b" stroke-width="1.5" filter="url(#lshadow)"/>
   <rect x="341" y="45" width="6" height="30" rx="3" fill="#c0392b"/>
-  <text x="354" y="57" font-size="8.5" fill="#c0392b" font-weight="700">EDAR Pozoblanco</text>
+  <text x="354" y="57" font-size="8.5" fill="#c0392b" font-weight="700">Vertido de la EDAR · km 0</text>
   <text x="354" y="69" font-size="7.5" fill="#555">Vertido autorizado ≈63,5 l/s medios</text>
 
   <!-- METland km 1-3 -->
@@ -371,10 +370,17 @@
     <text x="48" y="72" font-size="7.5" fill="#555">Pretratamiento en el hospital</text>
     <text x="48" y="82" font-size="7.5" fill="#888">Fármacos, metales y contrastes</text>
     <text x="48" y="92" font-size="7" fill="#B03A6F" font-style="italic">Antes de la red y de la EDAR</text>
-    <path d="M 119 98 L 119 150 C 119 178 215 186 262 200" stroke="#B03A6F" stroke-width="2" fill="none" stroke-dasharray="5,3" opacity="0.85"/>
-    <polygon points="262,200 254,196 254,204" fill="#B03A6F"/>
-    <text x="128" y="132" font-size="7.5" fill="#B03A6F" font-style="italic">red general de saneamiento</text>
-    <text x="128" y="142" font-size="7" fill="#888">(sin punto de vertido propio en el cauce)</text>
+    <path d="M 119 98 L 119 150 C 119 178 150 196 178 200" stroke="#B03A6F" stroke-width="2" fill="none" stroke-dasharray="5,3" opacity="0.85"/>
+    <polygon points="180,200 172,196 172,204" fill="#B03A6F"/>
+    <!-- EDAR de Pozoblanco: fuera del cauce; el Pilar no pasa por ella -->
+    <circle cx="192" cy="200" r="12" fill="#c0392b" stroke="white" stroke-width="2" filter="url(#shadow)"/>
+    <text x="192" y="203.5" font-size="9" fill="white" text-anchor="middle" font-weight="700">P</text>
+    <text x="192" y="184" font-size="8" fill="#c0392b" text-anchor="middle" font-weight="700">EDAR Pozoblanco</text>
+    <line x1="204" y1="200" x2="258" y2="200" stroke="#c0392b" stroke-width="2.2"/>
+    <polygon points="264,200 256,196 256,204" fill="#c0392b"/>
+    <text x="231" y="214" font-size="7" fill="#c0392b" text-anchor="middle">vertido</text>
+    <text x="128" y="126" font-size="7.5" fill="#B03A6F" font-style="italic">red general de saneamiento</text>
+    <text x="128" y="136" font-size="7" fill="#888">(sin punto de vertido propio en el cauce)</text>
     <!-- RAMA DERECHA: COVAP -> arroyo del Pilar -> Guadarramilla -->
     <rect x="340" y="40" width="170" height="52" rx="3" fill="white" stroke="#B9853A" stroke-width="1.5" filter="url(#lshadow)"/>
     <rect x="340" y="40" width="6" height="52" rx="3" fill="#B9853A"/>
@@ -524,7 +530,7 @@
 
   <div class="footer">
     <span>AQUARIUS Corredor Ecológico Binuclear · Tren de intervención v1.8 · CHG competente</span>
-    <span>AGS Norte de Córdoba · SAS · Dic. 2026 · Mapa técnico v5.2 (memoria v3.23)</span>
+    <span>AGS Norte de Córdoba · SAS · Dic. 2026 · Mapa técnico v5.3 (memoria v3.24)</span>
   </div>
 
 </div>
