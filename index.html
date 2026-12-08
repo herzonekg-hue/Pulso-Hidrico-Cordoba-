@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AQUASALUD NORTE</title>
+<title>AQUARIUS</title>
 <meta name="description" content="Panel de Inteligencia Hídrico-Sanitaria — AGS Norte de Córdoba. Calidad del agua, aforos y seguimiento del Guadarramilla.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 
 <style>
 /* ============================================================
-   AQUASALUD NORTE — Panel de Inteligencia Hídrico-Sanitaria
+   AQUARIUS — Panel de Inteligencia Hídrico-Sanitaria
    AGS Norte de Córdoba · 2026
    Layout: dashboard de 4 capas con navegación lateral sticky
    ============================================================ */
@@ -802,7 +802,7 @@ body.perfil-tecnico .ciudadano-only { display: none; }
         <path d="M10 17.5q2-2 4 0t4 0" stroke="white" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.7"/>
       </svg>
       <div>
-        AQUASALUD NORTE
+        AQUARIUS
         <span class="sub">AGS Norte de Córdoba · Panel I+D+i</span>
       </div>
     </div>
@@ -834,7 +834,13 @@ body.perfil-tecnico .ciudadano-only { display: none; }
     </button>
 
     <button class="nav-item" onclick="showSection('corredor',this)">
-      <span class="nav-icon">🗺️</span> Corredor GUAD²
+      <span class="nav-icon">🗺️</span> Corredor AQUARIUS
+    </button>
+    <button class="nav-item" onclick="showSection('drenaje',this)">
+      <span class="nav-icon">💧</span> Drenaje de las EDAR
+    </button>
+    <button class="nav-item" onclick="showSection('renovables',this)">
+      <span class="nav-icon">☀️</span> Renovables Andalucía
     </button>
 
     <div class="sidebar-divider"></div>
@@ -855,11 +861,11 @@ body.perfil-tecnico .ciudadano-only { display: none; }
   <!-- Main content -->
   <main class="main">
 
-    <!-- ===== CORREDOR GUAD² ===== -->
+    <!-- ===== CORREDOR AQUARIUS ===== -->
     <section class="section" id="sec-corredor">
       <div class="section-header">
         <div class="section-title">
-          <span class="capa-label">Corredor GUAD²</span>
+          <span class="capa-label">Corredor AQUARIUS</span>
           El tren de intervención, km a km, y la lectura de hoy
         </div>
         <div class="section-meta">
@@ -873,7 +879,18 @@ body.perfil-tecnico .ciudadano-only { display: none; }
         <div class="kpi-card"><div class="kpi-label">Llenado de La Colada</div><div class="kpi-value" id="cor-col">—</div><div class="kpi-sub" id="cor-col-sub">SIRA, estación E2-40</div></div>
       </div>
       <p style="font-size:12px;color:var(--fg-muted);margin:0 0 12px">El mapa muestra una propuesta de diseño: ningún elemento está instalado. Todas las distancias se miden desde el vertido de la EDAR de Pozoblanco (km 0). Las lecturas son datos automáticos de SIRA Guadiana (CHG) sin validar y no sustituyen avisos oficiales.</p>
-      <iframe src="./mapa_tecnico.html" title="Mapa técnico del corredor GUAD² v4.9" loading="lazy" style="width:100%;height:1180px;border:1px solid var(--border);border-radius:8px;background:#fff"></iframe>
+      <iframe src="./mapa_tecnico.html" title="Mapa técnico del corredor AQUARIUS v5.0" loading="lazy" style="width:100%;height:1180px;border:1px solid var(--border);border-radius:8px;background:#fff"></iframe>
+    </section>
+
+    <section class="section" id="sec-drenaje">
+      <div class="section-header">
+        <div class="section-title">
+          <span class="capa-label">Corredor AQUARIUS</span>
+          Hacia dónde drena cada EDAR de la cuenca de La Colada
+        </div>
+      </div>
+      <p style="font-size:12px;color:var(--fg-muted);margin:0 0 12px">Trazado sobre la red de cauces de OpenStreetMap: orientativo, por confirmar con la red oficial de la CHG. Caudales y habitantes equivalentes según las fuentes citadas en el propio mapa.</p>
+      <iframe id="drenaje-frame" title="Mapa de drenaje de las EDAR hacia La Colada v1.4" data-src="drenaje_edar.html" style="width:100%;height:calc(100vh - 190px);min-height:680px;border:1px solid var(--border);border-radius:8px;background:#fff"></iframe>
     </section>
 
     <!-- ===== CAPA 3: SINAC ===== -->
@@ -902,7 +919,7 @@ body.perfil-tecnico .ciudadano-only { display: none; }
       <div class="kpi-row">
         <div class="kpi-card">
           <div class="kpi-label">Municipios</div>
-          <div class="kpi-value agua">27</div>
+          <div class="kpi-value agua" id="kpi-total">25</div>
           <div class="kpi-sub">AGS Norte de Córdoba</div>
         </div>
         <div class="kpi-card">
@@ -1040,6 +1057,13 @@ body.perfil-tecnico .ciudadano-only { display: none; }
         </div>
       </div>
 
+      <!-- Sonda de perfil S2-40 La Colada (sira.json → sonda_s2_40) -->
+      <div id="s2-40-card" style="display:none;margin:0 0 16px;padding:14px 16px;border:1px solid var(--border);border-radius:8px;background:var(--bg-card,transparent)">
+        <div style="font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--fg-muted)">Sonda de perfil S2-40 · embalse de La Colada</div>
+        <div id="s2-40-body" style="margin-top:6px;font-size:14px;line-height:1.55"></div>
+        <div style="margin-top:6px;font-size:12px;color:var(--fg-muted)">Sondeo vertical cada 6 h publicado por SIRA. Datos automáticos sujetos a validación: el sensor de oxígeno está por contrastar.</div>
+      </div>
+
       <!-- Banner alerta interna SIRA — solo vista técnica -->
       <div class="alerta-banner tecnico-only" id="sira-alerta-banner" style="display:none">
         <div class="alerta-icon">🔴</div>
@@ -1168,6 +1192,16 @@ body.perfil-tecnico .ciudadano-only { display: none; }
       </div>
     </section>
 
+    <section class="section" id="sec-renovables">
+      <div class="section-header">
+        <div class="section-title">
+          <span class="capa-label">Renovables</span>
+          Renovables públicas de Andalucía
+        </div>
+      </div>
+      <iframe id="renovables-frame" title="Mapa de renovables públicas de Andalucía" data-src="renovables.html" style="width:100%;height:calc(100vh - 190px);min-height:640px;border:1px solid var(--border);border-radius:8px;background:#fff"></iframe>
+    </section>
+
   </main><!-- /main -->
 </div><!-- /app -->
 
@@ -1202,6 +1236,7 @@ const SINAC_DATA = { meta:{generado:null,fuente:'sin datos'}, resumen:{VERDE:0,R
 function renderSINAC(data) {
   window._sinacDataActual = data;  // guardar referencia global para setPerfil / aplicarReglaRojo
   const { municipios, resumen, meta } = data;
+  const kt = document.getElementById('kpi-total'); if (kt) kt.textContent = municipios.length;
   document.getElementById('kpi-verde').textContent = resumen.VERDE || 0;
   document.getElementById('kpi-rojo').textContent  = resumen.ROJO  || 0;
   document.getElementById('kpi-gris').textContent  = resumen.GRIS  || 0;
@@ -1414,7 +1449,7 @@ function renderSIRA() {
 }
 
 // ============================================================
-//  CORREDOR GUAD²: lecturas reales sobre el mapa
+//  CORREDOR AQUARIUS: lecturas reales sobre el mapa
 // ============================================================
 async function cargarCorredor() {
   const pill=document.getElementById('cor-pill'), ts=document.getElementById('cor-ts');
@@ -1449,6 +1484,8 @@ function showSection(id, btn) {
   document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
   document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
   document.getElementById('sec-' + id).classList.add('active');
+  if (id === 'drenaje') { const f = document.getElementById('drenaje-frame'); if (f && !f.src) f.src = f.dataset.src; }
+  if (id === 'renovables') { const f = document.getElementById('renovables-frame'); if (f && !f.src) f.src = f.dataset.src; }
   if (btn) btn.classList.add('active');
 }
 
@@ -1513,6 +1550,18 @@ async function intentarCargarSIRA() {
     if (!r.ok) throw new Error('no sira');
     const d = await r.json();
     if (!d || !d.calidad) throw new Error('empty');
+    // --- Sonda de perfil S2-40 (La Colada) ---
+    try {
+      const sp = d.sonda_s2_40, card = document.getElementById('s2-40-card'), body = document.getElementById('s2-40-body');
+      if (sp && card && body) {
+        const m = v => v == null ? '—' : numES(v, 1) + ' m';
+        body.innerHTML = '<b>Sondeo ' + horaLocal(sp.timestamp) + '</b> · ' + sp.n_niveles + ' niveles hasta ' + numES(sp.prof_max_m, 0) + ' m. ' +
+          'Oxígeno disuelto: ' + numES(sp.od_1m, 2) + ' mg/l a 1 m, ' + numES(sp.od_3m, 2) + ' a 3 m, ' + numES(sp.od_5m, 2) + ' a 5 m y ' + numES(sp.od_10m, 2) + ' a 10 m. ' +
+          'OD por debajo de 0,5 mg/l desde ' + m(sp.anoxia_desde_m) + '; redox negativo desde ' + m(sp.redox_negativo_desde_m) + '. ' +
+          'Clorofila media (1-24 m): ' + numES(sp.clorofila_media_1_24m, 1) + ' µg/l; turbidez media: ' + numES(sp.turbidez_media_1_24m, 1) + ' NTU.';
+        card.style.display = '';
+      }
+    } catch (e) { console.warn('S2-40:', e.message); }
 
     // --- EAA-421 ---
     const eaa = d.calidad && d.calidad.find(e => e.cod === 'EAA-421');

@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mapa renovables públicas Andalucía</title>
+<style>
+:root{
+  --prov:#1a3248;--provline:#4a7090;--bg:#09111e;--card:#0f1d2e;--card2:#152538;--border:rgba(255,255,255,0.07);
+  --text:#e8f2fa;--text2:#7aa8c8;--text3:#3d6280;
+  --solar:#e8a020;--eolica:#22c97a;--bess:#a855f7;
+  --h2:#06c4d8;--gemelo:#f97316;--comunidad:#ec4899;
+  --activo-bg:#0a2a14;--activo-txt:#6ee7a0;
+  --proyecto-bg:#2a1a04;--proyecto-txt:#fcd34d;
+  --piloto-bg:#0a1a3a;--piloto-txt:#93c5fd;
+  --nulo-bg:#1a1f28;--nulo-txt:#5a7090;
+}
+@media(prefers-color-scheme:light){:root{
+  --prov:#d3e2ee;--provline:#7fa3bf;--bg:#f0f4f8;--card:#fff;--card2:#f5f8fb;--border:rgba(0,0,0,0.08);
+  --text:#0d1f2d;--text2:#3a6080;--text3:#8aacca;
+  --activo-bg:#dcfce7;--activo-txt:#166534;
+  --proyecto-bg:#fef9c3;--proyecto-txt:#854d0e;
+  --piloto-bg:#dbeafe;--piloto-txt:#1e40af;
+  --nulo-bg:#f1f5f9;--nulo-txt:#64748b;
+}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column}
+
+/* ── HEADER ── */
+header{padding:11px 18px 9px;background:var(--card);border-bottom:0.5px solid var(--border);flex-shrink:0}
+header h1{font-size:14px;font-weight:700}
+header p{font-size:10px;color:var(--text3);margin-top:2px}
+
+/* ── KPIs ── */
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:10px 18px;background:var(--card2);border-bottom:0.5px solid var(--border);flex-shrink:0}
+.kpi{background:var(--card);border:0.5px solid var(--border);border-radius:8px;padding:7px 10px;text-align:center}
+.kpi .num{font-size:20px;font-weight:800;letter-spacing:-.03em}
+.kpi .lbl{font-size:9px;color:var(--text3);margin-top:1px;font-weight:500}
+.kpi.k-activo .num{color:var(--activo-txt)}
+.kpi.k-proyecto .num{color:var(--proyecto-txt)}
+.kpi.k-piloto .num{color:var(--piloto-txt)}
+.kpi.k-nulo .num{color:var(--nulo-txt)}
+
+/* ── FILTROS ── */
+.filters{display:flex;flex-wrap:wrap;gap:5px;padding:8px 18px;background:var(--card);border-bottom:0.5px solid var(--border);flex-shrink:0}
+.fb{padding:4px 12px;border-radius:999px;border:1px solid var(--border);background:transparent;color:var(--text2);font-size:11px;cursor:pointer;transition:all .12s;font-family:inherit}
+.fb:hover{background:var(--card2)}
+.fb.active{font-weight:700;color:#09111e;border-color:transparent}
+.fb[data-t="todas"].active{background:var(--text2)}
+.fb[data-t="solar"].active{background:var(--solar)}
+.fb[data-t="eolica"].active{background:var(--eolica)}
+.fb[data-t="bess"].active{background:var(--bess);color:#fff}
+.fb[data-t="h2"].active{background:var(--h2)}
+.fb[data-t="gemelo"].active{background:var(--gemelo)}
+.fb[data-t="comunidad"].active{background:var(--comunidad);color:#fff}
+
+/* ── LAYOUT ── */
+.layout{display:grid;grid-template-columns:1fr 360px;flex:1;overflow:hidden;min-height:0}
+@media(max-width:860px){.layout{grid-template-columns:1fr;grid-template-rows:auto 1fr}}
+
+/* ── MAPA ── */
+.mapbox{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 14px;background:radial-gradient(ellipse at center,var(--card2) 0%,var(--bg) 75%);overflow:hidden}
+.mapbox svg{width:100%;max-width:680px;height:auto}
+.provincia{fill:var(--prov);stroke:var(--provline);stroke-width:1.6px;cursor:pointer;transition:fill .12s,stroke .12s;stroke-linejoin:round}
+.provincia:hover{filter:brightness(1.12);stroke:var(--text2)}
+.provincia.sel{fill:#0e4a72;stroke:#60b8e8;stroke-width:2.5px}
+.plabel{font-size:11.5px;font-weight:700;fill:var(--text2);pointer-events:none;text-anchor:middle;dominant-baseline:middle}
+.hint{font-size:10px;color:var(--text3);margin-top:6px;text-align:center}
+.leg{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:center;font-size:10px;color:var(--text2);margin-top:6px;align-items:center}
+.leg span{display:inline-flex;align-items:center;gap:4px}
+.leg i{font-style:normal;font-size:7.5px;font-weight:800;color:#fff;width:17px;height:17px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}
+.leg em{color:var(--text3);font-size:9.5px}
+.lg{display:inline-block;width:13px;height:13px;border-radius:50%;border:2px solid var(--text2)}
+.lg.f{background:var(--text2)}.lg.h{background:none}.lg.d{background:none;border-style:dashed;opacity:.7}
+
+/* Puntos de tecnología sobre el mapa */
+.mpoint{cursor:pointer;transition:opacity .12s}
+.mpoint:hover{opacity:.75}
+
+/* ── SIDEBAR ── */
+.sidebar{background:var(--card);border-left:0.5px solid var(--border);overflow-y:auto;display:flex;flex-direction:column}
+.sb-head{padding:11px 14px 8px;border-bottom:0.5px solid var(--border);position:sticky;top:0;background:var(--card);z-index:2}
+.sb-head h2{font-size:14px;font-weight:700}
+.sb-sub{font-size:10px;color:var(--text3);margin-top:2px}
+.sb-body{padding:10px 13px;flex:1}
+.placeholder{color:var(--text3);font-size:12px;text-align:center;padding:32px 12px;line-height:1.7}
+
+/* Tabs de zona */
+.zone-tabs{display:flex;gap:4px;margin-bottom:10px;flex-wrap:wrap}
+.ztab{padding:4px 10px;border-radius:6px;border:1px solid var(--border);background:transparent;color:var(--text2);font-size:10px;cursor:pointer;font-family:inherit;transition:all .12s}
+.ztab.active{background:var(--h2);color:#09111e;font-weight:700;border-color:transparent}
+
+/* Tech cards */
+.tc{background:var(--card2);border-radius:8px;padding:9px 11px;margin-bottom:6px;border-left:3px solid transparent}
+.tc-head{display:flex;align-items:center;gap:7px;margin-bottom:4px}
+.tc-icon{width:24px;height:24px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0}
+.tc-name{font-size:11px;font-weight:600;flex:1}
+.badge{font-size:9px;font-weight:700;padding:2px 7px;border-radius:8px;white-space:nowrap}
+.b-activo{background:var(--activo-bg);color:var(--activo-txt)}
+.b-proyecto{background:var(--proyecto-bg);color:var(--proyecto-txt)}
+.b-piloto{background:var(--piloto-bg);color:var(--piloto-txt)}
+.b-nulo{background:var(--nulo-bg);color:var(--nulo-txt)}
+.b-pv{background:var(--nulo-bg);color:var(--proyecto-txt);border:1px dashed var(--proyecto-txt);margin-left:4px}
+.tc-desc{font-size:10px;color:var(--text2);line-height:1.5}
+.tc-src{font-size:9px;color:var(--text3);margin-top:3px;font-style:italic}
+
+footer{padding:7px 18px;font-size:9px;color:var(--text3);border-top:0.5px solid var(--border);text-align:center;flex-shrink:0}
+
+@media(max-width:860px){
+  .sidebar{border-left:none;border-top:0.5px solid var(--border);max-height:45vh}
+  .mapbox{min-height:200px}
+}
+@media(max-width:480px){
+  .kpis{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Equipamientos públicos · Tecnologías energéticas renovables — Andalucía</h1>
+  <p>Solo proyectos públicos: ayuntamientos, Junta de Andalucía, SAS, Diputaciones · Con fuente pública; «por verificar» = estimación sin documento concreto · Revisado 6 dic 2026</p>
+</header>
+
+<div class="kpis">
+  <div class="kpi k-activo"><div class="num" id="k-activo">—</div><div class="lbl">✓ Operativos</div></div>
+  <div class="kpi k-proyecto"><div class="num" id="k-proyecto">—</div><div class="lbl">⧖ En proyecto</div></div>
+  <div class="kpi k-piloto"><div class="num" id="k-pv">—</div><div class="lbl">? Por verificar</div></div>
+</div>
+
+<div class="filters">
+  <button class="fb active" data-t="todas">Todas</button>
+  <button class="fb" data-t="solar">☀ Solar FV</button>
+  <button class="fb" data-t="eolica">💨 Eólica</button>
+  <button class="fb" data-t="bess">🔋 BESS</button>
+  <button class="fb" data-t="h2">⚗ H₂ verde</button>
+  <button class="fb" data-t="gemelo">🔷 Gemelo digital</button>
+  <button class="fb" data-t="comunidad">🤝 Com. energética</button>
+</div>
+
+<div class="layout">
+<div class="mapbox">
+<svg id="mapa" viewBox="0 0 820 440" xmlns="http://www.w3.org/2000/svg">
+
+<!-- Huelva -->
+<path id="huelva" class="provincia" d="M 103.7,97.3 L 120.9,101.0 L 118.2,109.4 L 125.7,113.4 L 143.4,112.7 L 148.5,123.6 L 162.4,125.6 L 166.6,118.1 L 176.6,119.7 L 179.3,126.3 L 198.2,132.2 L 202.4,139.7 L 208.2,140.4 L 203.1,146.5 L 208.6,153.0 L 207.0,157.2 L 198.1,154.6 L 195.5,164.1 L 184.0,160.4 L 162.6,166.1 L 154.6,176.7 L 155.6,181.8 L 173.0,182.4 L 173.4,190.6 L 184.6,207.9 L 178.1,210.9 L 179.4,217.5 L 174.4,221.5 L 181.1,227.0 L 177.6,235.7 L 179.9,252.0 L 174.2,258.6 L 178.4,271.1 L 175.1,278.7 L 181.4,283.8 L 179.5,298.0 L 172.7,296.8 L 156.5,272.7 L 105.1,244.4 L 116.1,254.1 L 86.4,239.5 L 41.1,243.4 L 33.8,200.2 L 26.1,190.7 L 28.5,183.4 L 36.3,174.8 L 39.3,161.3 L 57.3,145.5 L 61.8,133.2 L 59.9,129.6 L 76.9,126.7 L 81.3,120.4 L 93.9,123.4 L 100.4,104.7 L 98.2,102.8 Z"/>
+<text class="plabel" x="119" y="190">Huelva</text>
+
+<!-- Sevilla -->
+<path id="sevilla" class="provincia" d="M 260.3,98.5 L 265.7,104.0 L 258.5,107.6 L 259.0,114.3 L 264.4,114.7 L 272.4,106.8 L 278.6,107.8 L 290.3,120.7 L 290.5,127.3 L 300.7,134.8 L 300.8,145.4 L 310.6,150.7 L 309.2,156.2 L 314.4,159.1 L 314.8,169.7 L 300.8,173.4 L 308.2,186.2 L 331.8,172.5 L 345.4,168.6 L 354.8,168.8 L 363.7,181.6 L 361.5,195.2 L 367.1,198.3 L 369.8,207.2 L 375.6,207.5 L 378.0,218.6 L 383.2,222.8 L 391.5,218.5 L 397.7,221.9 L 399.0,227.6 L 392.8,241.4 L 381.8,247.6 L 377.5,241.0 L 371.0,247.0 L 362.7,244.5 L 366.8,253.2 L 347.9,265.1 L 338.8,265.5 L 325.4,277.7 L 315.4,264.2 L 297.6,278.6 L 294.8,273.0 L 300.1,267.6 L 298.3,262.0 L 288.2,264.7 L 283.6,279.4 L 267.8,272.9 L 261.8,280.8 L 244.6,281.5 L 238.7,291.8 L 210.9,289.7 L 188.2,282.1 L 181.4,283.8 L 175.1,278.7 L 178.4,271.1 L 174.2,258.6 L 179.9,252.0 L 177.6,235.7 L 181.1,227.0 L 174.4,221.5 L 179.4,217.5 L 178.1,210.9 L 184.6,207.9 L 173.4,190.6 L 173.0,182.4 L 155.6,181.8 L 154.6,176.7 L 162.6,166.1 L 184.0,160.4 L 195.5,164.1 L 198.1,154.6 L 207.0,157.2 L 208.6,153.0 L 203.1,146.5 L 208.2,140.4 L 202.4,139.7 L 217.8,127.2 L 230.5,127.4 L 236.4,117.7 L 234.1,111.6 L 240.8,103.9 Z"/>
+<text class="plabel" x="270" y="210">Sevilla</text>
+
+<!-- Cádiz -->
+<path id="cadiz" class="provincia" d="M 298.6,262.3 L 300.1,267.6 L 294.8,273.0 L 297.6,278.6 L 315.4,264.2 L 324.3,277.8 L 336.3,268.9 L 339.8,271.0 L 343.5,282.9 L 332.6,294.5 L 319.7,285.9 L 315.5,287.9 L 310.4,295.1 L 316.9,301.3 L 312.6,315.7 L 295.4,323.3 L 286.6,335.8 L 275.3,333.9 L 275.5,338.4 L 286.5,340.5 L 290.6,335.0 L 298.9,335.5 L 313.1,364.8 L 321.9,366.7 L 310.7,388.9 L 303.8,385.0 L 297.4,387.7 L 298.8,400.4 L 275.2,410.4 L 269.8,402.9 L 250.9,399.4 L 235.6,384.5 L 220.0,385.0 L 184.2,336.1 L 188.1,334.1 L 194.2,328.2 L 173.9,322.0 L 166.8,306.6 L 179.9,298.6 L 181.4,283.8 L 188.2,282.1 L 210.9,289.7 L 238.7,291.8 L 244.6,281.5 L 261.8,280.8 L 267.8,272.9 L 283.6,279.4 L 285.3,284.6 L 293.6,271.7 L 288.2,264.7 Z"/>
+<text class="plabel" x="245" y="345">Cádiz</text>
+
+<!-- Córdoba -->
+<path id="cordoba" class="provincia" d="M 350.2,21.8 L 354.2,26.3 L 370.8,27.6 L 373.0,38.1 L 392.9,44.2 L 426.1,68.9 L 454.2,77.5 L 464.1,105.8 L 448.3,123.4 L 451.5,135.4 L 447.8,155.9 L 463.7,172.4 L 455.4,178.4 L 472.3,196.7 L 485.0,212.3 L 473.9,212.1 L 464.6,220.8 L 451.9,236.9 L 442.4,243.3 L 435.3,236.6 L 420.2,237.8 L 406.6,239.8 L 405.1,233.2 L 396.4,228.3 L 383.2,222.8 L 378.0,218.6 L 375.6,207.5 L 369.8,207.2 L 367.1,198.3 L 363.7,181.6 L 354.8,168.8 L 345.4,168.6 L 337.9,169.9 L 331.8,172.5 L 308.2,186.2 L 300.8,173.4 L 314.8,169.7 L 314.4,159.1 L 309.2,156.2 L 300.8,145.4 L 300.7,134.8 L 290.5,127.3 L 290.3,120.7 L 279.0,110.1 L 287.0,96.7 L 278.7,68.9 L 304.8,48.8 L 327.6,30.3 L 330.8,22.7 Z"/>
+<text class="plabel" x="374" y="158">Córdoba</text>
+
+<!-- Málaga -->
+<path id="malaga" class="provincia" d="M 435.6,230.4 L 443.1,240.5 L 449.6,267.4 L 463.4,275.6 L 479.2,283.2 L 507.7,290.0 L 515.3,297.5 L 514.1,306.6 L 476.3,305.0 L 430.6,309.5 L 418.4,327.0 L 388.6,342.6 L 363.3,340.2 L 331.8,352.2 L 322.5,366.8 L 313.1,364.8 L 298.9,335.5 L 290.6,335.0 L 286.5,340.5 L 275.5,338.4 L 275.3,333.9 L 286.6,335.8 L 295.4,323.3 L 312.6,315.7 L 316.9,301.3 L 310.4,295.1 L 332.6,294.5 L 343.5,282.9 L 342.4,274.0 L 336.3,268.6 L 366.8,253.2 L 362.7,244.5 L 371.0,247.0 L 377.5,241.0 L 381.8,247.6 L 392.8,241.4 L 399.0,227.6 L 405.1,233.2 L 406.6,239.8 L 432.1,230.5 Z"/>
+<text class="plabel" x="378" y="308">Málaga</text>
+
+<!-- Jaén -->
+<path id="jaen" class="provincia" d="M 645.8,49.8 L 671.4,55.3 L 682.9,69.6 L 688.8,87.5 L 687.6,100.0 L 666.7,117.8 L 666.9,127.0 L 643.5,138.5 L 628.0,162.4 L 618.3,179.2 L 603.9,184.7 L 587.3,177.7 L 576.8,185.7 L 563.4,189.2 L 549.4,181.6 L 533.7,194.2 L 513.1,199.6 L 505.8,214.6 L 491.5,215.7 L 473.7,200.3 L 472.3,196.7 L 455.4,178.4 L 463.7,172.4 L 447.8,155.9 L 451.5,135.4 L 448.3,123.5 L 464.1,105.8 L 456.9,91.1 L 457.7,83.3 L 450.2,69.3 L 496.2,73.6 L 541.5,61.5 L 566.3,63.3 L 597.4,63.5 L 615.2,67.8 L 620.2,58.7 L 645.8,49.8 Z"/>
+<text class="plabel" x="553" y="135">Jaén</text>
+
+<!-- Granada -->
+<path id="granada" class="provincia" d="M 674.1,114.8 L 701.2,123.0 L 718.7,138.7 L 707.3,144.5 L 703.6,170.6 L 699.0,195.1 L 686.3,197.0 L 662.1,214.3 L 659.7,239.4 L 635.6,229.8 L 622.1,255.8 L 611.6,253.4 L 618.5,272.6 L 606.1,280.9 L 598.7,304.7 L 571.5,306.5 L 560.7,312.8 L 536.9,305.6 L 519.7,309.2 L 514.1,306.6 L 515.3,297.5 L 507.7,290.0 L 479.2,283.2 L 472.1,276.2 L 463.4,275.6 L 449.6,267.4 L 447.7,252.5 L 442.4,243.3 L 451.9,236.9 L 464.6,220.8 L 473.9,212.1 L 505.8,214.6 L 513.1,199.6 L 533.7,194.2 L 549.4,181.6 L 563.4,189.2 L 576.8,185.7 L 587.3,177.7 L 603.9,184.7 L 618.3,179.2 L 628.0,162.4 L 643.5,138.5 L 666.9,127.0 L 666.7,117.9 Z"/>
+<text class="plabel" x="572" y="250">Granada</text>
+
+<!-- Almería -->
+<path id="almeria" class="provincia" d="M 722.0,141.2 L 749.1,145.6 L 744.1,169.6 L 765.9,204.8 L 793.9,216.1 L 772.1,236.9 L 758.3,278.3 L 746.8,284.5 L 737.9,301.0 L 721.7,309.2 L 707.8,295.0 L 690.2,296.3 L 672.5,295.5 L 665.0,308.1 L 635.0,312.6 L 598.7,304.7 L 606.1,280.9 L 618.5,272.6 L 611.6,253.4 L 622.1,255.8 L 635.6,229.8 L 659.7,239.4 L 662.1,214.3 L 686.3,197.0 L 699.0,195.1 L 703.6,170.6 L 707.3,144.5 L 718.7,138.7 Z"/>
+<text class="plabel" x="692" y="255">Almería</text>
+
+<!-- Puntos de tecnología (se dibujan por JS) -->
+<g id="puntos"></g>
+</svg>
+<div class="leg">
+  <span><i style="background:#e8a020">FV</i>Solar</span><span><i style="background:#22c97a">EO</i>Eólica</span><span><i style="background:#a855f7">BT</i>Baterías</span><span><i style="background:#06c4d8">H₂</i>H₂ verde</span><span><i style="background:#f97316">GD</i>Gemelo digital</span><span><i style="background:#ec4899">CE</i>Com. energética</span>
+</div>
+<div class="leg">
+  <span><b class="lg f"></b>Operativo</span><span><b class="lg h"></b>Solo en proyecto</span><span><b class="lg d"></b>Por verificar</span><em>Cada círculo existe porque hay al menos un equipamiento público con esa tecnología</em>
+</div>
+<div class="hint">Pincha en una provincia</div>
+</div>
+
+<div class="sidebar">
+  <div class="sb-head">
+    <h2 id="sb-title">Selecciona una provincia</h2>
+    <div class="sb-sub" id="sb-sub">Haz clic en el mapa para ver el detalle</div>
+  </div>
+  <div class="sb-body" id="sb-body">
+    <div class="placeholder">Pincha en cualquier provincia del mapa para ver qué tecnologías renovables tiene en sus equipamientos públicos.</div>
+  </div>
+</div>
+</div>
+
+<footer>Solo proyectos de titularidad o uso público · Fuentes: BOP Córdoba, Junta de Andalucía, SAS, AAE, Interreg Europa, AEH2, prensa oficial · Revisado 26 nov 2026 · Zonas de Córdoba: Norte, Media y Sur según comarca; municipios fuera de Pedroches y Guadiato no se asignan al Norte</footer>
+
+<script>
+// ═══════════════════════════════════════════════════════
+// DATOS — solo verificados con fuente pública
+// ═══════════════════════════════════════════════════════
+const PROVINCIAS = {
+  huelva: { nombre:"Huelva", cx:119, cy:190,
+    items:[
+      {tech:"solar",  st:"activo", pv:true, txt:"FV en edificios municipales y centros sanitarios públicos (estimación AAE — sin BOP específico analizado).", src:"Estimación AAE"},
+      {tech:"h2",     st:"proyecto", txt:"Valle Andaluz H₂ Verde ONUBA (Moeve, Palos de la Frontera): 405 MW electrólisis, 53.800 t H₂/año, 303,75 M€ PERTE ERHA. En construcción sep 2026.", src:"PERTE ERHA / pv-magazine sep 2026"},
+      {tech:"h2",     st:"proyecto", txt:"Iberdrola H₂ verde renovable: 1.150 M€ previstos. Unidad Aceleradora de Proyectos Junta.", src:"Junta de Andalucía UAP 2025"},
+      {tech:"h2",     st:"proyecto", txt:"H₂ Almonte — electrólisis alcalina 10 MW: 4.315 kg/día, inyección en red gasista. Información pública oct 2026.", src:"pv-magazine oct 2026"},
+      {tech:"comunidad",st:"proyecto",txt:"Modelo comunidades energéticas municipales H₂ verde (Cox, >20 M€) — en estudio para municipios fuera de hidroductos.", src:"La Voz de Almería oct 2026"},
+      {tech:"bess",   st:"nulo",     txt:"BESS de Huelva son industriales privados (Andévalo 26 MW, Iberdrola). Ninguno en equipamiento público.", src:"Verificado BOP/BOE"},
+      {tech:"eolica", st:"nulo",     txt:"Sin instalaciones eólicas en equipamientos públicos documentadas.", src:"Verificado"},
+      {tech:"gemelo", st:"nulo",     txt:"Sin gemelo digital en equipamiento público documentado.", src:"Verificado"},
+    ]
+  },
+  sevilla: { nombre:"Sevilla", cx:270, cy:210,
+    items:[
+      {tech:"solar",  st:"activo",   txt:"425 edificios de la Junta con FV (14,05 MW total andaluz, parte en Sevilla). 178 incorporaron FV solo en 2024.", src:"Junta de Andalucía / Consejo Gobierno 2024"},
+      {tech:"solar",  st:"proyecto", txt:"eCitySevilla (Sevilla TechPark, Cartuja): 20 M€ smart city con gestión energética. Licitación 2026, operativo 2027.", src:"Kurrant / Junta de Andalucía 2026"},
+      {tech:"gemelo", st:"proyecto", txt:"Gemelo digital Sevilla TechPark (eCitySevilla): gestión energética edificio sector público. CPI. Licitación 2026, operativo 2027.", src:"Junta de Andalucía / Kurrant 2026"},
+      {tech:"comunidad",st:"proyecto",txt:"Programa INEA (AAE, Orden abr 2025) cofinancia comunidades energéticas en entidades locales de Sevilla.", src:"Orden AAE abr 2025"},
+      {tech:"bess",   st:"nulo",     txt:"BESS Fregenal Alcalá I (5 MW) es industrial privado. Ningún BESS en edificio público municipal documentado.", src:"Verificado / Junta oct 2025"},
+      {tech:"eolica", st:"nulo",     txt:"Parques eólicos Las Niñas y Pinarejo I son industriales privados. Ninguno en cubierta pública.", src:"BOE 2025"},
+      {tech:"h2",     st:"nulo",     txt:"Red troncal H₂ prevé pasar por 12 municipios sevillanos. Sin instalación en equipamiento público.", src:"Plan Conceptual PCPP / Enagás"},
+    ]
+  },
+  cadiz: { nombre:"Cádiz", cx:245, cy:345,
+    items:[
+      {tech:"solar",  st:"activo", pv:true, txt:"FV en edificios municipales (Tarifa, Algeciras, San Roque y otros). Sin resolución BOP específica analizada.", src:"Estimación / AAE"},
+      {tech:"h2",     st:"activo",   txt:"Planta H₂ Guadacorte / Coagener (Los Barrios): PRIMERA planta H₂ verde operativa de Andalucía.", src:"elconciso.es / AEH2 nov 2024"},
+      {tech:"h2",     st:"proyecto", txt:"Valle Andaluz H₂ Verde Fase 2 (Moeve, San Roque): 500 MW electrólisis + 1.200 t/día amoníaco. En construcción.", src:"Junta de Andalucía feb 2025"},
+      {tech:"eolica", st:"nulo",     txt:"Cádiz tiene excepcional recurso eólico y parques industriales privados (El Cabrito Tarifa, La Curtidora Los Barrios). Sin instalación documentada en cubierta de equipamiento público.", src:"Verificado BOP/BOE/BOJA"},
+      {tech:"bess",   st:"nulo",     txt:"Sin BESS en equipamiento público documentado.", src:"Verificado"},
+      {tech:"gemelo", st:"nulo",     txt:"Sin gemelo digital en equipamiento público.", src:"Verificado"},
+      {tech:"comunidad",st:"nulo",   txt:"Sin comunidades energéticas verificadas específicas para Cádiz.", src:"Verificado"},
+    ]
+  },
+  cordoba: { nombre:"Córdoba", cx:374, cy:158,
+    zones:{
+      norte:{
+        label:"Norte (Pedroches · Guadiato)",
+        items:[
+          {tech:"solar",  st:"activo",   txt:"BOP 12/09/2024: 13 municipios con FV en equipamiento público — Alcaracejos (Residencia Mayores), Añora (Casa Cultura), Cardeña (Piscina), Conquista (Casa Cultura), Dos Torres (Gimnasio 15 kW), Fuente la Lancha (Hogar Pensionista), Hinojosa (Mercado Abastos), Pedroche (Hogar Pensionista 10 kW), Pozoblanco (alumbrado), Torrecampo (Pabellón), Villanueva de Córdoba (Biblioteca-Teatro), Espiel (SUM), Belmez (CEIP).", src:"BOP Córdoba 12/09/2024 — verificado"},
+          {tech:"solar",  st:"activo",   txt:"HCVP Pozoblanco (PEGAI): ~5 MW FV en hospital público del SAS.", src:"Programa PEGAI — Junta / SAS"},
+          {tech:"solar",  st:"activo",   txt:"Mancomunidad Los Pedroches: 450.000 € PRTR — FV + climatización + LED en 8 municipios (Dos Torres, Santa Eufemia, El Viso, Torrecampo, Conquista, Pedroche, Fuente La Lancha, Pozoblanco).", src:"El Quincenaldelospedroches jul 2026 / Artecoin"},
+          {tech:"comunidad",st:"proyecto",txt:"Comunidad Energética Pedroche 1 (1,2 MW, Dos Torres): cooperativa Ekiluz / FAECTA, en constitución.", src:"Agenda Urbana AUF Los Pedroches / Diputación Córdoba"},
+          {tech:"bess",   st:"nulo",     txt:"Ningún BESS en equipamiento público. Único BESS cordobés es industrial privado (Silverio, Guadalcázar, Nexwell, 110 MWh, BOP ago 2026).", src:"Ecoticias / BOP Córdoba ago 2026"},
+          {tech:"eolica", st:"nulo",     txt:"Ninguna instalación eólica en cubierta o equipamiento público documentada.", src:"Verificado"},
+          {tech:"h2",     st:"nulo",     txt:"Red troncal H₂ (PCPP) prevé pasar por 3 municipios cordobeses. Sin instalación en equipamiento público.", src:"Plan Conceptual PCPP — Enagás"},
+          {tech:"gemelo", st:"nulo",     txt:"Ningún gemelo digital en equipamiento público de la comarca.", src:"Verificado"},
+        ]
+      },
+      capital:{
+        label:"Zona Media (Capital · Campiña Norte)",
+        items:[
+          {tech:"solar",  st:"activo",   txt:"FV en Colegio Público Rural Ana Charpentier, Aldea Quintana (La Carlota): concesión demanial aprobada por Pleno 25/11/2024, adjudicada a Solar del Valle SL.", src:"BOP Córdoba 30/01/2025 (BOP-A-2025-200)"},
+          {tech:"solar",  st:"activo",   txt:"FV + climatización en Edificio Consistorial de Cabra: proyecto EDUSI Cabra + Ciudad, fondos FEDER europeos.", src:"eseficiencia.es / Ayuntamiento Cabra abr 2024"},
+          {tech:"solar",  st:"proyecto", txt:"FV 10 kW en Oficina SAE (Priego de Córdoba): licitado Junta de Andalucía ago 2025.", src:"Junta de Andalucía ago 2025"},
+          {tech:"comunidad",st:"activo", txt:"3 comunidades energéticas en Córdoba capital (de las 15 provinciales), bajo forma cooperativa.", src:"andaluciaescoop.org — prensa"},
+          {tech:"bess",   st:"nulo",     txt:"Ningún BESS en equipamiento público documentado.", src:"Verificado"},
+          {tech:"eolica", st:"nulo",     txt:"Ninguna instalación eólica documentada.", src:"Verificado"},
+          {tech:"h2",     st:"nulo",     txt:"Ninguna instalación H₂ en equipamiento público.", src:"Verificado"},
+          {tech:"gemelo", st:"nulo",     txt:"Ninguno documentado.", src:"Verificado"},
+        ]
+      },
+      sur:{
+        label:"Zona Sur (Campiña Sur · Subbética)",
+        items:[
+          {tech:"solar",  st:"activo",   txt:"Montilla Solar: 8 plantas FV operativas en edificios municipales + EDAR (586,2 kWp total, 51% ahorro factura). Referenciado como buena práctica en Interreg Europa 2025.", src:"Interreg Europe 2025 / eseficiencia.es ago 2023"},
+          {tech:"solar",  st:"proyecto", txt:"Diputación de Córdoba — Lote Sur bomberos: Parque de Bomberos de Montilla (24 paneles), Baena y Priego de Córdoba (30 módulos). Adjudicado a Quantum Energía Verde, jul 2026.", src:"Montilladigital.com / Diputación Córdoba jul 2026"},
+          {tech:"bess",   st:"nulo",     txt:"Ningún BESS en equipamiento público.", src:"Verificado"},
+          {tech:"eolica", st:"nulo",     txt:"Ninguna instalación eólica documentada.", src:"Verificado"},
+          {tech:"h2",     st:"nulo",     txt:"Ninguna instalación H₂.", src:"Verificado"},
+          {tech:"gemelo", st:"nulo",     txt:"Ninguno documentado.", src:"Verificado"},
+          {tech:"comunidad",st:"nulo",   txt:"Sin casos verificados específicos en la zona sur.", src:"Verificado"},
+        ]
+      }
+    }
+  },
+  malaga: { nombre:"Málaga", cx:378, cy:308,
+    items:[
+      {tech:"solar",  st:"activo",   txt:"FV + solar térmico en Hospital de La Axarquía (Vélez-Málaga): base del sistema HESS híbrido H₂+baterías del proyecto IMPROVEMENT.", src:"Redacción Médica 27/11/2024 — IMPROVEMENT / CNH2"},
+      {tech:"solar",  st:"activo", pv:true, txt:"FV en edificios públicos municipales (Mijas, Vélez-Málaga y otros).", src:"Prensa municipal / AAE"},
+      {tech:"h2",     st:"activo",   txt:"⭐ Hospital La Axarquía (Vélez-Málaga): sistema HESS operativo — electrolizador + depósitos H₂ + pila de combustible + baterías + supercondensadores. ÚNICO hospital público andaluz con H₂ verde operativo. Proyecto europeo IMPROVEMENT / CNH2.", src:"Redacción Médica 27/11/2024 — IMPROVEMENT / CNH2 (J.F. Donoso)"},
+      {tech:"h2",     st:"proyecto", txt:"Ciudad de la Justicia (Málaga capital): piloto H₂ verde Junta. Estudio viabilidad realizado (Astrom Technical Advisors). REDEJA 27 M€ FEDER + Next Generation EU.", src:"hidrogeno-verde.es / Consejería de Justicia Junta"},
+      {tech:"bess",   st:"activo",   txt:"⭐ Hospital La Axarquía — baterías HESS: ÚNICO caso verificado de baterías integradas en hospital público andaluz. Sistema combina baterías (intermedio), H₂ (prolongado) y supercondensadores (picos). SCADA + predicción meteorológica.", src:"Redacción Médica 27/11/2024 — IMPROVEMENT / CNH2"},
+      {tech:"gemelo", st:"proyecto", txt:"Smart City Málaga / Centesimal: gemelo digital con gestión energética integrada. En desarrollo 2026.", src:"Ministerio de Transformación Digital mar 2026"},
+      {tech:"eolica", st:"nulo",     txt:"Sin instalaciones eólicas en equipamientos públicos documentadas.", src:"Verificado"},
+      {tech:"comunidad",st:"nulo",   txt:"Sin comunidades energéticas verificadas específicas.", src:"Verificado"},
+    ]
+  },
+  jaen: { nombre:"Jaén", cx:553, cy:135,
+    items:[
+      {tech:"solar",  st:"activo", pv:true, txt:"FV en edificios municipales y centros educativos (Diputación y AAE).", src:"AAE / Diputación Jaén"},
+      {tech:"comunidad",st:"proyecto",txt:"Comunidades energéticas en impulso, especialmente en zona oleícola.", src:"AAE 2025"},
+      {tech:"bess",   st:"nulo",     txt:"Sin proyectos públicos documentados.", src:"Verificado"},
+      {tech:"h2",     st:"nulo",     txt:"Sin proyectos documentados.", src:"Verificado"},
+      {tech:"eolica", st:"nulo",     txt:"Sin instalaciones en equipamientos públicos.", src:"Verificado"},
+      {tech:"gemelo", st:"nulo",     txt:"Asesoramiento CPI cartográfico UJaén (jun-jul 2024) — académico, no en edificio público.", src:"UJaén 2024"},
+    ]
+  },
+  granada: { nombre:"Granada", cx:572, cy:250,
+    items:[
+      {tech:"solar",  st:"activo", pv:true, txt:"FV en edificios de la Junta y municipios (parte de los 425 edificios provinciales con FV).", src:"Junta de Andalucía 2024"},
+      {tech:"gemelo", st:"activo",   txt:"⭐ Gemelo digital de la Alhambra (jul 2025, Junta de Andalucía): ÚNICO gemelo digital en monumento/edificio público de Andalucía. Gestión patrimonial y conservación.", src:"Junta de Andalucía / granadaesnoticia.com jul 2025"},
+      {tech:"comunidad",st:"activo", txt:"Una de las provincias con más comunidades energéticas con participación local y cesión de tejados municipales.", src:"AAE / prensa 2025"},
+      {tech:"bess",   st:"nulo",     txt:"Sin BESS en equipamiento público documentado.", src:"Verificado"},
+      {tech:"eolica", st:"nulo",     txt:"Parque eólico Virgen de las Angustias (Albuñuelas) es industrial privado. Sin instalación en cubierta pública.", src:"BOJA 2024"},
+      {tech:"h2",     st:"nulo",     txt:"Sin proyectos de producción en equipamientos públicos.", src:"Verificado"},
+    ]
+  },
+  almeria: { nombre:"Almería", cx:692, cy:255,
+    items:[
+      {tech:"solar",  st:"activo",   txt:"350+ instalaciones FV en 50 municipios (Diputación de Almería): programa más amplio de FV pública municipal de Andalucía.", src:"Teleprensa / Diputación Almería sep 2024"},
+      {tech:"h2",     st:"proyecto", txt:"Comunidades Energéticas Municipales H₂ verde (Cox, Huércal-Overa y Níjar): >20 M€, modelo distribución H₂ para municipios fuera de hidroductos, reduce 30-65% factura municipal.", src:"La Voz de Almería oct 2026"},
+      {tech:"comunidad",st:"proyecto",txt:"Comunidades energéticas municipales H₂ (Cox): primera comunidad energética con H₂ verde de Andalucía si se ejecuta.", src:"La Voz de Almería oct 2026"},
+      {tech:"bess",   st:"nulo",     txt:"BESS Tabernas I y II (Naturgy, 2×19,8 MW) son industriales privados. Sin BESS en edificio público.", src:"Verificado / BOE sep 2024"},
+      {tech:"eolica", st:"nulo",     txt:"Sin instalaciones eólicas en equipamientos públicos.", src:"Verificado"},
+      {tech:"gemelo", st:"nulo",     txt:"Sin gemelo digital documentado.", src:"Verificado"},
+    ]
+  },
+};
+
+// ═══════════════════════════════════════════════════════
+// META TECHS
+// ═══════════════════════════════════════════════════════
+const TM = {
+  solar:    {lbl:"Solar FV",        icon:"☀",  color:"#e8a020"},
+  eolica:   {lbl:"Eólica",          icon:"💨", color:"#22c97a"},
+  bess:     {lbl:"BESS",            icon:"🔋", color:"#a855f7"},
+  h2:       {lbl:"H₂ verde",        icon:"⚗",  color:"#06c4d8"},
+  gemelo:   {lbl:"Gemelo digital",  icon:"🔷", color:"#f97316"},
+  comunidad:{lbl:"Com. energética", icon:"🤝", color:"#ec4899"},
+};
+const SL = {activo:"✓ Operativo",proyecto:"⧖ En proyecto",piloto:"◎ Piloto",nulo:"✗ Sin datos"};
+const TECHS = ["solar","eolica","bess","h2","gemelo","comunidad"];
+
+let filtro="todas", sel=null, zona="norte";
+
+// ─── KPIs ─────────────────────────────────────────────
+function calcKPIs(){
+  const c={activo:0,proyecto:0,pv:0};
+  Object.values(PROVINCIAS).forEach(p=>{
+    const items = p.zones
+      ? Object.values(p.zones).flatMap(z=>z.items)
+      : p.items;
+    items.forEach(it=>{
+      if(it.st==="nulo")return;
+      if(filtro==="todas"||it.tech===filtro){ if(it.pv)c.pv++; else c[it.st]=(c[it.st]||0)+1; }
+    });
+  });
+  document.getElementById("k-activo").textContent=c.activo;
+  document.getElementById("k-proyecto").textContent=c.proyecto;
+  document.getElementById("k-pv").textContent=c.pv;
+}
+
+// ─── PUNTOS EN MAPA ───────────────────────────────────
+function pintarPuntos(){
+  const g=document.getElementById("puntos");
+  g.innerHTML="";
+  const techs=filtro==="todas"?TECHS:[filtro];
+  Object.entries(PROVINCIAS).forEach(([id,p])=>{
+    const items=p.zones?Object.values(p.zones).flatMap(z=>z.items):p.items;
+    const visibles=techs.filter(t=>items.some(it=>it.tech===t&&it.st!=="nulo"));
+    if(!visibles.length)return;
+    const A=ANCH[id]||{x:p.cx,y:p.cy};
+    const n=visibles.length;
+    const R=9,gap=n>=4?20:22;
+    const sx=A.x-(n-1)*gap/2;
+    const sy=A.y+12;
+    visibles.forEach((tech,i)=>{
+      const m=TM[tech];
+      const x=sx+i*gap;
+      const reales=items.filter(it=>it.tech===tech&&it.st!=="nulo");
+      const ver=reales.filter(it=>!it.pv);
+      const esProyecto=!ver.some(it=>it.st==="activo");
+      const pvSolo=ver.length===0;
+      // sombra
+      const sh=document.createElementNS("http://www.w3.org/2000/svg","circle");
+      sh.setAttribute("cx",x+1);sh.setAttribute("cy",sy+1);sh.setAttribute("r",R);
+      sh.setAttribute("fill","rgba(0,0,0,0.3)");sh.setAttribute("pointer-events","none");
+      g.appendChild(sh);
+      // círculo
+      const ci=document.createElementNS("http://www.w3.org/2000/svg","circle");
+      ci.setAttribute("cx",x);ci.setAttribute("cy",sy);ci.setAttribute("r",R);
+      ci.setAttribute("fill",esProyecto?"none":m.color);
+      ci.setAttribute("stroke",m.color);ci.setAttribute("stroke-width","2");
+      ci.setAttribute("opacity",esProyecto?"0.65":"1");
+      ci.setAttribute("class","mpoint");
+      if(pvSolo)ci.setAttribute("stroke-dasharray","3 2");
+      ci.setAttribute("style","cursor:pointer");
+      ci.onclick=()=>seleccionar(id);
+      g.appendChild(ci);
+      // texto
+      const tx=document.createElementNS("http://www.w3.org/2000/svg","text");
+      tx.setAttribute("x",x);tx.setAttribute("y",sy+3.5);
+      tx.setAttribute("text-anchor","middle");tx.setAttribute("font-size","7.5");
+      tx.setAttribute("font-weight","800");tx.setAttribute("fill",esProyecto?m.color:"white");
+      tx.setAttribute("pointer-events","none");tx.setAttribute("font-family","system-ui,sans-serif");
+      const sigla={solar:"FV",eolica:"EO",bess:"BT",h2:"H₂",gemelo:"GD",comunidad:"CE"}[tech];
+      tx.textContent=sigla;
+      g.appendChild(tx);
+    });
+  });
+}
+
+// ─── SIDEBAR ──────────────────────────────────────────
+function renderSidebar(id){
+  const p=PROVINCIAS[id];if(!p)return;
+  document.getElementById("sb-title").textContent="Provincia de "+p.nombre;
+  const techs=filtro==="todas"?TECHS:[filtro];
+  let html="";
+
+  if(p.zones){
+    // Tabs de zona
+    html+=`<div class="zone-tabs">`;
+    Object.entries(p.zones).forEach(([zid,z])=>{
+      html+=`<button class="ztab ${zona===zid?"active":""}" onclick="cambiarZona('${id}','${zid}')">${z.label}</button>`;
+    });
+    html+="</div>";
+    const zdata=p.zones[zona];
+    html+=`<p style="font-size:10px;color:var(--text3);margin-bottom:8px">${zdata.label}</p>`;
+    html+=listar(zdata.items);
+  }else{
+    html+=listar(p.items);
+  }
+  document.getElementById("sb-body").innerHTML=html||"<div class='placeholder'>Sin datos para este filtro.</div>";
+  document.getElementById("sb-sub").textContent=p.zones?"Pincha una zona para detallar":"Solo equipamientos públicos verificados";
+}
+
+// Solo lo que existe: se descartan los «sin datos»; operativos primero
+function listar(items){
+  const orden={activo:0,piloto:1,proyecto:2};
+  const v=items.filter(it=>it.st!=="nulo"&&(filtro==="todas"||it.tech===filtro))
+    .sort((a,b)=>(orden[a.st]??9)-(orden[b.st]??9));
+  if(!v.length)return "<div class='placeholder'>Sin equipamientos públicos documentados"+(filtro==="todas"?"":" de esta tecnología")+" aquí.</div>";
+  return v.map(buildCard).join("");
+}
+
+function buildCard(it){
+  const m=TM[it.tech];
+  return `<div class="tc" style="border-left-color:${it.st==="nulo"?m.color+"30":m.color}">
+    <div class="tc-head">
+      <div class="tc-icon" style="background:${m.color}20;color:${m.color}">${m.icon}</div>
+      <span class="tc-name">${m.lbl}</span>
+      <span class="badge b-${it.st}">${SL[it.st]}</span>${it.pv?'<span class="badge b-pv">por verificar</span>':''}
+    </div>
+    <p class="tc-desc">${it.txt}</p>
+    ${it.src?`<p class="tc-src">Fuente: ${it.src}</p>`:""}
+  </div>`;
+}
+
+function cambiarZona(id,z){
+  zona=z;
+  renderSidebar(id);
+}
+
+// ─── INTERACCIÓN ──────────────────────────────────────
+function seleccionar(id){
+  document.querySelectorAll(".provincia").forEach(e=>e.classList.remove("sel"));
+  const el=document.getElementById(id);
+  if(el)el.classList.add("sel");
+  sel=id;
+  if(PROVINCIAS[id]?.zones) zona="norte";
+  renderSidebar(id);
+}
+
+// Filtros
+document.querySelectorAll(".fb").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    document.querySelectorAll(".fb").forEach(b=>b.classList.remove("active"));
+    btn.classList.add("active");
+    filtro=btn.dataset.t;
+    calcKPIs();
+    pintarPuntos();
+    if(sel)renderSidebar(sel);
+  });
+});
+
+// Clic en provincia
+document.querySelectorAll(".provincia").forEach(p=>{
+  p.addEventListener("click",()=>seleccionar(p.id));
+});
+
+// ─── CENTRADO AUTOMÁTICO: punto más interior de cada provincia ───
+const ANCH={};
+function polo(pts){
+  const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);
+  const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+  const dentro=(x,y)=>{let c=false;for(let i=0,j=pts.length-1;i<pts.length;j=i++){const a=pts[i],b=pts[j];if(((a[1]>y)!==(b[1]>y))&&(x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0]))c=!c;}return c;};
+  const dseg=(x,y,a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],l=dx*dx+dy*dy;let t=l?((x-a[0])*dx+(y-a[1])*dy)/l:0;t=Math.max(0,Math.min(1,t));return Math.hypot(x-(a[0]+t*dx),y-(a[1]+t*dy));};
+  let best={x:(x0+x1)/2,y:(y0+y1)/2,d:-1};
+  for(let x=x0;x<=x1;x+=3)for(let y=y0;y<=y1;y+=3){
+    if(!dentro(x,y))continue;
+    let d=1e9;for(let i=0,j=pts.length-1;i<pts.length;j=i++){d=Math.min(d,dseg(x,y,pts[i],pts[j]));}
+    if(d>best.d)best={x,y,d};
+  }
+  return best;
+}
+document.querySelectorAll(".provincia").forEach(path=>{
+  const pts=[...path.getAttribute("d").matchAll(/(-?\d+\.?\d*),(-?\d+\.?\d*)/g)].map(m=>[+m[1],+m[2]]);
+  const A=polo(pts);ANCH[path.id]=A;
+  const lab=path.nextElementSibling;
+  if(lab&&lab.classList.contains("plabel")){lab.setAttribute("x",A.x);lab.setAttribute("y",A.y-7);}
+});
+
+// Init
+calcKPIs();
+pintarPuntos();
+</script>
+</body>
+</html>

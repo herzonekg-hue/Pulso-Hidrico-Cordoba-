@@ -29,7 +29,7 @@ sudo /opt/aquasalud-norte/venv/bin/python /opt/aquasalud-norte/comprobar.py   # 
 `scraper_saih.py` y `alertas.py` quedan desactivados (comentados) a propósito: necesitan listas que no están en `config.json` y los sustituye `scraper_embalses.py`.
 
 ## Estaciones AEMET
-Por defecto: Hinojosa del Duque (4267X) y Villanueva de Córdoba (5390Y), comprobadas en aemet.es. El programa descarta cualquier estación cuyo nombre devuelto no coincida. Para añadir: `scraper_aemet.py --listar-estaciones` y copiarlas a `aemet_estaciones` en `config.json`.
+Por defecto no hay ninguna: Hinojosa del Duque y Villanueva de Córdoba se retiraron porque no representan la cuenca vertiente a La Colada (Guadarramilla y Guadamatilla). La lluvia del panel viene de la estación SIRA EM2-05 (Pozoblanco). El programa descarta cualquier estación cuyo nombre devuelto no coincida. Para añadir: `scraper_aemet.py --listar-estaciones` y copiarlas a `aemet_estaciones` en `config.json`.
 
 ## Problemas frecuentes
 - **Dominio con FALLO en comprobar.py:** abrir en cortafuegos (443).

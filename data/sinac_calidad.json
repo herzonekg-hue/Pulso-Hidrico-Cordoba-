@@ -1,47 +1,33 @@
 {
   "meta": {
-    "generado": "2026-12-04T05:56:16Z",
-    "fecha_consulta_legible": "4 diciembre 2026 05:56",
+    "generado": "2026-12-08T05:33:34Z",
+    "fecha_consulta_legible": "8 diciembre 2026 05:33",
     "fuentes": [
       "elmapadelagua.com (volcado SINAC — Ministerio de Sanidad)"
     ],
     "fuente_principal": "elmapadelagua.com (volcado SINAC anual — Ministerio de Sanidad)",
     "logica_semaforo": "VERDE=apta o con datos analíticos, ROJO=resolución no aptitud vigente (solo vista técnica interna), GRIS=sin datos.",
-    "municipios_total": 27
+    "municipios_total": 25
   },
   "resumen": {
-    "VERDE": 27,
+    "VERDE": 25,
     "ROJO": 0,
     "GRIS": 0
   },
   "municipios": [
     {
-      "municipio": "Añora",
-      "cod_ine": "14006",
+      "municipio": "Pozoblanco",
+      "cod_ine": "14054",
       "calificacion": "Con datos analíticos",
       "resolucion_no_apta": false,
-      "fecha_analisis": "2026-05-06",
+      "fecha_analisis": "2026-07-14",
       "semaforo": {
         "color": "VERDE",
         "icono": "🟢",
         "texto": "Apta"
       },
       "fuente_datos": "elmapadelagua.com (volcado SINAC — Ministerio de Sanidad)",
-      "dureza_total_mgl": 96.0
-    },
-    {
-      "municipio": "Adamuz",
-      "cod_ine": "14001",
-      "calificacion": "Con datos analíticos",
-      "resolucion_no_apta": false,
-      "fecha_analisis": "2026-05-04",
-      "semaforo": {
-        "color": "VERDE",
-        "icono": "🟢",
-        "texto": "Apta"
-      },
-      "fuente_datos": "elmapadelagua.com (volcado SINAC — Ministerio de Sanidad)",
-      "dureza_total_mgl": 46.0
+      "dureza_total_mgl": 116.0
     },
     {
       "municipio": "Alcaracejos",
@@ -58,8 +44,8 @@
       "dureza_total_mgl": 96.0
     },
     {
-      "municipio": "Belalcázar",
-      "cod_ine": "14008",
+      "municipio": "Añora",
+      "cod_ine": "14006",
       "calificacion": "Con datos analíticos",
       "resolucion_no_apta": false,
       "fecha_analisis": "2026-05-06",
@@ -70,80 +56,10 @@
       },
       "fuente_datos": "elmapadelagua.com (volcado SINAC — Ministerio de Sanidad)",
       "dureza_total_mgl": 96.0
-    },
-    {
-      "municipio": "Belmez",
-      "cod_ine": "14009",
-      "calificacion": "Con datos analíticos",
-      "resolucion_no_apta": false,
-      "fecha_analisis": "2026-05-06",
-      "semaforo": {
-        "color": "VERDE",
-        "icono": "🟢",
-        "texto": "Apta"
-      },
-      "fuente_datos": "elmapadelagua.com (volcado SINAC — Ministerio de Sanidad)",
-      "dureza_total_mgl": 96.0
-    },
-    {
-      "municipio": "Cardeña",
-      "cod_ine": "14016",
-      "calificacion": "Con datos analíticos",
-      "resolucion_no_apta": false,
-      "fecha_analisis": "2026-05-06",
-      "semaforo": {
-        "color": "VERDE",
-        "icono": "🟢",
-        "texto": "Apta"
-      },
-      "fuente_datos": "elmapadelagua.com (volcado SINAC — Ministerio de Sanidad)",
-      "dureza_total_mgl": 96.0
-    },
-    {
-      "municipio": "Conquista",
-      "cod_ine": "14020",
-      "calificacion": "Con datos analíticos",
-      "resolucion_no_apta": false,
-      "fecha_analisis": "2026-08-14",
-      "semaforo": {
-        "color": "VERDE",
-        "icono": "🟢",
-        "texto": "Apta"
-      },
-      "fuente_datos": "elmapadelagua.com (volcado SINAC — Ministerio de Sanidad)",
-      "dureza_total_mgl": 116.0
     },
     {
       "municipio": "Dos Torres",
       "cod_ine": "14023",
-      "calificacion": "Con datos analíticos",
-      "resolucion_no_apta": false,
-      "fecha_analisis": "2026-05-06",
-      "semaforo": {
-        "color": "VERDE",
-        "icono": "🟢",
-        "texto": "Apta"
-      },
-      "fuente_datos": "elmapadelagua.com (volcado SINAC — Ministerio de Sanidad)",
-      "dureza_total_mgl": 96.0
-    },
-    {
-      "municipio": "El Viso",
-      "cod_ine": "14074",
-      "calificacion": "Con datos analíticos",
-      "resolucion_no_apta": false,
-      "fecha_analisis": "2026-05-06",
-      "semaforo": {
-        "color": "VERDE",
-        "icono": "🟢",
-        "texto": "Apta"
-      },
-      "fuente_datos": "elmapadelagua.com (volcado SINAC — Ministerio de Sanidad)",
-      "dureza_total_mgl": 96.0
-    },
-    {
-      "municipio": "Espiel",
-      "cod_ine": "14026",
       "calificacion": "Con datos analíticos",
       "resolucion_no_apta": false,
       "fecha_analisis": "2026-05-06",
@@ -170,34 +86,6 @@
       "dureza_total_mgl": 96.0
     },
     {
-      "municipio": "Fuente Obejuna",
-      "cod_ine": "14029",
-      "calificacion": "Con datos analíticos",
-      "resolucion_no_apta": false,
-      "fecha_analisis": "2026-05-06",
-      "semaforo": {
-        "color": "VERDE",
-        "icono": "🟢",
-        "texto": "Apta"
-      },
-      "fuente_datos": "elmapadelagua.com (volcado SINAC — Ministerio de Sanidad)",
-      "dureza_total_mgl": 96.0
-    },
-    {
-      "municipio": "Guadalcázar",
-      "cod_ine": "14033",
-      "calificacion": "Con datos analíticos",
-      "resolucion_no_apta": false,
-      "fecha_analisis": "2026-05-12",
-      "semaforo": {
-        "color": "VERDE",
-        "icono": "🟢",
-        "texto": "Apta"
-      },
-      "fuente_datos": "elmapadelagua.com (volcado SINAC — Ministerio de Sanidad)",
-      "dureza_total_mgl": 303.0
-    },
-    {
       "municipio": "El Guijo",
       "cod_ine": "14034",
       "calificacion": "Con datos analíticos",
@@ -212,48 +100,6 @@
       "dureza_total_mgl": 96.0
     },
     {
-      "municipio": "Hinojosa del Duque",
-      "cod_ine": "14035",
-      "calificacion": "Con datos analíticos",
-      "resolucion_no_apta": false,
-      "fecha_analisis": "2026-05-06",
-      "semaforo": {
-        "color": "VERDE",
-        "icono": "🟢",
-        "texto": "Apta"
-      },
-      "fuente_datos": "elmapadelagua.com (volcado SINAC — Ministerio de Sanidad)",
-      "dureza_total_mgl": 96.0
-    },
-    {
-      "municipio": "Montoro",
-      "cod_ine": "14043",
-      "calificacion": "Con datos analíticos",
-      "resolucion_no_apta": false,
-      "fecha_analisis": "2026-05-04",
-      "semaforo": {
-        "color": "VERDE",
-        "icono": "🟢",
-        "texto": "Apta"
-      },
-      "fuente_datos": "elmapadelagua.com (volcado SINAC — Ministerio de Sanidad)",
-      "dureza_total_mgl": 46.0
-    },
-    {
-      "municipio": "Obejo",
-      "cod_ine": "14047",
-      "calificacion": "Con datos analíticos",
-      "resolucion_no_apta": false,
-      "fecha_analisis": "2026-10-29",
-      "semaforo": {
-        "color": "VERDE",
-        "icono": "🟢",
-        "texto": "Apta"
-      },
-      "fuente_datos": "elmapadelagua.com (volcado SINAC — Ministerio de Sanidad)",
-      "dureza_total_mgl": 195.0
-    },
-    {
       "municipio": "Pedroche",
       "cod_ine": "14051",
       "calificacion": "Con datos analíticos",
@@ -266,34 +112,6 @@
       },
       "fuente_datos": "elmapadelagua.com (volcado SINAC — Ministerio de Sanidad)",
       "dureza_total_mgl": 96.0
-    },
-    {
-      "municipio": "Peñarroya-Pueblonuevo",
-      "cod_ine": "14052",
-      "calificacion": "Con datos analíticos",
-      "resolucion_no_apta": false,
-      "fecha_analisis": "2026-05-06",
-      "semaforo": {
-        "color": "VERDE",
-        "icono": "🟢",
-        "texto": "Apta"
-      },
-      "fuente_datos": "elmapadelagua.com (volcado SINAC — Ministerio de Sanidad)",
-      "dureza_total_mgl": 96.0
-    },
-    {
-      "municipio": "Pozoblanco",
-      "cod_ine": "14054",
-      "calificacion": "Con datos analíticos",
-      "resolucion_no_apta": false,
-      "fecha_analisis": "2026-07-14",
-      "semaforo": {
-        "color": "VERDE",
-        "icono": "🟢",
-        "texto": "Apta"
-      },
-      "fuente_datos": "elmapadelagua.com (volcado SINAC — Ministerio de Sanidad)",
-      "dureza_total_mgl": 116.0
     },
     {
       "municipio": "Santa Eufemia",
@@ -312,34 +130,6 @@
     {
       "municipio": "Torrecampo",
       "cod_ine": "14062",
-      "calificacion": "Con datos analíticos",
-      "resolucion_no_apta": false,
-      "fecha_analisis": "2026-05-06",
-      "semaforo": {
-        "color": "VERDE",
-        "icono": "🟢",
-        "texto": "Apta"
-      },
-      "fuente_datos": "elmapadelagua.com (volcado SINAC — Ministerio de Sanidad)",
-      "dureza_total_mgl": 96.0
-    },
-    {
-      "municipio": "Villaharta",
-      "cod_ine": "14068",
-      "calificacion": "Con datos analíticos",
-      "resolucion_no_apta": false,
-      "fecha_analisis": "2026-05-14",
-      "semaforo": {
-        "color": "VERDE",
-        "icono": "🟢",
-        "texto": "Apta"
-      },
-      "fuente_datos": "elmapadelagua.com (volcado SINAC — Ministerio de Sanidad)",
-      "dureza_total_mgl": 113.0
-    },
-    {
-      "municipio": "Villanueva de Córdoba",
-      "cod_ine": "14069",
       "calificacion": "Con datos analíticos",
       "resolucion_no_apta": false,
       "fecha_analisis": "2026-05-06",
@@ -380,18 +170,200 @@
       "dureza_total_mgl": 96.0
     },
     {
-      "municipio": "Villaviciosa de Córdoba",
-      "cod_ine": "14073",
+      "municipio": "El Viso",
+      "cod_ine": "14074",
       "calificacion": "Con datos analíticos",
       "resolucion_no_apta": false,
-      "fecha_analisis": "2026-05-14",
+      "fecha_analisis": "2026-05-06",
       "semaforo": {
         "color": "VERDE",
         "icono": "🟢",
         "texto": "Apta"
       },
       "fuente_datos": "elmapadelagua.com (volcado SINAC — Ministerio de Sanidad)",
-      "dureza_total_mgl": 113.0
+      "dureza_total_mgl": 96.0
+    },
+    {
+      "municipio": "Villanueva de Córdoba",
+      "cod_ine": "14069",
+      "calificacion": "Con datos analíticos",
+      "resolucion_no_apta": false,
+      "fecha_analisis": "2026-05-06",
+      "semaforo": {
+        "color": "VERDE",
+        "icono": "🟢",
+        "texto": "Apta"
+      },
+      "fuente_datos": "elmapadelagua.com (volcado SINAC — Ministerio de Sanidad)",
+      "dureza_total_mgl": 96.0
+    },
+    {
+      "municipio": "Cardeña",
+      "cod_ine": "14016",
+      "calificacion": "Con datos analíticos",
+      "resolucion_no_apta": false,
+      "fecha_analisis": "2026-05-06",
+      "semaforo": {
+        "color": "VERDE",
+        "icono": "🟢",
+        "texto": "Apta"
+      },
+      "fuente_datos": "elmapadelagua.com (volcado SINAC — Ministerio de Sanidad)",
+      "dureza_total_mgl": 96.0
+    },
+    {
+      "municipio": "Conquista",
+      "cod_ine": "14020",
+      "calificacion": "Con datos analíticos",
+      "resolucion_no_apta": false,
+      "fecha_analisis": "2026-08-14",
+      "semaforo": {
+        "color": "VERDE",
+        "icono": "🟢",
+        "texto": "Apta"
+      },
+      "fuente_datos": "elmapadelagua.com (volcado SINAC — Ministerio de Sanidad)",
+      "dureza_total_mgl": 116.0
+    },
+    {
+      "municipio": "Hinojosa del Duque",
+      "cod_ine": "14035",
+      "calificacion": "Con datos analíticos",
+      "resolucion_no_apta": false,
+      "fecha_analisis": "2026-05-06",
+      "semaforo": {
+        "color": "VERDE",
+        "icono": "🟢",
+        "texto": "Apta"
+      },
+      "fuente_datos": "elmapadelagua.com (volcado SINAC — Ministerio de Sanidad)",
+      "dureza_total_mgl": 96.0
+    },
+    {
+      "municipio": "Belalcázar",
+      "cod_ine": "14008",
+      "calificacion": "Con datos analíticos",
+      "resolucion_no_apta": false,
+      "fecha_analisis": "2026-05-06",
+      "semaforo": {
+        "color": "VERDE",
+        "icono": "🟢",
+        "texto": "Apta"
+      },
+      "fuente_datos": "elmapadelagua.com (volcado SINAC — Ministerio de Sanidad)",
+      "dureza_total_mgl": 96.0
+    },
+    {
+      "municipio": "Peñarroya-Pueblonuevo",
+      "cod_ine": "14052",
+      "calificacion": "Con datos analíticos",
+      "resolucion_no_apta": false,
+      "fecha_analisis": "2026-05-06",
+      "semaforo": {
+        "color": "VERDE",
+        "icono": "🟢",
+        "texto": "Apta"
+      },
+      "fuente_datos": "elmapadelagua.com (volcado SINAC — Ministerio de Sanidad)",
+      "dureza_total_mgl": 96.0
+    },
+    {
+      "municipio": "Belmez",
+      "cod_ine": "14009",
+      "calificacion": "Con datos analíticos",
+      "resolucion_no_apta": false,
+      "fecha_analisis": "2026-05-06",
+      "semaforo": {
+        "color": "VERDE",
+        "icono": "🟢",
+        "texto": "Apta"
+      },
+      "fuente_datos": "elmapadelagua.com (volcado SINAC — Ministerio de Sanidad)",
+      "dureza_total_mgl": 96.0
+    },
+    {
+      "municipio": "Los Blázquez",
+      "cod_ine": "14011",
+      "calificacion": "Con datos analíticos",
+      "resolucion_no_apta": false,
+      "fecha_analisis": "2026-09-16",
+      "semaforo": {
+        "color": "VERDE",
+        "icono": "🟢",
+        "texto": "Apta"
+      },
+      "fuente_datos": "elmapadelagua.com (volcado SINAC — Ministerio de Sanidad)",
+      "dureza_total_mgl": 139.0
+    },
+    {
+      "municipio": "Espiel",
+      "cod_ine": "14026",
+      "calificacion": "Con datos analíticos",
+      "resolucion_no_apta": false,
+      "fecha_analisis": "2026-05-06",
+      "semaforo": {
+        "color": "VERDE",
+        "icono": "🟢",
+        "texto": "Apta"
+      },
+      "fuente_datos": "elmapadelagua.com (volcado SINAC — Ministerio de Sanidad)",
+      "dureza_total_mgl": 96.0
+    },
+    {
+      "municipio": "Fuente Obejuna",
+      "cod_ine": "14029",
+      "calificacion": "Con datos analíticos",
+      "resolucion_no_apta": false,
+      "fecha_analisis": "2026-05-06",
+      "semaforo": {
+        "color": "VERDE",
+        "icono": "🟢",
+        "texto": "Apta"
+      },
+      "fuente_datos": "elmapadelagua.com (volcado SINAC — Ministerio de Sanidad)",
+      "dureza_total_mgl": 96.0
+    },
+    {
+      "municipio": "La Granjuela",
+      "cod_ine": "14032",
+      "calificacion": "Con datos analíticos",
+      "resolucion_no_apta": false,
+      "fecha_analisis": "2026-05-06",
+      "semaforo": {
+        "color": "VERDE",
+        "icono": "🟢",
+        "texto": "Apta"
+      },
+      "fuente_datos": "elmapadelagua.com (volcado SINAC — Ministerio de Sanidad)",
+      "dureza_total_mgl": 96.0
+    },
+    {
+      "municipio": "Valsequillo",
+      "cod_ine": "14064",
+      "calificacion": "Con datos analíticos",
+      "resolucion_no_apta": false,
+      "fecha_analisis": "2026-05-06",
+      "semaforo": {
+        "color": "VERDE",
+        "icono": "🟢",
+        "texto": "Apta"
+      },
+      "fuente_datos": "elmapadelagua.com (volcado SINAC — Ministerio de Sanidad)",
+      "dureza_total_mgl": 96.0
+    },
+    {
+      "municipio": "Villanueva del Rey",
+      "cod_ine": "14071",
+      "calificacion": "Con datos analíticos",
+      "resolucion_no_apta": false,
+      "fecha_analisis": "2026-05-06",
+      "semaforo": {
+        "color": "VERDE",
+        "icono": "🟢",
+        "texto": "Apta"
+      },
+      "fuente_datos": "elmapadelagua.com (volcado SINAC — Ministerio de Sanidad)",
+      "dureza_total_mgl": 96.0
     }
   ]
 }
