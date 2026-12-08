@@ -63,8 +63,8 @@ ESTACIONES_OBJETIVO = {
         "nombre":  "El Viso — Guadarramilla",
         "tipo":    "calidad",
         "rio":     "Guadarramilla",
-        "nota":    "Sonda SAICA. Mide fosfatos, amonio, pH antes de desembocar en La Colada. "
-                   "Datos usados en la denuncia ante Fiscalía (sep 2026).",
+        "nota":    "Sonda SAICA de la CHG en El Viso (Guadarramilla, aguas arriba de La Colada). "
+                   "Mide fosfatos, amonio y pH; valores automáticos sin validar.",
     },
     # Aforo (tipo CR)
     "CR2-08": {

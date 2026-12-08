@@ -25,7 +25,7 @@
       "nombre": "El Viso — Guadarramilla",
       "tipo": "calidad",
       "rio": "Guadarramilla",
-      "nota": "Sonda SAICA. Mide fosfatos, amonio, pH antes de desembocar en La Colada. Datos usados en la denuncia ante Fiscalía (sep 2026).",
+      "nota": "Sonda SAICA de la CHG en El Viso (Guadarramilla, aguas arriba de La Colada). Mide fosfatos, amonio y pH; valores automáticos sin validar.",
       "hora_obs": "2026-12-08 07:30:00",
       "fosfatos_mgl": 4.34,
       "amonio_mgl": 0.02,
