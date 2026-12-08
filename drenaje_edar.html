@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AQUARIUS — Drenaje de las EDAR hacia La Colada · v1.4</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #f5f0e8; font-family: 'Inter', 'Segoe UI', Arial, sans-serif; display: flex; justify-content: center; padding: 20px; }
+  .page { background: #fdfaf4; width: 1000px; max-width: 100%; border: 1px solid #c8b89a; box-shadow: 0 4px 24px rgba(0,0,0,0.18); border-radius: 4px; overflow: hidden; }
+  .header { background: #15231D; color: white; padding: 18px 24px 14px; }
+  .header h1 { font-size: 21px; font-weight: 700; letter-spacing: 1px; color: #7FD6C2; }
+  .header h2 { font-size: 12px; font-weight: 400; color: #b9cdc6; margin-top: 4px; }
+  .svgwrap { background: #fdf8f0; border-bottom: 1px solid #d5c9b0; }
+  .svgwrap svg { display: block; width: 100%; height: auto; }
+  .sec { padding: 16px 22px 6px; }
+  .sec h3 { font-size: 11px; font-weight: 700; color: #15231D; text-transform: uppercase; letter-spacing: 0.8px; border-bottom: 1px solid #c8b89a; padding-bottom: 4px; margin-bottom: 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: 10.5px; }
+  th { background: #15231D; color: #7FD6C2; padding: 6px 7px; text-align: left; font-weight: 600; vertical-align: bottom; }
+  td { padding: 6px 7px; border-bottom: 1px solid #e8e0d0; vertical-align: top; color: #2c2c2c; line-height: 1.4; }
+  tr:nth-child(even) td { background: #f5f0e8; }
+  td.n { font-weight: 700; color: #15231D; white-space: nowrap; }
+  .tag { display: inline-block; padding: 1px 7px; border-radius: 10px; font-size: 9.5px; font-weight: 700; white-space: nowrap; }
+  .t-red { background: #f6dcd5; color: #9b2c16; }
+  .t-grn { background: #d6efe7; color: #1f6b52; }
+  .t-amb { background: #f6e8c8; color: #8a5d0c; }
+  .t-gry { background: #e3e4e3; color: #4d524f; }
+  .t-ok { background: #dbe9f5; color: #1a5276; }
+  .t-prob { background: #eee3f5; color: #5b3a78; }
+  .nota { background: #f5f0fb; border-left: 3px solid #7B4F9E; padding: 9px 11px; font-size: 11px; color: #2c2238; line-height: 1.55; border-radius: 0 3px 3px 0; margin-bottom: 10px; }
+  .nota.g { background: #eef6f0; border-left-color: #2d6a4f; color: #1d3a2b; }
+  .nota.r { background: #fdf0f0; border-left-color: #B4462B; color: #4a1d14; }
+  .footer { background: #15231D; color: #b9cdc6; font-size: 9.5px; padding: 7px 20px; display: flex; justify-content: space-between; margin-top: 12px; flex-wrap: wrap; gap: 6px; }
+  .src { font-size: 9.5px; color: #6b6b6b; padding: 0 22px 10px; line-height: 1.5; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="header">
+    <h1>AQUARIUS · DRENAJE DE LAS EDAR HACIA LA COLADA</h1>
+    <h2>De cada depuradora a su arroyo, de su arroyo al río y del río al embalse · destino verificado de cada vertido y qué hace AQUARIUS</h2>
+  </div>
+
+  <div class="svgwrap">
+<svg viewBox="0 0 1000 1010" xmlns="http://www.w3.org/2000/svg" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="7" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1a6fa0"/></marker>
+    <marker id="ag" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="7" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8a8f8c"/></marker>
+    <filter id="sh"><feDropShadow dx="0.6" dy="0.6" stdDeviation="1" flood-color="#00000025"/></filter>
+  </defs>
+  <rect width="1000" height="1010" fill="#fdf8f0"/>
+
+  <!-- carriles -->
+  <rect x="10" y="40" width="280" height="830" rx="8" fill="#eef4f6" opacity="0.7"/>
+  <rect x="300" y="40" width="410" height="830" rx="8" fill="#eaf2f7" opacity="0.9"/>
+  <rect x="722" y="40" width="268" height="830" rx="8" fill="#efefee" opacity="0.9"/>
+  <text x="150" y="28" font-size="13" font-weight="700" fill="#1a5276" text-anchor="middle">VERTIENTE DEL GUADAMATILLA</text>
+  <text x="505" y="28" font-size="13" font-weight="700" fill="#1a5276" text-anchor="middle">RÍO GUADARRAMILLA (≈25 km hasta el embalse) · cabecera arriba</text>
+  <text x="856" y="28" font-size="13" font-weight="700" fill="#5d625f" text-anchor="middle">FUERA DE LA COLADA</text>
+
+<g transform="translate(-45,0)">
+  <!-- ============ GUADARRAMILLA ============ -->
+  <line x1="505" y1="110" x2="505" y2="840" stroke="#a8d8ea" stroke-width="16"/>
+  <line x1="505" y1="110" x2="505" y2="840" stroke="#1a6fa0" stroke-width="6" marker-end="url(#a)"/>
+  <!-- EDAR Pozoblanco -->
+  <g filter="url(#sh)">
+    <rect x="360" y="52" width="290" height="58" rx="6" fill="white" stroke="#B4462B" stroke-width="2"/>
+    <rect x="360" y="52" width="7" height="58" rx="3" fill="#B4462B"/>
+  </g>
+  <circle cx="505" cy="110" r="9" fill="#B4462B" stroke="white" stroke-width="2"/>
+  <text x="376" y="70" font-size="13" font-weight="700" fill="#B4462B">EDAR Pozoblanco · km 0</text>
+  <text x="376" y="86" font-size="11" fill="#333">Vierte directamente al Guadarramilla (TM Añora)</text>
+  <text x="376" y="101" font-size="11" fill="#9b2c16">2025: P 4,6 mg/l (límite 2)</text>
+
+  <!-- nodos AQUARIUS -->
+  <g font-size="11">
+    <rect x="487" y="150" width="36" height="34" rx="5" fill="#7B4F9E" opacity="0.9"/>
+    <text x="535" y="164" font-weight="700" fill="#7B4F9E">METland · km 1-3</text>
+    <text x="535" y="178" fill="#555">toma lateral 5-10 l/s</text>
+
+    <rect x="491" y="225" width="28" height="40" rx="4" fill="#4E7A34" opacity="0.8"/>
+    <text x="535" y="242" font-weight="700" fill="#4E7A34">B1 franjas ribereñas · km 3-5</text>
+    <text x="535" y="256" fill="#555">S1 sonda · km 1</text>
+
+    <rect x="491" y="300" width="28" height="44" rx="4" fill="#B9853A" opacity="0.85"/>
+    <text x="535" y="316" font-weight="700" fill="#B9853A">Rápidos B-R1 + poza P-1 · km 6-9</text>
+    <text x="535" y="330" fill="#555">B2 microhumedales km 8-10</text>
+
+    <ellipse cx="505" cy="410" rx="15" ry="20" fill="#3D5A80" opacity="0.8"/>
+    <text x="535" y="406" font-weight="700" fill="#3D5A80">PT-1 poza de inercia · km 11-13</text>
+    <text x="535" y="420" fill="#555">corredor libre km 10-15</text>
+
+    <rect x="485" y="470" width="40" height="46" rx="5" fill="#1F7A8C" opacity="0.9"/>
+    <circle cx="505" cy="506" r="3" fill="white"/><circle cx="495" cy="506" r="3" fill="white"/><circle cx="515" cy="506" r="3" fill="white"/>
+    <text x="535" y="486" font-weight="700" fill="#1F7A8C">H2 · km 15 · humedal híbrido</text>
+    <text x="535" y="500" font-weight="700" fill="#7B4F9E">el único aireable del tren</text>
+    <text x="535" y="514" fill="#555">difusores embebidos desde la obra;</text>
+    <text x="535" y="528" fill="#555">soplante solar solo si hace falta</text>
+
+    <rect x="491" y="560" width="28" height="44" rx="4" fill="#B9853A" opacity="0.85"/>
+    <text x="535" y="576" font-weight="700" fill="#B9853A">Rápidos B-R2 + poza P-2 · km 16-19</text>
+    <text x="535" y="590" fill="#555">S2 sonda · km 19</text>
+
+    <ellipse cx="505" cy="640" rx="13" ry="17" fill="#3D5A80" opacity="0.8"/>
+    <text x="535" y="644" font-weight="700" fill="#3D5A80">PT-2 poza de inercia · km 20-21</text>
+
+    <rect x="483" y="690" width="44" height="70" rx="6" fill="#2d6a4f" opacity="0.85"/>
+    <text x="535" y="712" font-weight="700" fill="#2d6a4f">H3 · km 21-25</text>
+    <text x="535" y="726" fill="#555">humedal de afino (laguna temporal)</text>
+    <text x="535" y="740" fill="#555">+ llanura de retención de crecidas</text>
+
+    <circle cx="505" cy="790" r="10" fill="#E67E22" stroke="white" stroke-width="2"/>
+    <text x="535" y="795" font-weight="700" fill="#E67E22">S3 sonda · km 24-25</text>
+    <circle cx="505" cy="448" r="8" fill="#E67E22" stroke="white" stroke-width="2"/>
+    <text x="535" y="452" font-weight="700" fill="#E67E22">EAA-421 (CHG, existente) · km 13,6</text>
+  </g>
+
+  <!-- El Viso-Villaralto -> Arenoso -> cola de La Colada -->
+  <g filter="url(#sh)">
+    <rect x="352" y="610" width="122" height="78" rx="6" fill="white" stroke="#B4462B" stroke-width="2"/>
+  </g>
+  <circle cx="413" cy="610" r="8" fill="#B4462B" stroke="white" stroke-width="2"/>
+  <text x="360" y="630" font-size="11" font-weight="700" fill="#B4462B">EDAR El Viso-</text>
+  <text x="360" y="644" font-size="11" font-weight="700" fill="#B4462B">Villaralto</text>
+  <text x="360" y="659" font-size="10" fill="#9b2c16">P 2,4 mg/l (lím. 2)</text>
+  <text x="360" y="673" font-size="10" fill="#5b3a78">arroyo Arenoso</text>
+  <text x="360" y="684" font-size="9" fill="#5b3a78">→ cola del embalse · A1</text>
+  <path d="M474,680 C488,690 495,700 500,712" stroke="#1a6fa0" stroke-width="3" fill="none" stroke-dasharray="6,4" marker-end="url(#a)"/>
+
+</g>
+  <!-- ============ GUADAMATILLA ============ -->
+  <line x1="170" y1="420" x2="170" y2="840" stroke="#a8d8ea" stroke-width="16"/>
+  <line x1="170" y1="420" x2="170" y2="840" stroke="#1a6fa0" stroke-width="6" marker-end="url(#a)"/>
+  <text x="185" y="440" font-size="12" font-weight="700" fill="#1a5276">río Guadamatilla</text>
+
+  <!-- Alcaracejos-VdD -> Las Cruces -> Lanchar -> G1 -> Guadamatilla -->
+  <g filter="url(#sh)">
+    <rect x="34" y="52" width="272" height="72" rx="6" fill="white" stroke="#B4462B" stroke-width="2"/>
+    <rect x="34" y="52" width="7" height="72" rx="3" fill="#B4462B"/>
+  </g>
+  <circle cx="110" cy="124" r="8" fill="#B4462B" stroke="white" stroke-width="2"/>
+  <text x="50" y="70" font-size="12.5" font-weight="700" fill="#B4462B">EDAR Alcaracejos-Vva. del Duque</text>
+  <text x="50" y="86" font-size="11" fill="#333">vierte al arroyo de Las Cruces</text>
+  <text x="50" y="101" font-size="11" fill="#9b2c16">2025: N 16,13 mg/l (límite 15)</text>
+  <text x="50" y="116" font-size="10" fill="#1a5276">verificado: Las Cruces → Lanchar</text>
+  <path d="M110,132 C110,170 110,190 110,215" stroke="#1a6fa0" stroke-width="4" fill="none" marker-end="url(#a)"/>
+  <text x="122" y="175" font-size="11" fill="#1a5276">arroyo de Las Cruces</text>
+  <path d="M110,222 C110,270 130,310 150,350 C160,375 165,395 170,418" stroke="#1a6fa0" stroke-width="5" fill="none" marker-end="url(#a)"/>
+  <text x="16" y="282" font-size="11" fill="#1a5276">arroyo del Lanchar</text>
+  <rect x="134" y="300" width="30" height="30" rx="5" fill="#2d6a4f" opacity="0.9"/>
+  <text x="172" y="312" font-size="11" font-weight="700" fill="#2d6a4f">G1 · humedal HSSF</text>
+  <text x="172" y="326" font-size="10" fill="#555">en el Lanchar, tras Las Cruces</text>
+
+  <!-- Fuente la Lancha -> Almarrán -> Guadamatilla -->
+  <g filter="url(#sh)">
+    <rect x="34" y="470" width="118" height="78" rx="6" fill="white" stroke="#3FAE97" stroke-width="2"/>
+  </g>
+  <circle cx="93" cy="548" r="8" fill="#3FAE97" stroke="white" stroke-width="2"/>
+  <text x="42" y="489" font-size="11" font-weight="700" fill="#1f6b52">EDAR Fuente</text>
+  <text x="42" y="503" font-size="11" font-weight="700" fill="#1f6b52">la Lancha</text>
+  <text x="42" y="518" font-size="10" fill="#1f6b52">nueva (Junta), en obra</text>
+  <text x="42" y="532" font-size="10" fill="#1a5276">arroyo Almarrán</text>
+  <path d="M100,556 C125,575 145,590 163,600" stroke="#1a6fa0" stroke-width="3.5" fill="none" marker-end="url(#a)"/>
+
+  <!-- presa -->
+  <text x="185" y="700" font-size="11" fill="#555">ZEC del Guadamatilla</text>
+  <text x="185" y="714" font-size="11" fill="#555">(ES6130011 · ES6130010)</text>
+
+  <!-- ============ EMBALSE ============ -->
+  <path d="M120,850 C200,835 380,832 560,845 C640,850 660,880 620,905 C560,940 300,945 170,925 C110,915 90,870 120,850 z" fill="#bfe0ef" stroke="#1a6fa0" stroke-width="2.5"/>
+  <text x="370" y="885" font-size="17" font-weight="700" fill="#1a5276" text-anchor="middle">Embalse de La Colada · 57,7 hm³</text>
+  <text x="370" y="905" font-size="11" fill="#1a5276" text-anchor="middle">presa sobre el Guadamatilla → ETAP Sierra Boyera → ~85.000 hab. · 27 municipios</text>
+
+<g transform="translate(21,0)">
+  <!-- ============ FUERA ============ -->
+  <g filter="url(#sh)">
+    <rect x="704" y="52" width="262" height="86" rx="6" fill="white" stroke="#8a8f8c" stroke-width="2"/>
+  </g>
+  <circle cx="835" cy="138" r="8" fill="#8a8f8c" stroke="white" stroke-width="2"/>
+  <text x="716" y="70" font-size="12.5" font-weight="700" fill="#4d524f">EDAR Añora-Dos Torres</text>
+  <text x="716" y="86" font-size="11" fill="#333">arroyo Milano → arroyo de la Cigüeñuela</text>
+  <text x="716" y="101" font-size="11" fill="#333">4.151 h-e · renovación para eliminar N y P</text>
+  <text x="716" y="116" font-size="10" fill="#5b3a78">el Milano corre hacia el nordeste,</text>
+  <text x="716" y="130" font-size="10" fill="#5b3a78">no hacia el Guadarramilla</text>
+
+  <g filter="url(#sh)">
+    <rect x="704" y="300" width="262" height="86" rx="6" fill="white" stroke="#D9A441" stroke-width="2"/>
+  </g>
+  <circle cx="835" cy="386" r="8" fill="#D9A441" stroke="white" stroke-width="2"/>
+  <text x="716" y="318" font-size="12.5" font-weight="700" fill="#8a5d0c">EDAR Pedroche</text>
+  <text x="716" y="334" font-size="11" fill="#333">arroyo Santa María (pasa por El Guijo)</text>
+  <text x="716" y="349" font-size="11" fill="#8a5d0c">sin analíticas publicadas de 2025</text>
+  <text x="716" y="364" font-size="10" fill="#5b3a78">El Guijo está en la ZEC del Guadalmez:</text>
+  <text x="716" y="378" font-size="10" fill="#5b3a78">→ Guadalmez (trazado)</text>
+
+  <g filter="url(#sh)">
+    <rect x="704" y="470" width="262" height="72" rx="6" fill="white" stroke="#3FAE97" stroke-width="2"/>
+  </g>
+  <circle cx="835" cy="542" r="8" fill="#3FAE97" stroke="white" stroke-width="2"/>
+  <text x="716" y="488" font-size="12.5" font-weight="700" fill="#1f6b52">EDAR El Guijo</text>
+  <text x="716" y="504" font-size="11" fill="#333">afluente del arroyo de La Matanza</text>
+  <text x="716" y="519" font-size="11" fill="#1f6b52">proyectada, con dos humedales aireados</text>
+  <text x="716" y="534" font-size="10" fill="#5b3a78">→ Guadalmez (trazado)</text>
+
+  <path d="M835,150 L835,290" stroke="#8a8f8c" stroke-width="3" stroke-dasharray="6,4" marker-end="url(#ag)"/>
+  <path d="M835,398 L835,460" stroke="#8a8f8c" stroke-width="3" stroke-dasharray="6,4" marker-end="url(#ag)"/>
+  <path d="M835,554 L835,700" stroke="#8a8f8c" stroke-width="3" stroke-dasharray="6,4" marker-end="url(#ag)"/>
+  <rect x="740" y="705" width="190" height="56" rx="8" fill="#e3e4e3" stroke="#8a8f8c"/>
+  <text x="835" y="728" font-size="12" font-weight="700" fill="#4d524f" text-anchor="middle">río Guadalmez</text>
+  <text x="835" y="745" font-size="10" fill="#4d524f" text-anchor="middle">no entra en La Colada</text>
+  <text x="835" y="757" font-size="9.5" fill="#5b3a78" text-anchor="middle">(trazado sobre la red de cauces)</text>
+
+</g>
+  <!-- leyenda -->
+  <g font-size="11" fill="#2c2c2c">
+    <rect x="20" y="955" width="960" height="46" rx="6" fill="white" stroke="#d8cfbd"/>
+    <circle cx="40" cy="978" r="7" fill="#B4462B"/><text x="52" y="982">2025 por encima del límite</text>
+    <circle cx="170" cy="978" r="7" fill="#3FAE97"/><text x="182" y="982">nueva o en obra</text>
+    <circle cx="290" cy="978" r="7" fill="#D9A441"/><text x="302" y="982">sin datos 2025</text>
+    <circle cx="400" cy="978" r="7" fill="#8a8f8c"/><text x="412" y="982">fuera de La Colada</text>
+    <line x1="530" y1="978" x2="560" y2="978" stroke="#1a6fa0" stroke-width="3" stroke-dasharray="6,4"/><text x="566" y="982">recorrido trazado</text>
+    <rect x="720" y="970" width="16" height="16" rx="3" fill="#7B4F9E"/><text x="742" y="982">nodo AQUARIUS</text>
+    <text x="865" y="982" fill="#8a7a5a" font-style="italic">esquema sin escala</text>
+  </g>
+</svg>
+  </div>
+
+  <div class="sec">
+    <h3>Destino de cada vertido, situación y qué hace AQUARIUS</h3>
+    <table>
+      <tr><th>EDAR</th><th>Recorrido del agua</th><th>2025</th><th>Situación (fuentes públicas)</th><th>Qué hace AQUARIUS</th></tr>
+      <tr><td class="n">Pozoblanco</td><td>Directo al Guadarramilla (km 0) → La Colada <span class="tag t-ok">verificado</span></td><td><span class="tag t-red">P 4,6 / lím. 2</span><br>N 10,49 / lím. 20</td><td>Remodelación de la Junta (6,34 M€) con eliminación de fósforo. Julio de 2026: la CHG ratifica la autorización. ≈63,5 l/s autorizados.</td><td>METland km 1-3 sobre el río ya mezclado y todo el tren del Guadarramilla hasta el afino H3. El hospital (HCVP) incorporaría THERESA como pretratamiento propio de metales y fármacos antes de su vertido al saneamiento (eficiencias: objetivos de diseño, por verificar).</td></tr>
+      <tr><td class="n">El Viso-Villaralto</td><td>Arroyo Arenoso → cola de La Colada (≈3,4 km) <span class="tag t-ok">trazado</span></td><td><span class="tag t-red">P 2,4 / lím. 2</span><br>N 9,82 / lím. 15</td><td>Biodiscos sin decantación primaria ni etapa anóxica. ≈13,5 l/s autorizados.</td><td>Nodo A1 en el Arenoso: centinela, rápido y poza, franja ribereña, humedal lateral de afino y centinela antes del embalse.</td></tr>
+      <tr><td class="n">Alcaracejos-Villanueva del Duque</td><td>Arroyo de Las Cruces → arroyo del Lanchar → Guadamatilla → La Colada <span class="tag t-ok">verificado</span></td><td><span class="tag t-red">N 16,13 / lím. 15</span><br>cumple P</td><td>Cumple en fósforo. ≈7,4 l/s autorizados. Un humedal aireado en el arroyo para su nitrógeno queda como opción a evaluar en el año 0, con precedentes de diseño en El Guijo y La Granjuela.</td><td>Nodo G1 en el Lanchar, tras Las Cruces: centinelas, franja ribereña y humedal HSSF de afino.</td></tr>
+      <tr><td class="n">Fuente la Lancha</td><td>Arroyo Almarrán → Guadamatilla → La Colada <span class="tag t-ok">verificado</span></td><td><span class="tag t-grn">EDAR nueva</span></td><td>EDAR nueva de la Junta. ≈1,1 l/s autorizados.</td><td>Seguimiento G1-B (centinelas); sin obra.</td></tr>
+      <tr><td class="n">Pedroche</td><td>Arroyo Santa María → Guadalmez <span class="tag t-ok">trazado</span></td><td><span class="tag t-amb">sin datos</span></td><td>Sin analíticas publicadas de 2025. ≈5,1 l/s autorizados.</td><td>Ninguna: no llega a La Colada.</td></tr>
+      <tr><td class="n">El Guijo</td><td>Afluente de La Matanza → Santa María → Guadalmez <span class="tag t-ok">trazado</span></td><td><span class="tag t-grn">EDAR nueva</span></td><td>EDAR proyectada con dos humedales aireados (solicitud de autorización de 2025). ≈0,4 l/s.</td><td>Ninguna; sirve de precedente de diseño para el H2.</td></tr>
+      <tr><td class="n">Añora-Dos Torres</td><td>Arroyo Milano → arroyo de la Cigüeñuela → Guadalmez <span class="tag t-ok">trazado</span></td><td><span class="tag t-gry">fuera</span></td><td>Revisión de su autorización para eliminar N y P. ≈9,6 l/s.</td><td>Ninguna: no vierte hacia La Colada.</td></tr>
+      <tr><td class="n">Torrecampo</td><td>Arroyo Figueral de Sanfría → vertiente del Guadalmez <span class="tag t-prob">por confirmar</span></td><td><span class="tag t-amb">en tramitación</span></td><td>Solicitud de autorización (2025). ≈4,7 l/s.</td><td>Ninguna.</td></tr>
+      <tr><td class="n">Hinojosa del Duque</td><td>Arroyo de Caganchas → Malagón → Zújar <span class="tag t-ok">trazado</span></td><td><span class="tag t-gry">fuera</span></td><td>≈23,1 l/s autorizados.</td><td>Ninguna: no llega a La Colada.</td></tr>
+      <tr><td class="n">Belalcázar</td><td>Arroyo Malagón → Zújar <span class="tag t-ok">trazado</span></td><td><span class="tag t-gry">fuera</span></td><td>≈12,0 l/s autorizados.</td><td>Ninguna: no llega a La Colada.</td></tr>
+    </table>
+  </div>
+
+  <div class="sec">
+    <h3>Lectura rápida</h3>
+    <div class="nota r"><strong>Al Guadarramilla solo llega con seguridad una EDAR: Pozoblanco</strong>, en el km 0. El Viso-Villaralto llega por el Arenoso directamente a la cola del embalse. El resto de la carga del río es difusa (ganadería y escorrentía), y por eso el tren se reparte a lo largo de los ≈25 km hasta el embalse.</div>
+    <div class="nota g"><strong>Por el Guadamatilla llegan Alcaracejos-Villanueva del Duque</strong> (nitrógeno por encima del límite en 2025), por Las Cruces y el Lanchar, y <strong>Fuente la Lancha</strong> (nueva), por el Almarrán. G1 se sitúa en el Lanchar.</div>
+    <div class="nota"><strong>Humedales aireados.</strong> En AQUARIUS solo hay uno, y es opcional: la etapa vertical del H2 (km 15), que se construye con los difusores ya enterrados y solo lleva soplante solar si los datos del primer año lo exigen. No tiene sentido en ningún otro nodo: B2 y G1 están en arroyos que se secan, el METland ya es aerobio por sí mismo y el H3 es una laguna. Un humedal aireado para el nitrógeno de <strong>Alcaracejos-Villanueva del Duque</strong>, en el Lanchar, queda como opción a evaluar en el año 0.</div>
+  </div>
+  <div class="src">Fuentes: autorizaciones de vertido de la CHG publicadas en el BOE y el BOP de Córdoba (Añora-Dos Torres BOE-B-2025-40386; Fuente la Lancha BOE-B-2025-32329; El Guijo BOE-B-2025-28037; El Viso-Villaralto BOP 2010 y 2020; Alcaracejos-Villanueva del Duque BOP 2016; Pedroche BOP 2010; Pozoblanco BOP 2019; Torrecampo BOE-B-2025-46489; Hinojosa del Duque y Belalcázar, censo de vertidos de la CHG 2025); trazado aguas abajo sobre la red de cauces de OpenStreetMap; cumplimiento 2025 según el informe de Ecologistas en Acción sobre analíticas oficiales. «Probable» indica recorrido deducido de la posición de los cauces y pendiente de confirmar con la red hidrográfica oficial de la CHG.</div>
+  <div class="footer"><span>AQUARIUS · Drenaje de las EDAR hacia La Colada · complemento del mapa técnico v5.0 y de la memoria v3.16</span><span>AGS Norte de Córdoba · SAS · 7 dic. 2026 · v1.4</span></div>
+</div>
+</body>
+</html>

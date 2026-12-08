@@ -31,7 +31,7 @@ import urllib.request
 import urllib.error
 import urllib.parse
 import ssl
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 # ── Configuración ─────────────────────────────────────────────────────────────
@@ -382,6 +382,108 @@ def registrar_lluvia_y_caudal() -> None:
         log.warning("No se pudo registrar lluvia/caudal: %s", e)
 
 
+URL_SONDA_PERFIL = f"{BASE_URL}/evolucionSDAMULTI"   # POST {"cod_estacion": "S2-40", "timestamp": "AAAA-MM-DD HH:MM:SS"} (confirmado en la página, 08-12-2026)
+SONDA_COD = "S2-40"
+
+
+def _num(v):
+    try:
+        x = float(str(v).replace(",", "."))
+        return x if x == x else None
+    except Exception:
+        return None
+
+
+def resumir_perfil_sonda(filas: list) -> dict | None:
+    """Resume un sondeo vertical de la sonda S2-40 (La Colada). Una fila por profundidad (PRF, m).
+    Campos SIRA: OX oxígeno (mg/l), RD redox (mV), TA temperatura (°C), CD conductividad, TB turbidez (NTU),
+    CLF clorofila (µg/l), FIC ficocianina, NO nitrato (mg/l), SAC coef. absorción espectral, PH."""
+    filas = [f for f in filas if isinstance(f, dict) and _num(f.get("PRF")) is not None]
+    if not filas:
+        return None
+    filas.sort(key=lambda f: _num(f["PRF"]))
+    prof = [_num(f["PRF"]) for f in filas]
+
+    def col(c):
+        return [_num(f.get(c)) for f in filas]
+
+    def en(c, z):
+        # valor a la profundidad más próxima a z (dentro de 0,6 m)
+        v = col(c)
+        mejor = min(range(len(prof)), key=lambda i: abs(prof[i] - z))
+        return v[mejor] if abs(prof[mejor] - z) <= 0.6 else None
+
+    ox, rd = col("OX"), col("RD")
+    anoxia = next((prof[i] for i, x in enumerate(ox) if x is not None and x < 0.5), None)
+    rd_neg = next((prof[i] for i, x in enumerate(rd) if x is not None and x < 0), None)
+
+    def media(c, z0, z1):
+        v = [x for x, z in zip(col(c), prof) if x is not None and z0 <= z <= z1]
+        return round(sum(v) / len(v), 2) if v else None
+
+    ult = filas[-1]
+    return {
+        "timestamp": str(filas[0].get("timestamp") or ""),
+        "n_niveles": len(filas),
+        "prof_max_m": prof[-1],
+        "od_1m": en("OX", 1), "od_3m": en("OX", 3), "od_5m": en("OX", 5), "od_10m": en("OX", 10),
+        "anoxia_desde_m": anoxia,           # primera profundidad con OD < 0,5 mg/l (umbral de alarma SIRA)
+        "redox_negativo_desde_m": rd_neg,
+        "redox_fondo_mV": _num(ult.get("RD")),
+        "temp_superficie_C": en("TA", 1), "temp_fondo_C": _num(ult.get("TA")),
+        "clorofila_media_1_24m": media("CLF", 1, 24), "ficocianina_media_1_24m": media("FIC", 1, 24),
+        "turbidez_media_1_24m": media("TB", 1, 24), "nitrato_fondo_mgl": _num(ult.get("NO")),
+        "perfil": [{"z": z, "OX": o, "RD": r, "TA": _num(f.get("TA")), "CLF": _num(f.get("CLF")), "TB": _num(f.get("TB"))}
+                   for z, o, r, f in zip(prof, ox, rd, filas)],
+    }
+
+
+def obtener_sonda_s2_40() -> dict | None:
+    """Último sondeo vertical de S2-40. SIRA publica sondeos cada 6 h (00, 06, 12, 18 UTC): se prueban los 6 últimos huecos."""
+    ahora_utc = datetime.now(timezone.utc)
+    hueco = ahora_utc.replace(minute=0, second=0, microsecond=0, hour=(ahora_utc.hour // 6) * 6)
+    for k in range(6):
+        ts = (hueco - timedelta(hours=6 * k)).strftime("%Y-%m-%d %H:%M:%S")
+        r = _post(URL_SONDA_PERFIL, {"cod_estacion": SONDA_COD, "timestamp": ts}, timeout=30)
+        filas = (r or {}).get(SONDA_COD) if isinstance(r, dict) else None
+        res = resumir_perfil_sonda(filas or [])
+        if res:
+            res["consulta_ts"] = ts
+            return res
+        time.sleep(0.5)
+    return None
+
+
+def registrar_sonda_s2_40() -> dict | None:
+    """Lee S2-40, acumula el resumen en sonda_S2-40_serie.json (sin duplicados, ~400 sondeos) y devuelve el último."""
+    try:
+        res = obtener_sonda_s2_40()
+        if not res:
+            log.warning("S2-40: sin sondeo disponible")
+            return None
+        ruta = SALIDA_DIR / "sonda_S2-40_serie.json"
+        previo = {}
+        if ruta.exists():
+            try:
+                previo = {r["timestamp"]: r for r in json.load(open(ruta, encoding="utf-8")).get("serie", [])}
+            except Exception:
+                previo = {}
+        resumen = {k: v for k, v in res.items() if k not in ("perfil", "consulta_ts")}
+        previo[res["timestamp"]] = resumen
+        serie = [previo[k] for k in sorted(previo)][-400:]
+        ruta.parent.mkdir(parents=True, exist_ok=True)
+        tmp = ruta.with_suffix(".json.tmp")
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump({"estacion": SONDA_COD, "nota": "Sondeo vertical de La Colada (SIRA, cada 6 h, UTC). Resumen por sondeo; datos automáticos sujetos a validación.",
+                       "serie": serie}, f, ensure_ascii=False, separators=(",", ":"))
+        tmp.replace(ruta)
+        return res
+    except Exception as e:
+        log.warning("No se pudo registrar S2-40: %s", e)
+        return None
+
+
+
 def obtener_tabla_embalses() -> dict:
     """Tabla pública de todos los embalses del Guadiana (la misma que muestra la web de SIRA).
     Endpoint: POST /backend/Visor/resourceByID
@@ -601,6 +703,7 @@ def main():
     #    E/CR → POST /resourceByID (fallback; E2-40 y CR2-08 dan 401 con token público)
     todos_datos: dict[str, dict] = {}
     registrar_lluvia_y_caudal()
+    sonda_s2_40 = registrar_sonda_s2_40()
     tabla_embalses = obtener_tabla_embalses()
 
     for cod, meta in ESTACIONES_OBJETIVO.items():
@@ -662,6 +765,7 @@ def main():
         "embalses":      embalses,
         "calidad":       calidad,
         "aforos":        aforos,
+        "sonda_s2_40":   sonda_s2_40,
     }
 
     out = SALIDA_DIR / "sira.json"
