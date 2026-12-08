@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AQUARIUS — Corredor Ecológico Binuclear · Mapa Técnico v5.1</title>
+<title>AQUARIUS — Corredor Ecológico Binuclear · Mapa Técnico v5.2</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
@@ -72,7 +72,7 @@
 
   <div class="main">
     <div class="map-col">
-<svg viewBox="0 0 540 1120" xmlns="http://www.w3.org/2000/svg" width="540" height="1120" style="display:block;">
+<svg viewBox="0 0 540 1590" xmlns="http://www.w3.org/2000/svg" width="540" height="1590" style="display:block;">
   <defs>
     <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#fdf8f0"/>
@@ -94,8 +94,9 @@
     </filter>
   </defs>
 
-  <rect width="540" height="1120" fill="url(#paper)"/>
+  <rect width="540" height="1590" fill="url(#paper)"/>
 
+  <g transform="translate(0,140)">
   <g opacity="0.06" stroke="#8B6914" stroke-width="0.5" fill="none">
     <path d="M 0 200 Q 100 190 200 205 Q 300 215 400 198 Q 480 188 540 195"/>
     <path d="M 0 450 Q 150 440 270 455 Q 380 465 540 448"/>
@@ -137,15 +138,6 @@
   <rect x="341" y="45" width="6" height="30" rx="3" fill="#c0392b"/>
   <text x="354" y="57" font-size="8.5" fill="#c0392b" font-weight="700">EDAR Pozoblanco</text>
   <text x="354" y="69" font-size="7.5" fill="#555">Vertido autorizado ≈63,5 l/s medios</text>
-
-  <!-- HCVP · THERESA (fuera de la escala km; km 0 = vertido de la EDAR) -->
-  <line x1="201" y1="59" x2="262" y2="60" stroke="#B03A6F" stroke-width="1" stroke-dasharray="3,2" opacity="0.8"/>
-  <rect x="38" y="36" width="162" height="46" rx="3" fill="white" stroke="#B03A6F" stroke-width="1.5" filter="url(#lshadow)"/>
-  <rect x="194" y="36" width="6" height="46" rx="3" fill="#B03A6F"/>
-  <text x="48" y="48" font-size="8.5" fill="#B03A6F" font-weight="700">HCVP · Proyecto THERESA</text>
-  <text x="48" y="59" font-size="7.5" fill="#555">Pretratamiento en el hospital</text>
-  <text x="48" y="69" font-size="7.5" fill="#888">Fármacos, metales y contrastes</text>
-  <text x="48" y="78" font-size="7" fill="#B03A6F" font-style="italic">Antes de la red y de la EDAR</text>
 
   <!-- METland km 1-3 -->
   <rect x="254" y="100" width="32" height="80" rx="5" fill="#7B4F9E" opacity="0.18" stroke="#7B4F9E" stroke-width="1.5" stroke-dasharray="5,3"/>
@@ -355,7 +347,7 @@
     <text x="88" y="14" font-size="7.5" fill="#5a4a2a" font-family="monospace">2,5 km</text>
     <text x="190" y="14" font-size="7.5" fill="#5a4a2a" font-family="monospace">5 km</text>
   </g>
-  <text x="228" y="1100" font-size="6.5" fill="#8a7a5a" font-style="italic">Esquema lineal: escala de distancia a lo largo del cauce</text>
+  <text x="244" y="1100" font-size="6.5" fill="#8a7a5a" font-style="italic">Esquema lineal: escala de distancia a lo largo del cauce</text>
 
   <g transform="translate(490, 1080)">
     <circle cx="0" cy="0" r="18" fill="white" stroke="#15231D" stroke-width="1.5" opacity="0.9"/>
@@ -364,11 +356,101 @@
     <text x="0" y="-17" font-size="8" fill="#15231D" text-anchor="middle" font-weight="700">N</text>
   </g>
 
-  <g transform="translate(270, 20)">
-    <rect x="-200" y="-13" width="400" height="22" rx="3" fill="#15231D" opacity="0.08"/>
-    <text x="0" y="4" font-size="11" fill="#15231D" text-anchor="middle" font-weight="700" letter-spacing="0.5">TREN DE INTERVENCIÓN v1.8 — GUADARRAMILLA (≈25 km)</text>
   </g>
-  <text x="270" y="47" font-size="7.5" fill="#1a5276" text-anchor="middle" font-weight="600">▲ Pozoblanco (cabecera)</text>
+
+  <!-- ===== CABECERA EN Y (coordenadas absolutas) ===== -->
+  <g id="cabecera-Y">
+    <!-- cauce del Guadarramilla antes del vertido -->
+    <path d="M 270 52 L 270 200" stroke="#a8d8ea" stroke-width="11" fill="none" opacity="0.4"/>
+    <path d="M 270 52 L 270 200" stroke="#2a9dc8" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <text x="260" y="112" font-size="7.5" fill="#1a5276" font-style="italic" text-anchor="end">Guadarramilla (cabecera)</text>
+    <!-- RAMA IZQUIERDA: hospital -> red de saneamiento -> EDAR -->
+    <rect x="38" y="48" width="162" height="50" rx="3" fill="white" stroke="#B03A6F" stroke-width="1.5" filter="url(#lshadow)"/>
+    <rect x="194" y="48" width="6" height="50" rx="3" fill="#B03A6F"/>
+    <text x="48" y="61" font-size="8.5" fill="#B03A6F" font-weight="700">HCVP · Proyecto THERESA</text>
+    <text x="48" y="72" font-size="7.5" fill="#555">Pretratamiento en el hospital</text>
+    <text x="48" y="82" font-size="7.5" fill="#888">Fármacos, metales y contrastes</text>
+    <text x="48" y="92" font-size="7" fill="#B03A6F" font-style="italic">Antes de la red y de la EDAR</text>
+    <path d="M 119 98 L 119 150 C 119 178 215 186 262 200" stroke="#B03A6F" stroke-width="2" fill="none" stroke-dasharray="5,3" opacity="0.85"/>
+    <polygon points="262,200 254,196 254,204" fill="#B03A6F"/>
+    <text x="128" y="132" font-size="7.5" fill="#B03A6F" font-style="italic">red general de saneamiento</text>
+    <text x="128" y="142" font-size="7" fill="#888">(sin punto de vertido propio en el cauce)</text>
+    <!-- RAMA DERECHA: COVAP -> arroyo del Pilar -> Guadarramilla -->
+    <rect x="340" y="40" width="170" height="52" rx="3" fill="white" stroke="#B9853A" stroke-width="1.5" filter="url(#lshadow)"/>
+    <rect x="340" y="40" width="6" height="52" rx="3" fill="#B9853A"/>
+    <text x="353" y="53" font-size="8.5" fill="#8a5a14" font-weight="700">COVAP · depuradora industrial</text>
+    <text x="353" y="64" font-size="7.5" fill="#555">Vierte al arroyo del Pilar</text>
+    <text x="353" y="74" font-size="7.5" fill="#555">sin pasar por la EDAR de Pozoblanco</text>
+    <text x="353" y="85" font-size="7" fill="#8a5a14" font-style="italic">Caudal y analítica por pedir</text>
+    <path d="M 425 92 C 425 128 330 124 277 120" stroke="#a8d8ea" stroke-width="7" fill="none" opacity="0.45"/>
+    <path d="M 425 92 C 425 128 330 124 277 120" stroke="#2a9dc8" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    <text x="345" y="146" font-size="8" fill="#1a5276" font-weight="700">arroyo del Pilar</text>
+    <text x="345" y="157" font-size="7" fill="#555">confluye ≈2 km aguas arriba del vertido</text>
+    <text x="345" y="167" font-size="7" fill="#999" font-style="italic">(estimación sobre capturas; por medir)</text>
+    <!-- punto de confluencia -->
+    <circle cx="270" cy="120" r="4.5" fill="#1a5276" stroke="white" stroke-width="1.5"/>
+    <text x="256" y="123" font-size="7.5" fill="#1a5276" text-anchor="end" font-weight="700">S₀</text>
+  </g>
+
+  <!-- ===== VERTIENTE DEL GUADAMATILLA ===== -->
+  <g id="guadamatilla">
+    <line x1="20" y1="1268" x2="520" y2="1268" stroke="#d5c9b0" stroke-width="1"/>
+    <g transform="translate(270, 1292)">
+      <rect x="-230" y="-13" width="460" height="22" rx="3" fill="#15231D" opacity="0.08"/>
+      <text x="0" y="4" font-size="11" fill="#15231D" text-anchor="middle" font-weight="700" letter-spacing="0.5">VERTIENTE DEL GUADAMATILLA — TRES VERTIDOS</text>
+    </g>
+    <text x="270" y="1318" font-size="7.5" fill="#555" text-anchor="middle" font-style="italic">Esquema sin escala · distancias por el cauce hasta el embalse o su cola</text>
+    <rect x="24" y="1378" width="400" height="44" rx="6" fill="#2d6a4f" opacity="0.12" stroke="#2d6a4f" stroke-width="1" stroke-dasharray="5,3"/>
+    <text x="32" y="1391" font-size="7.5" fill="#2d6a4f" font-weight="700">ZEC ES6130010 y ES6130011 · Red Natura 2000</text>
+    <ellipse cx="482" cy="1415" rx="50" ry="64" fill="#cfe6f0" stroke="#1F7A8C" stroke-width="1.5"/>
+    <text x="482" y="1411" font-size="9" fill="#1F7A8C" text-anchor="middle" font-weight="700">La Colada</text>
+    <text x="482" y="1423" font-size="7.5" fill="#1F7A8C" text-anchor="middle">57,7 hm³</text>
+    <text x="482" y="1445" font-size="7" fill="#555" text-anchor="middle">reserva de la ETAP</text>
+    <path d="M 24 1408 L 432 1408" stroke="#a8d8ea" stroke-width="9" fill="none" opacity="0.45"/>
+    <path d="M 24 1408 L 432 1408" stroke="#2a9dc8" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <polygon points="434,1408 424,1403 424,1413" fill="#2a9dc8"/>
+    <text x="30" y="1370" font-size="8.5" fill="#1a5276" font-weight="700">río Guadamatilla</text>
+    <polygon points="404,1401 410,1408 404,1415 398,1408" fill="#E67E22" stroke="white" stroke-width="1.5" filter="url(#shadow)"/>
+    <text x="404" y="1436" font-size="7.5" fill="#E67E22" text-anchor="middle" font-weight="700">G</text>
+    <!-- afluentes -->
+    <path d="M 94 1492 C 94 1460 110 1440 118 1408" stroke="#2a9dc8" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M 270 1492 C 270 1460 262 1440 254 1408" stroke="#2a9dc8" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M 446 1494 L 446 1462" stroke="#2a9dc8" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <text x="90" y="1452" font-size="7.5" fill="#1a5276" font-style="italic" text-anchor="end">Almarrán</text>
+    <text x="252" y="1452" font-size="7.5" fill="#1a5276" font-style="italic" text-anchor="end">Cruces y Lanchar</text>
+    <text x="436" y="1484" font-size="7.5" fill="#1a5276" font-style="italic" text-anchor="end">Arenoso</text>
+    <circle cx="94" cy="1496" r="6" fill="#c0392b" stroke="white" stroke-width="1.5" filter="url(#shadow)"/>
+    <circle cx="270" cy="1496" r="6" fill="#c0392b" stroke="white" stroke-width="1.5" filter="url(#shadow)"/>
+    <circle cx="446" cy="1498" r="6" fill="#c0392b" stroke="white" stroke-width="1.5" filter="url(#shadow)"/>
+    <polygon points="446,1471 452,1478 446,1485 440,1478" fill="#E67E22" stroke="white" stroke-width="1.2"/>
+    <!-- fichas -->
+    <rect x="14" y="1506" width="160" height="62" rx="3" fill="white" stroke="#c0392b" stroke-width="1.5" filter="url(#lshadow)"/>
+    <rect x="14" y="1506" width="5" height="62" rx="3" fill="#c0392b"/>
+    <text x="26" y="1519" font-size="8.5" fill="#c0392b" font-weight="700">EDAR Fuente la Lancha</text>
+    <text x="26" y="1530" font-size="7.5" fill="#555">≈1,1 l/s · entra por el Almarrán</text>
+    <text x="26" y="1540" font-size="7.5" fill="#555">≈8 km hasta el embalse</text>
+    <text x="26" y="1551" font-size="7" fill="#888">Humedales aireados de la Junta</text>
+    <text x="26" y="1561" font-size="7" fill="#2d6a4f" font-style="italic">G1-B · seguimiento, sin obra</text>
+    <rect x="190" y="1506" width="160" height="62" rx="3" fill="white" stroke="#c0392b" stroke-width="1.5" filter="url(#lshadow)"/>
+    <rect x="190" y="1506" width="5" height="62" rx="3" fill="#c0392b"/>
+    <text x="202" y="1519" font-size="8.5" fill="#c0392b" font-weight="700">EDAR Alcaracejos-V. del Duque</text>
+    <text x="202" y="1530" font-size="7.5" fill="#555">≈7,4 l/s · Las Cruces y Lanchar</text>
+    <text x="202" y="1540" font-size="7.5" fill="#555">≈13 km hasta el embalse</text>
+    <text x="202" y="1551" font-size="7" fill="#888">Llega al Guadamatilla</text>
+    <text x="202" y="1561" font-size="7" fill="#2d6a4f" font-style="italic">G1 · HSSF de afino en el Lanchar</text>
+    <rect x="366" y="1506" width="160" height="62" rx="3" fill="white" stroke="#c0392b" stroke-width="1.5" filter="url(#lshadow)"/>
+    <rect x="366" y="1506" width="5" height="62" rx="3" fill="#c0392b"/>
+    <text x="378" y="1519" font-size="8.5" fill="#c0392b" font-weight="700">EDAR El Viso-Villaralto</text>
+    <text x="378" y="1530" font-size="7.5" fill="#555">≈13,5 l/s · arroyo Arenoso</text>
+    <text x="378" y="1540" font-size="7.5" fill="#555">≈3,4 km, directo a la cola</text>
+    <text x="378" y="1551" font-size="7" fill="#888">No pasa por el Guadamatilla</text>
+    <text x="378" y="1561" font-size="7" fill="#2d6a4f" font-style="italic">A1 · sonda fija y afino El Viso</text>
+    <text x="270" y="1584" font-size="6.5" fill="#8a7a5a" text-anchor="middle" font-style="italic">Sondas fijas: A1 (Arenoso) y G (Guadamatilla antes del embalse). El resto, muestreo manual en el año 0.</text>
+  </g>
+  <g transform="translate(270, 22)">
+    <rect x="-230" y="-13" width="460" height="22" rx="3" fill="#15231D" opacity="0.08"/>
+    <text x="0" y="4" font-size="11" fill="#15231D" text-anchor="middle" font-weight="700" letter-spacing="0.5">TREN DE INTERVENCIÓN v1.8 — GUADARRAMILLA (≈25 km desde el vertido)</text>
+  </g>
 </svg>
     </div>
 
@@ -442,7 +524,7 @@
 
   <div class="footer">
     <span>AQUARIUS Corredor Ecológico Binuclear · Tren de intervención v1.8 · CHG competente</span>
-    <span>AGS Norte de Córdoba · SAS · Dic. 2026 · Mapa técnico v5.1 (memoria v3.22)</span>
+    <span>AGS Norte de Córdoba · SAS · Dic. 2026 · Mapa técnico v5.2 (memoria v3.23)</span>
   </div>
 
 </div>
