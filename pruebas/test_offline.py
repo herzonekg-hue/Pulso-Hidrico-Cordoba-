@@ -107,8 +107,13 @@ def cargar(nombre, cfg_path, salida):
 
 
 class TestAemet(unittest.TestCase):
+    # Estaciones solo de prueba: el programa ya no trae estaciones por defecto.
+    EST_PRUEBA = {"aemet_estaciones": [
+        {"id": "4267X", "nombre": "HINOJOSA DEL DUQUE", "peso_colada": 0.4},
+        {"id": "5390Y", "nombre": "VILLANUEVA DE CÓRDOBA", "peso_colada": 0.6}]}
+
     def ejecutar(self, router, extra=None, argv=None):
-        d, cfg = config_temporal(extra)
+        d, cfg = config_temporal({**self.EST_PRUEBA, **(extra or {})})
         a = cargar("scraper_aemet", cfg, d)
         a.PAUSA_S = 0
         with mock.patch("urllib.request.urlopen", router), mock.patch.object(sys, "argv", argv or ["x"]):

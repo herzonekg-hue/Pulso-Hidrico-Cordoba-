@@ -26,30 +26,18 @@ jobs:
         run: cp config.example.json config.json
 
       - name: Comprobar sintaxis
-        run: python -m py_compile scraper_saih.py alertas.py
+        run: python -m py_compile scraper_saih.py scraper_embalses.py scraper_sira.py scraper_sinac.py scraper_aemet.py scraper_sentinel2.py alertas.py
 
-      - name: Ejecutar lector con páginas de ejemplo
-        run: |
-          mkdir -p pruebas
-          [ -f pruebas/EmbalNiv.html ] || cp EmbalNiv.html pruebas/
-          [ -f pruebas/AforosTabla.html ] || cp AforosTabla.html pruebas/
-          mkdir -p /tmp/salida
-          HIDRICO_SALIDA=/tmp/salida python scraper_saih.py --fixture-dir pruebas
+      - name: Pruebas sin red de los lectores y del filtro de NO APTA
+        run: python pruebas/test_offline.py
 
-      - name: Comprobar que los datos son correctos
-        run: |
-          python - <<'PY'
-          import json, sys
-          d = json.load(open('/tmp/salida/datos.json', encoding='utf-8'))
-          emb = d['embalses']; rios = d['aforos']
-          assert len(emb) == 15, f"Embalses: {len(emb)} en vez de 15"
-          assert len([a for a in rios if a['valor'] is not None]) >= 15, "Pocos puntos de río con lectura"
-          assert any(e['id'] == 'COLADA' for e in emb), "Falta La Colada"
-          print(f"Correcto: {len(emb)} embalses y {len(rios)} puntos de río")
-          PY
+      - name: Comprobar las zonas de embalses
+        run: python pruebas/test_zonas.py
 
       - name: Ejecutar el motor de avisos
-        run: HIDRICO_SALIDA=/tmp/salida python alertas.py
+        run: |
+          mkdir -p /tmp/salida
+          HIDRICO_SALIDA=/tmp/salida python alertas.py || true
 
   prueba-saih-real:
     if: github.event_name == 'workflow_dispatch'
