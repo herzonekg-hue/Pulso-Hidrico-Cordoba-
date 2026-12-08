@@ -1,7 +1,7 @@
 {
   "meta": {
-    "generado": "2026-12-07T06:06:01Z",
-    "fecha_consulta_legible": "7 diciembre 2026 06:06",
+    "generado": "2026-12-08T05:33:34Z",
+    "fecha_consulta_legible": "8 diciembre 2026 05:33",
     "fuentes": [
       "elmapadelagua.com (volcado SINAC — Ministerio de Sanidad)"
     ],
@@ -10,9 +10,9 @@
     "municipios_total": 25
   },
   "resumen": {
-    "VERDE": 21,
+    "VERDE": 25,
     "ROJO": 0,
-    "GRIS": 4
+    "GRIS": 0
   },
   "municipios": [
     {
@@ -284,15 +284,16 @@
     {
       "municipio": "Los Blázquez",
       "cod_ine": "14011",
-      "calificacion": "Sin datos",
+      "calificacion": "Con datos analíticos",
       "resolucion_no_apta": false,
-      "fecha_analisis": null,
+      "fecha_analisis": "2026-09-16",
       "semaforo": {
-        "color": "GRIS",
-        "icono": "⚫",
-        "texto": "Sin datos"
+        "color": "VERDE",
+        "icono": "🟢",
+        "texto": "Apta"
       },
-      "fuente_datos": "pendiente de primera consulta"
+      "fuente_datos": "elmapadelagua.com (volcado SINAC — Ministerio de Sanidad)",
+      "dureza_total_mgl": 139.0
     },
     {
       "municipio": "Espiel",
@@ -325,41 +326,44 @@
     {
       "municipio": "La Granjuela",
       "cod_ine": "14032",
-      "calificacion": "Sin datos",
+      "calificacion": "Con datos analíticos",
       "resolucion_no_apta": false,
-      "fecha_analisis": null,
+      "fecha_analisis": "2026-05-06",
       "semaforo": {
-        "color": "GRIS",
-        "icono": "⚫",
-        "texto": "Sin datos"
+        "color": "VERDE",
+        "icono": "🟢",
+        "texto": "Apta"
       },
-      "fuente_datos": "pendiente de primera consulta"
+      "fuente_datos": "elmapadelagua.com (volcado SINAC — Ministerio de Sanidad)",
+      "dureza_total_mgl": 96.0
     },
     {
       "municipio": "Valsequillo",
       "cod_ine": "14064",
-      "calificacion": "Sin datos",
+      "calificacion": "Con datos analíticos",
       "resolucion_no_apta": false,
-      "fecha_analisis": null,
+      "fecha_analisis": "2026-05-06",
       "semaforo": {
-        "color": "GRIS",
-        "icono": "⚫",
-        "texto": "Sin datos"
+        "color": "VERDE",
+        "icono": "🟢",
+        "texto": "Apta"
       },
-      "fuente_datos": "pendiente de primera consulta"
+      "fuente_datos": "elmapadelagua.com (volcado SINAC — Ministerio de Sanidad)",
+      "dureza_total_mgl": 96.0
     },
     {
       "municipio": "Villanueva del Rey",
       "cod_ine": "14071",
-      "calificacion": "Sin datos",
+      "calificacion": "Con datos analíticos",
       "resolucion_no_apta": false,
-      "fecha_analisis": null,
+      "fecha_analisis": "2026-05-06",
       "semaforo": {
-        "color": "GRIS",
-        "icono": "⚫",
-        "texto": "Sin datos"
+        "color": "VERDE",
+        "icono": "🟢",
+        "texto": "Apta"
       },
-      "fuente_datos": "pendiente de primera consulta"
+      "fuente_datos": "elmapadelagua.com (volcado SINAC — Ministerio de Sanidad)",
+      "dureza_total_mgl": 96.0
     }
   ]
 }
