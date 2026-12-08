@@ -62,3 +62,10 @@ jobs:
               sleep 5
             done
           fi
+
+      - name: Aviso interno (sin datos en el registro público)
+        run: |
+          if [ -f interno/ALERTA_SINAC ]; then
+            echo "Revisar alerta interna SINAC en el servidor del AGS."
+            exit 1
+          fi
