@@ -397,6 +397,24 @@ def calcular_semaforo(calificacion: str, resolucion_no_apta: bool) -> dict:
     return {"color": "GRIS",  "icono": "⚫", "texto": "Sin datos"}
 
 
+def sanear_publico(salida: dict) -> dict:
+    """Devuelve una copia apta para publicar: ningún municipio en ROJO ni con
+    resolución de no aptitud; se muestran en GRIS como «Sin datos publicables»."""
+    import copy
+    pub = copy.deepcopy(salida)
+    res = {"VERDE": 0, "ROJO": 0, "GRIS": 0}
+    for m in pub.get("municipios", []):
+        if m.get("semaforo", {}).get("color") == "ROJO" or m.get("resolucion_no_apta"):
+            m["calificacion"] = None
+            m["resolucion_no_apta"] = False
+            m["semaforo"] = {"color": "GRIS", "icono": "⚪", "texto": "Sin datos publicables"}
+        res[m.get("semaforo", {}).get("color", "GRIS")] = res.get(m.get("semaforo", {}).get("color", "GRIS"), 0) + 1
+    pub["resumen"] = res
+    if "meta" in pub:
+        pub["meta"]["logica_semaforo"] = "VERDE=apta o con datos analíticos, GRIS=sin datos publicables."
+    return pub
+
+
 # ── Alerta interna NO APTA ────────────────────────────────────────────────────
 
 def enviar_alerta_interna(municipios_rojo: list, cfg: dict):
@@ -491,7 +509,7 @@ def main():
         if fixture.exists():
             log.info("Modo fixture — %s", fixture)
             with open(fixture, encoding="utf-8") as f:
-                salida = json.load(f)
+                salida = sanear_publico(json.load(f))
             out = SALIDA_DIR / "sinac_calidad.json"
             out.parent.mkdir(parents=True, exist_ok=True)
             with open(out, "w", encoding="utf-8") as f:
@@ -541,7 +559,8 @@ def main():
 
         if semaforo["color"] == "ROJO":
             municipios_rojo.append({**muni, "fecha_analisis": resultado.get("fecha_analisis","—")})
-            log.warning("⚠️  NO APTA: %s", muni["municipio"])
+            # Sin nombre en el log: en GitHub Actions los registros son públicos.
+            log.warning("⚠️  Resolución detectada: ver alerta interna")
 
     # Alerta interna si hay ROJO
     if municipios_rojo:
@@ -570,6 +589,17 @@ def main():
         "resumen":    resumen,
         "municipios": municipios_out,
     }
+
+    # ── Copia interna completa (fuera de data/, ignorada por git) ──────────────
+    interno_dir = Path(os.environ.get("HIDRICO_INTERNO", "interno"))
+    interno_dir.mkdir(parents=True, exist_ok=True)
+    with open(interno_dir / "sinac_interno.json", "w", encoding="utf-8") as f:
+        json.dump(salida, f, ensure_ascii=False, indent=2)
+    if municipios_rojo:
+        (interno_dir / "ALERTA_SINAC").write_text(ahora.isoformat(), encoding="utf-8")
+
+    # ── Versión pública: el NO APTA nunca sale del sistema ────────────────────
+    salida = sanear_publico(salida)
 
     out = SALIDA_DIR / "sinac_calidad.json"
     out.parent.mkdir(parents=True, exist_ok=True)

@@ -7,3 +7,4 @@ estado_alertas.json
 venv/
 __pycache__/
 *.tmp
+interno/
