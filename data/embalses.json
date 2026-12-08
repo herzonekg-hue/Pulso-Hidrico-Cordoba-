@@ -1,8 +1,8 @@
 {
- "generado": "2026-12-08T05:02:10+00:00",
+ "generado": "2026-12-08T16:35:26+00:00",
  "fuente": "SAIH Guadalquivir (EmbalNiv.aspx) · SIRA Guadiana (La Colada)",
  "aviso": "Datos del SAIH en tiempo real no contrastados (aviso oficial de la CHG).",
- "fecha_saih": "2026-12-08T06:01",
+ "fecha_saih": "2026-12-08T17:34",
  "embalses": [
   {
    "id": "E33",
@@ -12,11 +12,11 @@
    "fuente": "SAIH Guadalquivir",
    "papel": "Embalse de la ETAP de Sierra Boyera (Bélmez): abastecimiento de Los Pedroches y el Alto Guadiato",
    "nmn": 500.0,
-   "nivel": 497.31,
+   "nivel": 497.32,
    "capacidad": 39.476,
-   "volumen": 27.445,
-   "pct": 69.52,
-   "fecha": "2026-12-08T06:01"
+   "volumen": 27.456,
+   "pct": 69.55,
+   "fecha": "2026-12-08T17:34"
   },
   {
    "id": "E2-40",
@@ -29,7 +29,7 @@
    "volumen": 47.7,
    "pct": 82.241,
    "nivel": 471.5,
-   "fecha": "2026-12-07T21:50",
+   "fecha": "2026-12-08T07:30",
    "q_salida": 0.1383
   },
   {
@@ -40,11 +40,11 @@
    "fuente": "SAIH Guadalquivir",
    "papel": "Reserva de la cuenca del Guadiato. Conexión con Sierra Boyera no ejecutada",
    "nmn": 445.0,
-   "nivel": 440.45,
+   "nivel": 440.44,
    "capacidad": 281.259,
-   "volumen": 198.034,
-   "pct": 70.41,
-   "fecha": "2026-12-08T06:01"
+   "volumen": 197.874,
+   "pct": 70.35,
+   "fecha": "2026-12-08T17:34"
   }
  ],
  "provincia": [
@@ -53,7 +53,7 @@
    "nombre": "Yeguas",
    "zona": "capital",
    "capacidad": 228.704,
-   "volumen": 174.391,
+   "volumen": 174.382,
    "pct": 76.25
   },
   {
@@ -61,8 +61,8 @@
    "nombre": "Martín Gonzalo",
    "zona": "capital",
    "capacidad": 20.491,
-   "volumen": 11.475,
-   "pct": 56.0
+   "volumen": 11.464,
+   "pct": 55.95
   },
   {
    "id": "E28",
@@ -77,8 +77,8 @@
    "nombre": "Guadalmellato",
    "zona": "capital",
    "capacidad": 145.21,
-   "volumen": 86.479,
-   "pct": 59.55
+   "volumen": 86.435,
+   "pct": 59.52
   },
   {
    "id": "E30",
@@ -93,24 +93,24 @@
    "nombre": "Vadomojón",
    "zona": "sur",
    "capacidad": 145.19,
-   "volumen": 110.337,
-   "pct": 76.0
+   "volumen": 110.368,
+   "pct": 76.02
   },
   {
    "id": "E33",
    "nombre": "Sierra Boyera",
    "zona": "norte",
    "capacidad": 39.476,
-   "volumen": 27.445,
-   "pct": 69.52
+   "volumen": 27.456,
+   "pct": 69.55
   },
   {
    "id": "E34",
    "nombre": "Puente Nuevo",
    "zona": "norte",
    "capacidad": 281.259,
-   "volumen": 198.034,
-   "pct": 70.41
+   "volumen": 197.874,
+   "pct": 70.35
   },
   {
    "id": "E35",
@@ -125,31 +125,31 @@
    "nombre": "La Breña II",
    "zona": "capital",
    "capacidad": 823.4,
-   "volumen": 639.876,
-   "pct": 77.71
+   "volumen": 640.289,
+   "pct": 77.76
   },
   {
    "id": "E37",
    "nombre": "Bembézar",
    "zona": "sur",
    "capacidad": 327.982,
-   "volumen": 250.674,
-   "pct": 76.43
+   "volumen": 250.627,
+   "pct": 76.41
   },
   {
    "id": "E38",
    "nombre": "Hornachuelos",
    "zona": "sur",
    "capacidad": 11.771,
-   "volumen": 11.509,
-   "pct": 97.77
+   "volumen": 11.519,
+   "pct": 97.86
   },
   {
    "id": "E39",
    "nombre": "Retortillo",
    "zona": "sur",
    "capacidad": 61.142,
-   "volumen": 46.49,
+   "volumen": 46.495,
    "pct": 76.04
   },
   {
@@ -157,8 +157,8 @@
    "nombre": "Iznájar",
    "zona": "sur",
    "capacidad": 920.233,
-   "volumen": 705.771,
-   "pct": 76.69
+   "volumen": 706.023,
+   "pct": 76.72
   },
   {
    "id": "E2-40",
