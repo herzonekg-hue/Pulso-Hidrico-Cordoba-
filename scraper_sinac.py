@@ -67,7 +67,9 @@ log = logging.getLogger("sinac")
 ELMAPADELAGUA_API = "https://elmapadelagua.com/api"
 SINAC_V2_BASE     = "https://sinacv2.sanidad.gob.es/CiudadanoWeb/ciudadano"
 
-# ── 25 municipios del Área Sanitaria Norte de Córdoba (zonas básicas SAS) ────────────────────────────────────────
+# ── 27 municipios del sistema de abastecimiento ETAP Sierra Boyera (zona norte) ──────────────────────────────────
+# 25 de las listas de Junta/iAgua/resolución 17/04/2023 + Obejo y Villaharta (dosier Emproacsa, zona norte).
+# Pendiente de verificar con Emproacsa: Villaviciosa de Córdoba (la cita Cordópolis) y Alcaracejos/Conquista (según fuente).
 MUNICIPIOS = [
     {"cod_ine": "14054", "municipio": "Pozoblanco"},
     {"cod_ine": "14003", "municipio": "Alcaracejos"},
@@ -94,6 +96,8 @@ MUNICIPIOS = [
     {"cod_ine": "14032", "municipio": "La Granjuela"},
     {"cod_ine": "14064", "municipio": "Valsequillo"},
     {"cod_ine": "14071", "municipio": "Villanueva del Rey"},
+    {"cod_ine": "14047", "municipio": "Obejo"},
+    {"cod_ine": "14068", "municipio": "Villaharta"},
 ]
 
 
