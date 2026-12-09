@@ -1,12 +1,12 @@
 {
   "meta": {
-    "generado": "2026-12-08T05:33:34Z",
-    "fecha_consulta_legible": "8 diciembre 2026 05:33",
+    "generado": "2026-12-09T02:19:20Z",
+    "fecha_consulta_legible": "9 diciembre 2026 02:19",
     "fuentes": [
       "elmapadelagua.com (volcado SINAC — Ministerio de Sanidad)"
     ],
     "fuente_principal": "elmapadelagua.com (volcado SINAC anual — Ministerio de Sanidad)",
-    "logica_semaforo": "VERDE=apta o con datos analíticos, ROJO=resolución no aptitud vigente (solo vista técnica interna), GRIS=sin datos.",
+    "logica_semaforo": "VERDE=apta o con datos analíticos, GRIS=sin datos publicables.",
     "municipios_total": 25
   },
   "resumen": {
