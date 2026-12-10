@@ -1,6 +1,6 @@
 name: Desplegar panel en GitHub Pages
 
-# Despliega el panel (index.html + data/) en GitHub Pages
+# Despliega el panel (index.html, páginas embebidas y data/) en GitHub Pages
 # tras cada push a main que modifique archivos del panel.
 
 on:
@@ -9,6 +9,10 @@ on:
     paths:
       - "index.html"
       - "embalses_cordoba.html"
+      - "mapa_tecnico.html"
+      - "drenaje_edar.html"
+      - "renovables.html"
+      - ".github/workflows/pages.yml"
       - "data/**"
       - ".nojekyll"
   workflow_dispatch:
@@ -56,12 +60,14 @@ jobs:
 
       - name: Preparar artefacto del panel
         # Solo publicamos lo estrictamente necesario para el panel:
-        # index.html, .nojekyll y el directorio data/ (JSONs de scrapers).
+        # index.html, las páginas embebidas, .nojekyll y el directorio data/ (JSONs de scrapers).
         # Los scrapers .py, docs/ y demás solo son para el servidor AGS.
         run: |
           mkdir -p _site
           cp index.html _site/
           cp embalses_cordoba.html _site/
+          # Páginas embebidas por index.html en iframes (Corredor AQUARIUS, Drenaje de las EDAR, Renovables)
+          cp mapa_tecnico.html drenaje_edar.html renovables.html _site/
           cp .nojekyll _site/
           if [ -d data ] && [ "$(ls -A data)" ]; then
             cp -r data _site/
