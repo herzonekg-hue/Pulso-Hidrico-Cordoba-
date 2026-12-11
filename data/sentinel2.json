@@ -1,11 +1,11 @@
 {
   "meta": {
-    "generado": "2026-12-10T01:42:57Z",
+    "generado": "2026-12-11T04:41:41Z",
     "fuente": "Copernicus/Sentinel-2 L2A — ESA",
-    "imagen_id": "S2C_MSIL2A_20261208T110441_N0513_R094_T30SUH_20261208T125117",
-    "fecha_imagen": "2026-12-08T11:04:41.025000Z",
-    "fecha_legible": "8 dic 2026",
-    "nubosidad_pct": 1.07,
+    "imagen_id": "S2A_MSIL2A_20261210T110351_N0513_R094_T30SUH_20261210T174013",
+    "fecha_imagen": "2026-12-10T11:03:51.024000Z",
+    "fecha_legible": "10 dic 2026",
+    "nubosidad_pct": 0.0,
     "bbox": [
       -5.04,
       38.47,
@@ -15,9 +15,9 @@
     "estado": "ok"
   },
   "indices": {
-    "ndwi_medio": 0.2335,
-    "ndti_medio": -0.0683,
-    "chl_ratio_medio": -0.0334,
+    "ndwi_medio": 0.8164,
+    "ndti_medio": -0.3356,
+    "chl_ratio_medio": 0.3133,
     "estado_agua": "agua_confirmada",
     "estado_turb": "baja",
     "estado_chl": "informativo",
