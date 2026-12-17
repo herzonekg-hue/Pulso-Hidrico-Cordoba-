@@ -1,8 +1,8 @@
 {
- "generado": "2026-12-17T02:54:16+00:00",
+ "generado": "2026-12-17T09:36:35+00:00",
  "fuente": "SAIH Guadalquivir (EmbalNiv.aspx) · SIRA Guadiana (La Colada)",
  "aviso": "Datos del SAIH en tiempo real no contrastados (aviso oficial de la CHG).",
- "fecha_saih": "2026-12-17T03:53",
+ "fecha_saih": "2026-12-17T10:35",
  "embalses": [
   {
    "id": "E33",
@@ -12,11 +12,11 @@
    "fuente": "SAIH Guadalquivir",
    "papel": "Embalse de la ETAP de Sierra Boyera (Bélmez): abastecimiento de Los Pedroches y el Alto Guadiato",
    "nmn": 500.0,
-   "nivel": 497.27,
+   "nivel": 497.28,
    "capacidad": 39.476,
-   "volumen": 27.29,
-   "pct": 69.13,
-   "fecha": "2026-12-17T03:53"
+   "volumen": 27.319,
+   "pct": 69.2,
+   "fecha": "2026-12-17T10:35"
   },
   {
    "id": "E2-40",
@@ -26,10 +26,10 @@
    "fuente": "SIRA Guadiana (E2-40)",
    "capacidad": 58.0,
    "papel": "Conectada a la ETAP de Sierra Boyera. Recibe el río Guadarramilla",
-   "volumen": 47.75,
-   "pct": 82.328,
-   "nivel": 471.51,
-   "fecha": "2026-12-17T00:20",
+   "volumen": 47.8,
+   "pct": 82.414,
+   "nivel": 471.52,
+   "fecha": "2026-12-17T06:30",
    "q_salida": 0.1383
   },
   {
@@ -40,11 +40,11 @@
    "fuente": "SAIH Guadalquivir",
    "papel": "Reserva de la cuenca del Guadiato. Conexión con Sierra Boyera no ejecutada",
    "nmn": 445.0,
-   "nivel": 440.33,
+   "nivel": 440.35,
    "capacidad": 281.259,
-   "volumen": 196.171,
-   "pct": 69.75,
-   "fecha": "2026-12-17T03:53"
+   "volumen": 196.427,
+   "pct": 69.84,
+   "fecha": "2026-12-17T10:35"
   }
  ],
  "provincia": [
@@ -53,64 +53,64 @@
    "nombre": "Yeguas",
    "zona": "capital",
    "capacidad": 228.704,
-   "volumen": 172.912,
-   "pct": 75.61
+   "volumen": 173.002,
+   "pct": 75.64
   },
   {
    "id": "E27",
    "nombre": "Martín Gonzalo",
    "zona": "capital",
    "capacidad": 20.491,
-   "volumen": 11.291,
-   "pct": 55.1
+   "volumen": 11.295,
+   "pct": 55.12
   },
   {
    "id": "E28",
    "nombre": "Arenoso",
    "zona": "capital",
    "capacidad": 166.967,
-   "volumen": 114.96,
-   "pct": 68.85
+   "volumen": 115.006,
+   "pct": 68.88
   },
   {
    "id": "E29",
    "nombre": "Guadalmellato",
    "zona": "capital",
    "capacidad": 145.21,
-   "volumen": 85.706,
-   "pct": 59.02
+   "volumen": 85.721,
+   "pct": 59.03
   },
   {
    "id": "E30",
    "nombre": "San Rafael de Navallana",
    "zona": "capital",
    "capacidad": 160.124,
-   "volumen": 100.398,
-   "pct": 62.7
+   "volumen": 100.453,
+   "pct": 62.73
   },
   {
    "id": "E32",
    "nombre": "Vadomojón",
    "zona": "sur",
    "capacidad": 145.19,
-   "volumen": 110.902,
-   "pct": 76.38
+   "volumen": 110.986,
+   "pct": 76.44
   },
   {
    "id": "E33",
    "nombre": "Sierra Boyera",
    "zona": "norte",
    "capacidad": 39.476,
-   "volumen": 27.29,
-   "pct": 69.13
+   "volumen": 27.319,
+   "pct": 69.2
   },
   {
    "id": "E34",
    "nombre": "Puente Nuevo",
    "zona": "norte",
    "capacidad": 281.259,
-   "volumen": 196.171,
-   "pct": 69.75
+   "volumen": 196.427,
+   "pct": 69.84
   },
   {
    "id": "E35",
@@ -118,38 +118,38 @@
    "zona": "capital",
    "capacidad": 1.637,
    "volumen": 0.932,
-   "pct": 56.91
+   "pct": 56.95
   },
   {
    "id": "E36",
    "nombre": "La Breña II",
    "zona": "capital",
    "capacidad": 823.4,
-   "volumen": 642.117,
-   "pct": 77.98
+   "volumen": 642.242,
+   "pct": 78.0
   },
   {
    "id": "E37",
    "nombre": "Bembézar",
    "zona": "sur",
    "capacidad": 327.982,
-   "volumen": 250.578,
-   "pct": 76.4
+   "volumen": 250.67,
+   "pct": 76.43
   },
   {
    "id": "E38",
    "nombre": "Hornachuelos",
    "zona": "sur",
    "capacidad": 11.771,
-   "volumen": 11.397,
-   "pct": 96.82
+   "volumen": 11.413,
+   "pct": 96.96
   },
   {
    "id": "E39",
    "nombre": "Retortillo",
    "zona": "sur",
    "capacidad": 61.142,
-   "volumen": 46.571,
+   "volumen": 46.569,
    "pct": 76.17
   },
   {
@@ -157,16 +157,16 @@
    "nombre": "Iznájar",
    "zona": "sur",
    "capacidad": 920.233,
-   "volumen": 710.897,
-   "pct": 77.25
+   "volumen": 711.313,
+   "pct": 77.3
   },
   {
    "id": "E2-40",
    "nombre": "La Colada",
    "zona": "norte",
    "capacidad": 58.0,
-   "volumen": 47.75,
-   "pct": 82.328
+   "volumen": 47.8,
+   "pct": 82.414
   }
  ]
 }
