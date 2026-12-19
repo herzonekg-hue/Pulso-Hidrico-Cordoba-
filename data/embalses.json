@@ -1,8 +1,8 @@
 {
- "generado": "2026-12-19T10:47:53+00:00",
+ "generado": "2026-12-19T15:37:42+00:00",
  "fuente": "SAIH Guadalquivir (EmbalNiv.aspx) · SIRA Guadiana (La Colada)",
  "aviso": "Datos del SAIH en tiempo real no contrastados (aviso oficial de la CHG).",
- "fecha_saih": "2026-12-19T11:47",
+ "fecha_saih": "2026-12-19T16:36",
  "embalses": [
   {
    "id": "E33",
@@ -12,11 +12,11 @@
    "fuente": "SAIH Guadalquivir",
    "papel": "Embalse de la ETAP de Sierra Boyera (Bélmez): abastecimiento de Los Pedroches y el Alto Guadiato",
    "nmn": 500.0,
-   "nivel": 497.28,
+   "nivel": 497.3,
    "capacidad": 39.476,
-   "volumen": 27.317,
-   "pct": 69.2,
-   "fecha": "2026-12-19T11:47"
+   "volumen": 27.392,
+   "pct": 69.39,
+   "fecha": "2026-12-19T16:36"
   },
   {
    "id": "E2-40",
@@ -26,10 +26,10 @@
    "fuente": "SIRA Guadiana (E2-40)",
    "capacidad": 58.0,
    "papel": "Conectada a la ETAP de Sierra Boyera. Recibe el río Guadarramilla",
-   "volumen": 47.85,
-   "pct": 82.5,
-   "nivel": 471.53,
-   "fecha": "2026-12-19T06:50",
+   "volumen": 47.9,
+   "pct": 82.586,
+   "nivel": 471.54,
+   "fecha": "2026-12-19T13:00",
    "q_salida": 0.1383
   },
   {
@@ -42,9 +42,9 @@
    "nmn": 445.0,
    "nivel": 440.34,
    "capacidad": 281.259,
-   "volumen": 196.204,
-   "pct": 69.76,
-   "fecha": "2026-12-19T11:47"
+   "volumen": 196.23,
+   "pct": 69.77,
+   "fecha": "2026-12-19T16:36"
   }
  ],
  "provincia": [
@@ -53,15 +53,15 @@
    "nombre": "Yeguas",
    "zona": "capital",
    "capacidad": 228.704,
-   "volumen": 173.348,
-   "pct": 75.8
+   "volumen": 173.452,
+   "pct": 75.84
   },
   {
    "id": "E27",
    "nombre": "Martín Gonzalo",
    "zona": "capital",
    "capacidad": 20.491,
-   "volumen": 11.299,
+   "volumen": 11.3,
    "pct": 55.14
   },
   {
@@ -69,63 +69,63 @@
    "nombre": "Arenoso",
    "zona": "capital",
    "capacidad": 166.967,
-   "volumen": 115.133,
-   "pct": 68.96
+   "volumen": 115.15,
+   "pct": 68.97
   },
   {
    "id": "E29",
    "nombre": "Guadalmellato",
    "zona": "capital",
    "capacidad": 145.21,
-   "volumen": 85.649,
-   "pct": 58.98
+   "volumen": 85.676,
+   "pct": 59.0
   },
   {
    "id": "E30",
    "nombre": "San Rafael de Navallana",
    "zona": "capital",
    "capacidad": 160.124,
-   "volumen": 100.638,
-   "pct": 62.85
+   "volumen": 100.649,
+   "pct": 62.86
   },
   {
    "id": "E32",
    "nombre": "Vadomojón",
    "zona": "sur",
    "capacidad": 145.19,
-   "volumen": 111.207,
-   "pct": 76.59
+   "volumen": 111.238,
+   "pct": 76.62
   },
   {
    "id": "E33",
    "nombre": "Sierra Boyera",
    "zona": "norte",
    "capacidad": 39.476,
-   "volumen": 27.317,
-   "pct": 69.2
+   "volumen": 27.392,
+   "pct": 69.39
   },
   {
    "id": "E34",
    "nombre": "Puente Nuevo",
    "zona": "norte",
    "capacidad": 281.259,
-   "volumen": 196.204,
-   "pct": 69.76
+   "volumen": 196.23,
+   "pct": 69.77
   },
   {
    "id": "E35",
    "nombre": "Guadanuño",
    "zona": "capital",
    "capacidad": 1.637,
-   "volumen": 0.944,
-   "pct": 57.66
+   "volumen": 0.945,
+   "pct": 57.73
   },
   {
    "id": "E36",
    "nombre": "La Breña II",
    "zona": "capital",
    "capacidad": 823.4,
-   "volumen": 643.04,
+   "volumen": 643.107,
    "pct": 78.1
   },
   {
@@ -133,31 +133,31 @@
    "nombre": "Bembézar",
    "zona": "sur",
    "capacidad": 327.982,
-   "volumen": 250.817,
-   "pct": 76.47
+   "volumen": 250.864,
+   "pct": 76.49
   },
   {
    "id": "E38",
    "nombre": "Hornachuelos",
    "zona": "sur",
    "capacidad": 11.771,
-   "volumen": 11.447,
-   "pct": 97.25
+   "volumen": 11.44,
+   "pct": 97.19
   },
   {
    "id": "E39",
    "nombre": "Retortillo",
    "zona": "sur",
    "capacidad": 61.142,
-   "volumen": 46.757,
-   "pct": 76.47
+   "volumen": 46.786,
+   "pct": 76.52
   },
   {
    "id": "E48",
    "nombre": "Iznájar",
    "zona": "sur",
    "capacidad": 920.233,
-   "volumen": 713.057,
+   "volumen": 713.097,
    "pct": 77.49
   },
   {
@@ -165,8 +165,8 @@
    "nombre": "La Colada",
    "zona": "norte",
    "capacidad": 58.0,
-   "volumen": 47.85,
-   "pct": 82.5
+   "volumen": 47.9,
+   "pct": 82.586
   }
  ]
 }
