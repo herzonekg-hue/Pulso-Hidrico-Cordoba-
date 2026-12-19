@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-19T07:04:43Z",
+  "generado": "2026-12-19T13:13:01Z",
   "fuente": "SIRA Guadiana — siraguadiana.com (CHG)",
   "aviso": "Datos automáticos sujetos a validación. No sustituyen avisos oficiales.",
   "alerta_calidad": "critico",
@@ -10,11 +10,11 @@
       "tipo": "embalse",
       "rio": "Guadamatilla",
       "nota": "Embalse de reserva comarca Los Pedroches. Cuenca CHG.",
-      "hora_obs": "2026-12-19 06:50:00",
-      "nivel_msnm": 471.53,
-      "volumen_hm3": 47.85,
+      "hora_obs": "2026-12-19 13:00:00",
+      "nivel_msnm": 471.54,
+      "volumen_hm3": 47.9,
       "capacidad_hm3": 58.0,
-      "pct_capacidad": 82.5,
+      "pct_capacidad": 82.586,
       "q_salida_m3s": 0.1383,
       "ok": true
     }
@@ -26,15 +26,15 @@
       "tipo": "calidad",
       "rio": "Guadarramilla",
       "nota": "Sonda SAICA de la CHG en El Viso (Guadarramilla, aguas arriba de La Colada). Mide fosfatos, amonio y pH; valores automáticos sin validar.",
-      "hora_obs": "2026-12-19 06:45:00",
-      "fosfatos_mgl": 8.59,
-      "amonio_mgl": 0.14,
-      "ph": 7.33,
-      "oxigeno_mgl": 4.96,
-      "conductividad_uscm": 1045.67,
-      "turbidez_ntu": 9.18,
-      "temp_agua_c": 9.94,
-      "nitratos_mgl": 10.59,
+      "hora_obs": "2026-12-19 13:00:00",
+      "fosfatos_mgl": 8.64,
+      "amonio_mgl": 0.07,
+      "ph": 7.39,
+      "oxigeno_mgl": 5.74,
+      "conductividad_uscm": 1083.03,
+      "turbidez_ntu": 9.85,
+      "temp_agua_c": 10.86,
+      "nitratos_mgl": 10.71,
       "sac_absm": null,
       "clorofila_ugl": null,
       "ficocianina_celll": null,
@@ -54,5 +54,161 @@
       "ok": false
     }
   ],
-  "sonda_s2_40": null
+  "sonda_s2_40": {
+    "timestamp": "2026-12-19 12:00:00",
+    "n_niveles": 17,
+    "prof_max_m": 17.01,
+    "od_1m": 2.26,
+    "od_3m": 1.53,
+    "od_5m": 1.43,
+    "od_10m": 1.4,
+    "anoxia_desde_m": null,
+    "redox_negativo_desde_m": null,
+    "redox_fondo_mV": 176.55,
+    "temp_superficie_C": 11.8,
+    "temp_fondo_C": 11.66,
+    "clorofila_media_1_24m": 27.74,
+    "ficocianina_media_1_24m": 25.11,
+    "turbidez_media_1_24m": 49.12,
+    "nitrato_fondo_mgl": 0.45,
+    "perfil": [
+      {
+        "z": 1.01,
+        "OX": 2.26,
+        "RD": 166.27,
+        "TA": 11.8,
+        "CLF": 24.7,
+        "TB": 47.99
+      },
+      {
+        "z": 2.01,
+        "OX": 1.7,
+        "RD": 170.15,
+        "TA": 11.7,
+        "CLF": 26.84,
+        "TB": 47.48
+      },
+      {
+        "z": 3.01,
+        "OX": 1.53,
+        "RD": 171.99,
+        "TA": 11.68,
+        "CLF": 28.91,
+        "TB": 47.83
+      },
+      {
+        "z": 4.01,
+        "OX": 1.45,
+        "RD": 172.94,
+        "TA": 11.67,
+        "CLF": 27.85,
+        "TB": 47.9
+      },
+      {
+        "z": 5.01,
+        "OX": 1.43,
+        "RD": 173.6,
+        "TA": 11.67,
+        "CLF": 26.52,
+        "TB": 48.21
+      },
+      {
+        "z": 6.01,
+        "OX": 1.42,
+        "RD": 174.08,
+        "TA": 11.67,
+        "CLF": 27.09,
+        "TB": 48.69
+      },
+      {
+        "z": 7.01,
+        "OX": 1.41,
+        "RD": 174.43,
+        "TA": 11.67,
+        "CLF": 28.82,
+        "TB": 48.97
+      },
+      {
+        "z": 8.0,
+        "OX": 1.42,
+        "RD": 174.71,
+        "TA": 11.67,
+        "CLF": 28.41,
+        "TB": 49.23
+      },
+      {
+        "z": 9.0,
+        "OX": 1.42,
+        "RD": 174.91,
+        "TA": 11.67,
+        "CLF": 27.54,
+        "TB": 49.13
+      },
+      {
+        "z": 9.99,
+        "OX": 1.4,
+        "RD": 175.14,
+        "TA": 11.66,
+        "CLF": 28.97,
+        "TB": 49.33
+      },
+      {
+        "z": 11.01,
+        "OX": 1.36,
+        "RD": 175.36,
+        "TA": 11.66,
+        "CLF": 27.28,
+        "TB": 49.43
+      },
+      {
+        "z": 12.01,
+        "OX": 1.33,
+        "RD": 175.57,
+        "TA": 11.66,
+        "CLF": 28.69,
+        "TB": 49.74
+      },
+      {
+        "z": 13.01,
+        "OX": 1.31,
+        "RD": 175.79,
+        "TA": 11.66,
+        "CLF": 26.83,
+        "TB": 49.77
+      },
+      {
+        "z": 14.0,
+        "OX": 1.29,
+        "RD": 176.0,
+        "TA": 11.66,
+        "CLF": 29.62,
+        "TB": 49.9
+      },
+      {
+        "z": 15.01,
+        "OX": 1.27,
+        "RD": 176.19,
+        "TA": 11.66,
+        "CLF": 27.11,
+        "TB": 50.49
+      },
+      {
+        "z": 16.01,
+        "OX": 1.26,
+        "RD": 176.38,
+        "TA": 11.66,
+        "CLF": 27.09,
+        "TB": 50.31
+      },
+      {
+        "z": 17.01,
+        "OX": 1.24,
+        "RD": 176.55,
+        "TA": 11.66,
+        "CLF": 29.33,
+        "TB": 50.64
+      }
+    ],
+    "consulta_ts": "2026-12-19 12:00:00"
+  }
 }
