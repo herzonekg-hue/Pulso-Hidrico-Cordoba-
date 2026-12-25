@@ -478,7 +478,32 @@ html, body {
 @media (max-width: 600px) {
   .app { grid-template-columns: 1fr; }
   .sidebar { position: static; height: auto; }
+  .topbar { padding: 0 14px; }
+  .topbar-meta, .topbar-logo .sub { display: none; }
 }
+
+/* ---- Las dos sondas de la CHG (EAA-421 y S2-40) ---- */
+.sondas-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 16px; margin-bottom: 16px; align-items: start; }
+.sonda-card { background: var(--bg-card); border: 1px solid var(--border); border-top: 4px solid var(--agua); border-radius: var(--radius); padding: 16px 18px; box-shadow: var(--shadow-sm); min-width: 0; }
+.sonda-card.rio { border-top-color: var(--ocre-dehesa); }
+.sonda-donde { font-size: 11px; font-weight: 600; letter-spacing: .6px; text-transform: uppercase; color: var(--fg-muted); }
+.sonda-nombre { font-family: var(--font-display); font-size: 18px; font-weight: 700; margin: 2px 0 4px; }
+.sonda-hora { font-size: 13px; color: var(--fg); margin-bottom: 10px; }
+.sonda-vals { display: grid; grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); gap: 10px 12px; margin: 0 0 12px; }
+.sonda-vals dt { font-size: 11.5px; color: var(--fg-muted); }
+.sonda-vals dd { margin: 0; font-family: var(--font-display); font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.sonda-vals dd small { font-family: var(--font-body); font-size: 11px; font-weight: 400; color: var(--fg-muted); }
+.sonda-nota { font-size: 12px; line-height: 1.5; color: var(--fg-muted); }
+.sonda-perfil { width: 100%; height: auto; display: block; touch-action: pan-y; }
+.sonda-perfil text { fill: var(--fg-muted); font-size: 11px; font-family: var(--font-body); }
+.sonda-lectura { font-size: 12.5px; min-height: 1.5em; margin: 4px 0 8px; font-variant-numeric: tabular-nums; }
+.sonda-card details { font-size: 12.5px; margin-bottom: 8px; }
+.sonda-card summary { cursor: pointer; color: var(--agua); }
+.sonda-tabla { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; margin-top: 6px; }
+.sonda-tabla th, .sonda-tabla td { text-align: right; padding: 3px 6px; border-bottom: 1px solid var(--border-subtle); font-size: 12px; }
+.sondas-mini { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 12px; margin-bottom: 8px; }
+.sondas-mini button { text-align: left; font: inherit; color: var(--fg); background: var(--bg-card); border: 1px solid var(--border); border-left: 4px solid var(--agua); border-radius: var(--radius-sm); padding: 10px 14px; cursor: pointer; font-size: 13px; line-height: 1.5; }
+.sondas-mini button.rio { border-left-color: var(--ocre-dehesa); }
 
 .embalse-card {
   background: var(--bg-card);
@@ -825,8 +850,8 @@ body.perfil-tecnico .ciudadano-only { display: none; }
       <span class="nav-icon">🌊</span> Embalses SAIH
       <span class="nav-badge" id="nb-embalses">2</span>
     </button>
-    <button class="nav-item" onclick="showSection('sira',this)">
-      <span class="nav-icon">🧪</span> SIRA Guadiana
+    <button class="nav-item" id="nav-sira" onclick="showSection('sira',this)">
+      <span class="nav-icon">🧪</span> Las dos sondas (CHG)
       <span class="nav-badge">2</span>
     </button>
     <button class="nav-item" onclick="showSection('aemet',this)">
@@ -905,6 +930,13 @@ body.perfil-tecnico .ciudadano-only { display: none; }
           <span class="data-ts" id="sinac-ts">—</span>
         </div>
       </div>
+
+      <!-- Las dos sondas de la CHG, resumen con enlace a su sección -->
+      <div class="sondas-mini">
+        <button type="button" class="rio" onclick="showSection('sira',document.getElementById('nav-sira'))"><b>Sonda del río Guadarramilla · EAA-421</b><br><span id="mini-eaa">Cargando…</span></button>
+        <button type="button" onclick="showSection('sira',document.getElementById('nav-sira'))"><b>Sonda dentro de La Colada · S2-40</b><br><span id="mini-s240">Cargando…</span></button>
+      </div>
+      <p class="sonda-nota" style="margin:0 0 20px">Miden el agua del río y del embalse, no la del grifo. Lecturas automáticas de la CHG sin validar.</p>
 
       <!-- Alerta resoluciones -->
       <div class="alerta-banner" id="sinac-alertas-banner" style="display:none">
@@ -1050,18 +1082,27 @@ body.perfil-tecnico .ciudadano-only { display: none; }
       <div class="section-header">
         <div class="section-title">
           <span class="capa-label">Capa 3b · SIRA CHG Guadiana</span>
-          Estaciones de calidad
+          Las dos sondas: el río Guadarramilla y el interior de La Colada
         </div>
         <div class="section-meta">
           <span class="status-pill live" id="sira-status-pill">Cargando…</span>
         </div>
       </div>
 
-      <!-- Sonda de perfil S2-40 La Colada (sira.json → sonda_s2_40) -->
-      <div id="s2-40-card" style="display:none;margin:0 0 16px;padding:14px 16px;border:1px solid var(--border);border-radius:8px;background:var(--bg-card,transparent)">
-        <div style="font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--fg-muted)">Sonda de perfil S2-40 · embalse de La Colada</div>
-        <div id="s2-40-body" style="margin-top:6px;font-size:14px;line-height:1.55"></div>
-        <div style="margin-top:6px;font-size:12px;color:var(--fg-muted)">Sondeo vertical cada 6 h publicado por SIRA. Datos automáticos sujetos a validación: el sensor de oxígeno está por contrastar.</div>
+      <!-- Las dos sondas de la CHG (sira.json → calidad EAA-421 y sonda_s2_40) -->
+      <div class="sondas-grid">
+        <article class="sonda-card rio">
+          <div class="sonda-donde">En el río, antes del embalse</div>
+          <div class="sonda-nombre">EAA-421 · Guadarramilla (El Viso)</div>
+          <div id="sonda-eaa-body">Cargando…</div>
+          <div class="sonda-nota">Estación fija de la CHG con una lectura cada 15 minutos. Dato automático sin validar.</div>
+        </article>
+        <article class="sonda-card">
+          <div class="sonda-donde">Dentro del embalse, en profundidad</div>
+          <div class="sonda-nombre">S2-40 · La Colada</div>
+          <div id="sonda-s240-body">Cargando…</div>
+          <div class="sonda-nota">Sonda de la CHG que recorre la columna de agua; los sondeos están previstos cada 6 horas, aunque no siempre se publican. No mide fosfatos ni amonio. Dato automático sin validar: el sensor de oxígeno está por contrastar.</div>
+        </article>
       </div>
 
       <!-- Banner alerta interna SIRA — solo vista técnica -->
@@ -1544,24 +1585,90 @@ const numES = (v, d) => v == null ? '—' : Number(v).toLocaleString('es-ES', {m
 // ============================================================
 //  CARGA SIRA REAL (data/sira.json)
 // ============================================================
+const hace = t => {
+  const min = Math.round((Date.now() - new Date(String(t).replace(' ', 'T') + (/Z$/.test(t) ? '' : 'Z'))) / 60000);
+  if (!(min >= 0)) return '';
+  if (min < 60) return 'hace ' + min + ' min';
+  return min < 2880 ? 'hace ' + Math.floor(min / 60) + ' h' : 'hace ' + Math.floor(min / 1440) + ' días';
+};
+const datoSonda = (nombre, v, dec, ud) => `<div><dt>${nombre}</dt><dd>${numES(v, dec)} <small>${ud}</small></dd></div>`;
+
+// Perfil de oxígeno por profundidad: la superficie arriba y el fondo abajo.
+function svgPerfil(perfil) {
+  const W = 360, H = 210, L = 34, R = 10, T = 8, B = 34;
+  const zMax = Math.max(...perfil.map(p => p.z)), oMax = Math.max(6, Math.ceil(Math.max(...perfil.map(p => p.OX)) / 2) * 2);
+  const x = v => L + v / oMax * (W - L - R), y = z => T + z / zMax * (H - T - B);
+  const marcasZ = []; for (let z = 0; z <= zMax; z += 5) marcasZ.push(z);
+  const marcasO = []; for (let o = 0; o <= oMax; o += 2) marcasO.push(o);
+  return `<svg class="sonda-perfil" viewBox="0 0 ${W} ${H}" role="img" aria-label="Oxígeno disuelto por profundidad en La Colada; los valores están en la tabla">
+    ${marcasZ.map(z => `<line x1="${L}" x2="${W - R}" y1="${y(z)}" y2="${y(z)}" stroke="var(--border-subtle)"/><text x="${L - 5}" y="${y(z) + 4}" text-anchor="end">${z} m</text>`).join('')}
+    ${marcasO.map(o => `<text x="${x(o)}" y="${H - B + 14}" text-anchor="middle">${o}</text>`).join('')}
+    <text x="${(L + W - R) / 2}" y="${H - 4}" text-anchor="middle">Oxígeno disuelto (mg/l)</text>
+    <polyline points="${perfil.map(p => x(p.OX) + ',' + y(p.z)).join(' ')}" fill="none" stroke="var(--agua-claro)" stroke-width="2" stroke-linejoin="round"/>
+    <circle r="4.5" fill="var(--agua-claro)" stroke="var(--bg-card)" stroke-width="2" cx="${x(perfil[0].OX)}" cy="${y(perfil[0].z)}"/>
+  </svg>`;
+}
+
+function activarPerfil(caja, perfil) {
+  const svg = caja.querySelector('.sonda-perfil'), txt = caja.querySelector('.sonda-lectura');
+  if (!svg || !txt) return;
+  const pto = svg.querySelector('circle'), linea = svg.querySelector('polyline').points;
+  const ver = i => {
+    const p = perfil[i];
+    pto.setAttribute('cx', linea[i].x); pto.setAttribute('cy', linea[i].y);
+    txt.textContent = `A ${numES(p.z, 0)} m: oxígeno ${numES(p.OX, 2)} mg/l · ${numES(p.TA, 1)} °C · redox ${numES(p.RD, 0)} mV`;
+  };
+  const mover = e => {
+    const c = svg.getBoundingClientRect(), yy = (e.clientY - c.top) / c.height * svg.viewBox.baseVal.height;
+    let m = 0;
+    perfil.forEach((_, i) => { if (Math.abs(linea[i].y - yy) < Math.abs(linea[m].y - yy)) m = i; });
+    ver(m);
+  };
+  svg.addEventListener('pointermove', mover); svg.addEventListener('pointerdown', mover);
+  ver(0);
+}
+
+// Las dos sondas de la CHG, siempre visibles: si falta el dato se dice, no se oculta la tarjeta.
+function renderSondas(d) {
+  const pon = (id, html) => { const e = document.getElementById(id); if (e) e.innerHTML = html; return e; };
+  const hora = t => `<b>${horaLocal(t)}</b> (hora peninsular) · ${hace(t)}`;
+  const eaa = d && (d.calidad || []).find(e => e.cod === 'EAA-421');
+  if (eaa && eaa.ok) {
+    pon('sonda-eaa-body', `<div class="sonda-hora">Lectura: ${hora(eaa.hora_obs)}</div><dl class="sonda-vals">` +
+      datoSonda('Fosfatos', eaa.fosfatos_mgl, 2, 'mg/l') + datoSonda('Oxígeno', eaa.oxigeno_mgl, 2, 'mg/l') +
+      datoSonda('Amonio', eaa.amonio_mgl, 2, 'mg/l') + datoSonda('Nitratos', eaa.nitratos_mgl, 2, 'mg/l') +
+      datoSonda('Turbidez', eaa.turbidez_ntu, 1, 'NTU') + datoSonda('Conductividad', eaa.conductividad_uscm, 0, 'µS/cm') +
+      datoSonda('pH', eaa.ph, 2, '') + datoSonda('Temperatura', eaa.temp_agua_c, 1, '°C') + '</dl>');
+    pon('mini-eaa', `Oxígeno ${numES(eaa.oxigeno_mgl, 1)} mg/l · fosfatos ${numES(eaa.fosfatos_mgl, 1)} mg/l<br>${horaLocal(eaa.hora_obs)} · ${hace(eaa.hora_obs)}`);
+  } else {
+    pon('sonda-eaa-body', '<div class="sonda-hora">Sin lectura disponible en este momento.</div>');
+    pon('mini-eaa', 'Sin lectura disponible en este momento');
+  }
+  const sp = d && d.sonda_s2_40;
+  if (sp) {
+    const perfil = (sp.perfil || []).filter(p => p.OX != null && p.z != null);
+    const caja = pon('sonda-s240-body', `<div class="sonda-hora">Último sondeo disponible: ${hora(sp.timestamp)}</div><dl class="sonda-vals">` +
+      datoSonda('Oxígeno a 1 m', sp.od_1m, 2, 'mg/l') + datoSonda('Oxígeno a 5 m', sp.od_5m, 2, 'mg/l') + datoSonda('Oxígeno a 10 m', sp.od_10m, 2, 'mg/l') +
+      datoSonda('Clorofila media', sp.clorofila_media_1_24m, 1, 'µg/l') + datoSonda('Turbidez media', sp.turbidez_media_1_24m, 1, 'NTU') +
+      datoSonda('Temp. a 1 m', sp.temp_superficie_C, 1, '°C') + '</dl>' +
+      (perfil.length > 1 ? svgPerfil(perfil) + '<div class="sonda-lectura" aria-live="polite"></div>' +
+        `<details><summary>Ver los ${perfil.length} niveles en tabla</summary><table class="sonda-tabla"><thead><tr><th>Prof. (m)</th><th>Oxígeno (mg/l)</th><th>Temp. (°C)</th><th>Redox (mV)</th></tr></thead><tbody>` +
+        perfil.map(p => `<tr><td>${numES(p.z, 0)}</td><td>${numES(p.OX, 2)}</td><td>${numES(p.TA, 1)}</td><td>${numES(p.RD, 0)}</td></tr>`).join('') + '</tbody></table></details>' : ''));
+    if (caja && perfil.length > 1) activarPerfil(caja, perfil);
+    pon('mini-s240', `Oxígeno ${numES(sp.od_1m, 1)} mg/l a 1 m y ${numES(sp.od_10m, 1)} a 10 m<br>${horaLocal(sp.timestamp)} · ${hace(sp.timestamp)}`);
+  } else {
+    pon('sonda-s240-body', '<div class="sonda-hora">Sin sondeo disponible en este momento.</div>');
+    pon('mini-s240', 'Sin sondeo disponible en este momento');
+  }
+}
+
 async function intentarCargarSIRA() {
   try {
-    const r = await fetch('./data/sira.json');
+    const r = await fetch('./data/sira.json?' + Date.now());
     if (!r.ok) throw new Error('no sira');
     const d = await r.json();
     if (!d || !d.calidad) throw new Error('empty');
-    // --- Sonda de perfil S2-40 (La Colada) ---
-    try {
-      const sp = d.sonda_s2_40, card = document.getElementById('s2-40-card'), body = document.getElementById('s2-40-body');
-      if (sp && card && body) {
-        const m = v => v == null ? '—' : numES(v, 1) + ' m';
-        body.innerHTML = '<b>Sondeo ' + horaLocal(sp.timestamp) + '</b> · ' + sp.n_niveles + ' niveles hasta ' + numES(sp.prof_max_m, 0) + ' m. ' +
-          'Oxígeno disuelto: ' + numES(sp.od_1m, 2) + ' mg/l a 1 m, ' + numES(sp.od_3m, 2) + ' a 3 m, ' + numES(sp.od_5m, 2) + ' a 5 m y ' + numES(sp.od_10m, 2) + ' a 10 m. ' +
-          'OD por debajo de 0,5 mg/l desde ' + m(sp.anoxia_desde_m) + '; redox negativo desde ' + m(sp.redox_negativo_desde_m) + '. ' +
-          'Clorofila media (1-24 m): ' + numES(sp.clorofila_media_1_24m, 1) + ' µg/l; turbidez media: ' + numES(sp.turbidez_media_1_24m, 1) + ' NTU.';
-        card.style.display = '';
-      }
-    } catch (e) { console.warn('S2-40:', e.message); }
+    try { renderSondas(d); } catch (e) { console.warn('Sondas:', e.message); }
 
     // --- EAA-421 ---
     const eaa = d.calidad && d.calidad.find(e => e.cod === 'EAA-421');
@@ -1670,6 +1777,7 @@ async function intentarCargarSIRA() {
 
   } catch(e) {
     console.warn('sira.json no disponible:', e.message);
+    renderSondas(null);
     const pill = document.getElementById('sira-status-pill');
     if (pill) { pill.textContent = 'Sin datos SIRA ahora'; pill.className = 'status-pill sample'; }
     const fila='<tr><td colspan="5" style="text-align:center;color:var(--fg-muted);padding:16px">Sin conexión con SIRA en este momento. Se reintenta en la próxima actualización.</td></tr>';
@@ -1722,6 +1830,7 @@ function updateTS() {
   intentarCargarEmbalses();
   renderSIRA();
   intentarCargarSIRA();   // sobreescribe SIRA hardcoded con datos reales del JSON
+  setInterval(intentarCargarSIRA, 600000);
   cargarCorredor();
   cargaMeteo();
   setInterval(cargaMeteo, 600000);

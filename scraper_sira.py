@@ -484,6 +484,16 @@ def registrar_sonda_s2_40() -> dict | None:
 
 
 
+def ultimo_sondeo_guardado() -> dict | None:
+    """Último sondeo S2-40 del sira.json anterior, con su fecha original.
+    SIRA pasa a veces días sin publicar sondeos; así el panel sigue mostrando el último real, fechado."""
+    try:
+        with open(SALIDA_DIR / "sira.json", encoding="utf-8") as f:
+            return json.load(f).get("sonda_s2_40")
+    except (OSError, ValueError, AttributeError):
+        return None
+
+
 def obtener_tabla_embalses() -> dict:
     """Tabla pública de todos los embalses del Guadiana (la misma que muestra la web de SIRA).
     Endpoint: POST /backend/Visor/resourceByID
@@ -703,7 +713,7 @@ def main():
     #    E/CR → POST /resourceByID (fallback; E2-40 y CR2-08 dan 401 con token público)
     todos_datos: dict[str, dict] = {}
     registrar_lluvia_y_caudal()
-    sonda_s2_40 = registrar_sonda_s2_40()
+    sonda_s2_40 = registrar_sonda_s2_40() or ultimo_sondeo_guardado()
     tabla_embalses = obtener_tabla_embalses()
 
     for cod, meta in ESTACIONES_OBJETIVO.items():
