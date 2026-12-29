@@ -1,8 +1,8 @@
 {
-  "generado": "2026-12-29T04:27:56Z",
+  "generado": "2026-12-29T12:59:10Z",
   "fuente": "SIRA Guadiana — siraguadiana.com (CHG)",
   "aviso": "Datos automáticos sujetos a validación. No sustituyen avisos oficiales.",
-  "alerta_calidad": "critico",
+  "alerta_calidad": "normal",
   "embalses": [
     {
       "cod": "E2-40",
@@ -10,7 +10,7 @@
       "tipo": "embalse",
       "rio": "Guadamatilla",
       "nota": "Embalse de reserva comarca Los Pedroches. Cuenca CHG.",
-      "hora_obs": "2026-12-29 04:20:00",
+      "hora_obs": "2026-12-29 12:50:00",
       "nivel_msnm": 471.56,
       "volumen_hm3": 47.99,
       "capacidad_hm3": 58.0,
@@ -26,22 +26,22 @@
       "tipo": "calidad",
       "rio": "Guadarramilla",
       "nota": "Sonda SAICA de la CHG en El Viso (Guadarramilla, aguas arriba de La Colada). Mide fosfatos, amonio y pH; valores automáticos sin validar.",
-      "hora_obs": "2026-12-29 04:15:00",
-      "fosfatos_mgl": 1.13,
-      "amonio_mgl": 1.62,
-      "ph": 7.78,
-      "oxigeno_mgl": 1.51,
-      "conductividad_uscm": 1881.45,
-      "turbidez_ntu": 75.98,
-      "temp_agua_c": 6.3,
-      "nitratos_mgl": 9.87,
+      "hora_obs": "2026-12-29 12:45:00",
+      "fosfatos_mgl": null,
+      "amonio_mgl": null,
+      "ph": null,
+      "oxigeno_mgl": 0.94,
+      "conductividad_uscm": 2118.77,
+      "turbidez_ntu": 145.44,
+      "temp_agua_c": 6.41,
+      "nitratos_mgl": 9.17,
       "sac_absm": null,
       "clorofila_ugl": null,
       "ficocianina_celll": null,
-      "nivel_alerta": "critico",
+      "nivel_alerta": "normal",
       "umbral_fosfatos_alerta_mgl": 0.4,
       "umbral_fosfatos_critico_mgl": 1.0,
-      "ok": true
+      "ok": false
     }
   ],
   "aforos": [
