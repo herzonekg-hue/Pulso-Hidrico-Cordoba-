@@ -12,6 +12,10 @@ on:
       - "mapa_tecnico.html"
       - "drenaje_edar.html"
       - "renovables.html"
+      - "manifest.webmanifest"
+      - "sw.js"
+      - "app.js"
+      - "iconos/**"
       - ".github/workflows/pages.yml"
       - "data/**"
       - ".nojekyll"
@@ -68,6 +72,9 @@ jobs:
           cp embalses_cordoba.html _site/
           # Páginas embebidas por index.html en iframes (Corredor AQUARIUS, Drenaje de las EDAR, Renovables)
           cp mapa_tecnico.html drenaje_edar.html renovables.html _site/
+          # App instalable (icono, pantalla completa, uso sin conexión)
+          cp manifest.webmanifest sw.js app.js _site/
+          cp -r iconos _site/
           cp .nojekyll _site/
           if [ -d data ] && [ "$(ls -A data)" ]; then
             cp -r data _site/

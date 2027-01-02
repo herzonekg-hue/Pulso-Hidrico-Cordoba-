@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AQUARIUS</title>
 <meta name="description" content="Panel de Inteligencia Hídrico-Sanitaria — AGS Norte de Córdoba. Calidad del agua, aforos y seguimiento del Guadarramilla.">
+<!-- App instalable: manifest.webmanifest, sw.js y app.js -->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0E3B43">
+<link rel="icon" type="image/png" sizes="192x192" href="iconos/icono-192.png">
+<link rel="apple-touch-icon" href="iconos/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Pulso Hídrico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 
@@ -477,10 +483,27 @@ html, body {
 }
 @media (max-width: 600px) {
   .app { grid-template-columns: 1fr; }
-  .sidebar { position: static; height: auto; }
+  /* Móvil: el menú es una tira deslizable fija, para no tapar los datos */
+  .app { grid-template-rows: auto auto 1fr; }
+  .sidebar { top: 56px; z-index: 90; height: auto; min-width: 0; display: flex; overflow-x: auto; overflow-y: hidden; padding: 0 6px; scrollbar-width: none; }
+  .sidebar::-webkit-scrollbar { display: none; }
+  .sidebar-section-label, .sidebar-divider, .sidebar-footer { display: none; }
+  .nav-item { width: auto; flex: 0 0 auto; min-height: 48px; padding: 0 12px; gap: 6px; white-space: nowrap; border-left: 0; border-bottom: 3px solid transparent; }
+  .nav-item.active { border-bottom-color: var(--agua-claro); }
+  .main { padding: 16px; }
   .topbar { padding: 0 14px; }
   .topbar-meta, .topbar-logo .sub { display: none; }
 }
+
+/* ---- App instalable: avisos ---- */
+.app-aviso { border-radius: var(--radius-sm); padding: 10px 14px; margin-bottom: 16px; font-size: 13px; line-height: 1.5; }
+.app-aviso[hidden] { display: none; }
+#app-sin-conexion { background: var(--naranja-bg); color: var(--fg); border: 1px solid var(--naranja); font-weight: 600; }
+#app-instalar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; background: var(--azul-abismo); color: #fff; }
+#app-instalar[hidden] { display: none; }
+#app-instalar span { flex: 1 1 180px; }
+#app-instalar button { font: inherit; font-weight: 600; min-height: 44px; padding: 0 16px; border-radius: var(--radius-sm); border: 1px solid rgba(255,255,255,.35); background: none; color: #fff; cursor: pointer; }
+#app-instalar #app-instalar-si { background: #fff; color: var(--azul-abismo); border-color: #fff; }
 
 /* ---- Las dos sondas de la CHG (EAA-421 y S2-40) ---- */
 .sondas-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 16px; margin-bottom: 16px; align-items: start; }
@@ -885,6 +908,13 @@ body.perfil-tecnico .ciudadano-only { display: none; }
 
   <!-- Main content -->
   <main class="main">
+
+    <div class="app-aviso" id="app-sin-conexion" role="status" hidden></div>
+    <div class="app-aviso" id="app-instalar" hidden>
+      <span>Ten Pulso Hídrico en tu móvil como una app.</span>
+      <button type="button" id="app-instalar-si">Instalar</button>
+      <button type="button" id="app-instalar-no">Ahora no</button>
+    </div>
 
     <!-- ===== CORREDOR AQUARIUS ===== -->
     <section class="section" id="sec-corredor">
@@ -1954,5 +1984,6 @@ function pintaMeteo(D) {
 }
 </script>
 
+<script src="app.js"></script>
 </body>
 </html>
