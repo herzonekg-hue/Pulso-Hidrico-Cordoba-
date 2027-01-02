@@ -1,8 +1,8 @@
 {
- "generado": "2027-01-02T08:33:48+00:00",
+ "generado": "2027-01-02T15:52:22+00:00",
  "fuente": "SAIH Guadalquivir (EmbalNiv.aspx) · SIRA Guadiana (La Colada)",
  "aviso": "Datos del SAIH en tiempo real no contrastados (aviso oficial de la CHG).",
- "fecha_saih": "2027-01-02T09:33",
+ "fecha_saih": "2027-01-02T16:52",
  "embalses": [
   {
    "id": "E33",
@@ -16,7 +16,7 @@
    "capacidad": 39.476,
    "volumen": 27.059,
    "pct": 68.54,
-   "fecha": "2027-01-02T09:33"
+   "fecha": "2027-01-02T16:52"
   },
   {
    "id": "E2-40",
@@ -29,7 +29,7 @@
    "volumen": 47.99,
    "pct": 82.741,
    "nivel": 471.56,
-   "fecha": "2027-01-02T01:30",
+   "fecha": "2027-01-02T08:30",
    "q_salida": 0.136
   },
   {
@@ -42,9 +42,9 @@
    "nmn": 445.0,
    "nivel": 440.25,
    "capacidad": 281.259,
-   "volumen": 194.732,
+   "volumen": 194.743,
    "pct": 69.24,
-   "fecha": "2027-01-02T09:33"
+   "fecha": "2027-01-02T16:52"
   }
  ],
  "provincia": [
@@ -53,23 +53,23 @@
    "nombre": "Yeguas",
    "zona": "capital",
    "capacidad": 228.704,
-   "volumen": 173.547,
-   "pct": 75.88
+   "volumen": 173.572,
+   "pct": 75.89
   },
   {
    "id": "E27",
    "nombre": "Martín Gonzalo",
    "zona": "capital",
    "capacidad": 20.491,
-   "volumen": 11.095,
-   "pct": 54.15
+   "volumen": 11.084,
+   "pct": 54.09
   },
   {
    "id": "E28",
    "nombre": "Arenoso",
    "zona": "capital",
    "capacidad": 166.967,
-   "volumen": 115.311,
+   "volumen": 115.305,
    "pct": 69.06
   },
   {
@@ -77,15 +77,15 @@
    "nombre": "Guadalmellato",
    "zona": "capital",
    "capacidad": 145.21,
-   "volumen": 84.879,
-   "pct": 58.45
+   "volumen": 84.864,
+   "pct": 58.44
   },
   {
    "id": "E30",
    "nombre": "San Rafael de Navallana",
    "zona": "capital",
    "capacidad": 160.124,
-   "volumen": 100.918,
+   "volumen": 100.927,
    "pct": 63.03
   },
   {
@@ -93,8 +93,8 @@
    "nombre": "Vadomojón",
    "zona": "sur",
    "capacidad": 145.19,
-   "volumen": 112.334,
-   "pct": 77.37
+   "volumen": 112.35,
+   "pct": 77.38
   },
   {
    "id": "E33",
@@ -109,7 +109,7 @@
    "nombre": "Puente Nuevo",
    "zona": "norte",
    "capacidad": 281.259,
-   "volumen": 194.732,
+   "volumen": 194.743,
    "pct": 69.24
   },
   {
@@ -133,7 +133,7 @@
    "nombre": "Bembézar",
    "zona": "sur",
    "capacidad": 327.982,
-   "volumen": 251.584,
+   "volumen": 251.588,
    "pct": 76.71
   },
   {
@@ -149,16 +149,16 @@
    "nombre": "Retortillo",
    "zona": "sur",
    "capacidad": 61.142,
-   "volumen": 47.005,
-   "pct": 76.88
+   "volumen": 47.001,
+   "pct": 76.87
   },
   {
    "id": "E48",
    "nombre": "Iznájar",
    "zona": "sur",
    "capacidad": 920.233,
-   "volumen": 721.762,
-   "pct": 78.43
+   "volumen": 722.033,
+   "pct": 78.46
   },
   {
    "id": "E2-40",
